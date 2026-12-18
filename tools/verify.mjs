@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { runInNewContext } from 'node:vm';
+import './level.test.mjs';
 import { offlineHTML } from './offline.mjs';
 
 const { messages, detectLanguage } = createRequire(import.meta.url)('../locales.js');
@@ -54,4 +55,22 @@ test('cache and home screen assets are local', () => {
   assert.equal(manifest.scope,'./');
   assert.equal(manifest.start_url,'./');
   for (const icon of manifest.icons) assert.ok(files.has(icon.src), icon.src);
+});
+
+test('cache upgrades are confined to the current app scope', async () => {
+  const scope = 'https://example.org/webClinometer/';
+  const handlers = {};
+  const removed = [];
+  const self = {registration:{scope},addEventListener(type,fn){ handlers[type]=fn; }};
+  const old = 'webapp:'+scope+':v001';
+  const current = 'webapp:'+scope+':v002';
+  const caches = {
+    keys: async () => [old, current, 'webapp:https://example.org/other/:v001'],
+    delete: async key => removed.push(key)
+  };
+  runInNewContext(read('sw.js'),{ self, caches, importScripts(){}, RELEASE:'v002' });
+  let done;
+  handlers.activate({waitUntil(task){ done=task; }});
+  await done;
+  assert.deepEqual(removed,[old]);
 });
