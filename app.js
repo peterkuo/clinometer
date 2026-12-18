@@ -13,6 +13,9 @@ for (const [code, text] of Object.entries(messages)) language.add(new Option(tex
 function translate() {
   const code = choice || detectLanguage(navigator.languages, navigator.language);
   t = messages[code];
+  const locale = matchLanguage(new URLSearchParams(location.search).get('lang')) || 'x-default';
+  const alternate = document.querySelector('link[hreflang="' + locale + '"]');
+  if (alternate) document.querySelector('link[rel="canonical"]').setAttribute('href', alternate.href);
   document.documentElement.lang = code;
   document.documentElement.dir = code === 'ar' ? 'rtl' : 'ltr';
   language.options[0].textContent = t.auto;

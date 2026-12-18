@@ -4,7 +4,7 @@
 
 ## 產品與決策
 
-- 使用者要求以 webapp-kit 做手機與平板水平儀，實體工具感、極簡、安心與穩定。這是本產品方向。未修改共用庫和 webTimer。獨立 main 由 tools/new.mjs 建立，共用規則快照與基準保留在 docs/WEBAPP-RULES.md 和 .webapp-kit。
+- 使用者要求以 webapp-kit 做手機與平板水平儀，實體工具感、極簡、安心與穩定。已確認不加入羅盤。未修改共用庫和 webTimer。獨立 main 由 tools/new.mjs 建立，共用規則快照與基準保留在 docs/WEBAPP-RULES.md 和 .webapp-kit。
 - 首版設計選擇為米白機身、黃綠液泡、高側指示、角度大小與兩個操作。平放時用雙軸圓形儀面，立起改量最靠近水平的邊。螢幕旋轉會換算方向。鎖定後凍結角度與氣泡。相對零點只用於同方向比較，改換量測面清除。
 - 暫定水平門檻 0.3°，數字顯示至 0.1°，精度未校驗。姿態向量低通平滑時間常數 105 ms。傾角 68° 進入邊緣模式，回到 56° 以下退出，兩邊交界採 42° 與 48°。避免臨界點反覆切換，待真機調整。
 
@@ -14,12 +14,13 @@
 - 有 requestPermission 時按鍵觸發，拒絕時可重試。沒有權限 API 時直接接收事件，首次等 1.8 秒仍無讀數會標明模擬。無有效資料時不以 0 當實測。模擬可點中心、拖曳、方向鍵及 Home。問號內可重試。背景回來或解除鎖定等新樣本。
 - version.js 是頁面與 sw.js 依作用域快取的共用版號。手動修改後用新連接埠避開同版快取。site.js 僅註冊快取。download.js 處理快捷鍵。offline.html 由來源產生，連同授權一起提交，無外部相依。
 - 本機執行 `node tools/offline.mjs`、`node --test tools/verify.mjs`、`node tools/preview.mjs 47952`。預覽 http://127.0.0.1:47952/?lang=zh-TW ，加上 &demo=1 直接模擬。伺服器只在同一台電腦開放。跨裝置實測需安全來源。
-- 12 項 Node 測試通過，涵蓋首幀時間、無效資料、四方向、角度、兩種邊緣、模式防抖、相對零點、語言、單檔、快捷鍵與快取清理範圍。新專案初始工具測試也通過。
+- 13 項 Node 測試通過，涵蓋首幀時間、無效資料、四方向、角度、兩種邊緣、模式防抖、相對零點、語言、單檔、快捷鍵、快取清理範圍與網站語系網址。新專案初始工具測試也通過。
 - Windows 無頭 Edge 159.0.4402.55 搭配 Playwright 測試。320×568、360×800、390×844、768×1024、800×1280 和對應橫向，加 375×667、600×540、915×412、430×932、1366×768 共 15 種視窗。18 語系檢查權限、錯誤、模擬與鎖定主畫面及說明溢出。抽看直橫排版，測試觸控模擬、網址語言、手動切換、重載與自動偵測。合成事件驗證拒絕、超時、重試、水平、歸零、鎖定後轉螢幕、恢復、平面和邊緣。已修正首幀時間未定造成的 NaN。
 - Edge 的 Ctrl+S、Meta+S 模擬鍵和下載入口檔案與建置結果一致。新目錄斷網 file:// 開啟測試模擬操作、歸零、語言、重載及 MIT。Service Worker 就緒後斷網重載與操作通過。快取升級只做單元測試。
 
 ## 待辦與發布
 
 - 待 iPhone、iPad Safari、Android 手機與平板 Chrome，在瀏覽器及主畫面測權限、實際高側方向、水平基準、相機凸起、旋轉鎖、安全區、觸控、背景返回與離線冷啟動、重連升級。待 macOS 實際 ⌘S 與多語校對。離線檔能否取得感測器由瀏覽器決定。
-- 目前 v001 是本機預覽，無遠端、未發布。首次需確認 GitHub 擁有者、名稱、可見性、英文 About、Pages 來源與正式網址，依 RIGHTS.md 先核對權利。再補正式 README 入口、canonical、hreflang 與 19 個入口的 sitemap。GoatCounter 與 Search Console 未設定。
+- 使用者已確認建立公開的 [peterkuo/webClinometer](https://github.com/peterkuo/webClinometer)，以 main 根目錄發布至 [正式站](https://peterkuo.github.io/webClinometer/)。首次版本 v001。GitHub 英文 About 和 Website 分開設定，已核對。首發權利檢查見 RIGHTS.md。
+- README、canonical、hreflang 與 sitemap.xml 使用正式網址。自動入口和 18 個有效語言網址各自有對應 canonical。GoatCounter 與 Search Console 未設定，未提交網站地圖或確認收錄。
 - 只在明確「存檔並發布」後於乾淨 main 執行 `node tools/publish.mjs`。比對 `git rev-parse HEAD` 與 `git ls-remote origin refs/heads/main`，再查 Pages 部署、正式 version.js、畫面與單檔。

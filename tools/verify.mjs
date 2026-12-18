@@ -74,3 +74,17 @@ test('cache upgrades are confined to the current app scope', async () => {
   await done;
   assert.deepEqual(removed,[old]);
 });
+
+test('Pages canonical, alternate URLs and sitemap cover automatic and all languages', () => {
+  const root = 'https://peterkuo.github.io/webClinometer/';
+  const urls = {'x-default':root};
+  for (const lang of Object.keys(messages)) urls[lang] = root+'?lang='+lang;
+  const html = read('index.html');
+  assert.ok(html.includes('<link rel="canonical" href="'+root+'">'));
+  const links = [...html.matchAll(/rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)];
+  assert.equal(links.length,19);
+  assert.deepEqual(Object.fromEntries(links.map(m=>m.slice(1))), urls);
+  const entries = [...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
+  assert.deepEqual(entries.sort(),Object.values(urls).sort());
+  assert.ok(!read('offline.html').includes(root));
+});

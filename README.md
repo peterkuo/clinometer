@@ -1,8 +1,8 @@
 # webClinometer
 
-[Local preview](http://127.0.0.1:47952/) · [Try the simulator](http://127.0.0.1:47952/?demo=1) · [Standalone HTML](offline.html)
+[Open webClinometer](https://peterkuo.github.io/webClinometer/) · [Try the simulator](https://peterkuo.github.io/webClinometer/?demo=1) · [Standalone HTML](https://peterkuo.github.io/webClinometer/offline.html)
 
-A pocket bubble level for iPhone, iPad, Android phones and Android tablets. The preview links work on the computer running the local server below. The project has no public site yet.
+A pocket bubble level for iPhone, iPad, Android phones and Android tablets.
 
 ## Measure a surface
 
@@ -19,7 +19,7 @@ This is for approximate checks. Display resolution is 0.1°. Accuracy depends on
 
 If the browser cannot supply readings, check motion permissions or try **Simulation**. Drag the bubble, tap the center or focus the dial and use the arrow keys and Home. Simulation uses synthetic values. Use **? → Retry sensor** to return to measurement.
 
-The globe menu offers 18 languages. Automatic uses the browser’s primary language or English if unsupported. A link such as `?lang=zh-TW` overrides the saved language for that visit. Only the language preference is stored locally. Sensor data stays in memory. No analytics, accounts or external assets are used.
+The globe menu offers 18 languages. Automatic uses the browser’s primary language or English if unsupported. A link such as `?lang=zh-TW` overrides the saved language for that visit. Only the language preference is stored locally. Sensor data stays in memory. The app uses no analytics, accounts or external assets. [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection) logs IP addresses for hosting security.
 
 ## Offline use
 
@@ -40,9 +40,9 @@ node --test tools/verify.mjs
 node tools/preview.mjs 47952
 ```
 
-Use a new port for a fresh service worker cache. Run `node tools/icons.mjs` only to regenerate the three PNGs. Rebuild and commit `offline.html` with each source change.
+Open [the local preview](http://127.0.0.1:47952/). Use a new port for a fresh service worker cache. Run `node tools/icons.mjs` only to regenerate the three PNGs. Rebuild and commit `offline.html` with each source change.
 
-After release authorization, confirm the GitHub destination and Pages settings. Run `node tools/publish.mjs` on clean main with the confirmed origin. Verify the deployment, live version, actual measurements and new download separately.
+GitHub Pages serves the root of the main branch of [peterkuo/webClinometer](https://github.com/peterkuo/webClinometer). Publish only after authorization. Run `node tools/publish.mjs` on clean main with the confirmed origin. Verify the deployment, live version, actual measurements and new download separately.
 
 ## Author and license
 
