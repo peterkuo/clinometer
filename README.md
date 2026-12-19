@@ -2,7 +2,7 @@
 
 [Open webClinometer](https://peterkuo.github.io/webClinometer/) · [Try the simulator](https://peterkuo.github.io/webClinometer/?demo=1) · [Standalone HTML](https://peterkuo.github.io/webClinometer/offline.html) · [Browse all apps](https://peterkuo.github.io/webApps/)
 
-After the first successful cache, use **? → Check for updates and install** to get a newer version. Reopening the site or Home Screen app keeps the installed version until you request an update. The new version takes effect on the next launch. Clearing site data removes the installed copy. Save the offline HTML first to keep this version. Saved files never update themselves.
+Browser tabs check for a newer release each time you open or reload the page. Installed apps keep a separate cached version. Use **? → Check for updates and install** inside the installed app to upgrade it. The new version takes effect on the next launch. Clearing site data removes the installed copy. Save the offline HTML first to keep this version. Saved files never update themselves.
 
 A pocket bubble level for iPhone, iPad, Android phones and Android tablets.
 
