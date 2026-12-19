@@ -17,6 +17,7 @@ function translate() {
   const alternate = document.querySelector('link[hreflang="' + locale + '"]');
   if (alternate) document.querySelector('link[rel="canonical"]').setAttribute('href', alternate.href);
   document.documentElement.lang = code;
+  updateInstallName(code);
   document.documentElement.dir = code === 'ar' ? 'rtl' : 'ltr';
   language.options[0].textContent = t.auto;
   language.value = choice || 'auto';

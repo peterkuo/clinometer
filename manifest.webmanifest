@@ -1,6 +1,6 @@
 {
-  "name": "webClinometer",
-  "short_name": "webClinometer",
+  "name": "Bubble level",
+  "short_name": "Bubble level",
   "lang": "en",
   "start_url": "./",
   "scope": "./",
@@ -18,5 +18,6 @@
       "sizes": "512x512",
       "type": "image/png"
     }
-  ]
+  ],
+  "dir": "ltr"
 }
