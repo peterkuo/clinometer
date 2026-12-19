@@ -1,3 +1,10 @@
+/* Keep controls clear of the status bar and the translucent upper edge. */
+:root {
+  --clear-top: calc(env(safe-area-inset-top, 0px) + 28px);
+}
+@supports (height: 1svh) {
+  :root { --clear-top: calc(env(safe-area-inset-top, 0px) + clamp(20px, 5.5svh, 52px)) }
+}
 * { box-sizing: border-box }
 [hidden] { display: none !important }
 :root {
@@ -13,7 +20,7 @@ body {
   min-height: 100dvh;
   display: grid;
   grid-template-rows: auto 1fr;
-  padding: max(10px,env(safe-area-inset-top)) max(var(--space),env(safe-area-inset-right))
+  padding: max(10px,var(--clear-top)) max(var(--space),env(safe-area-inset-right))
     max(8px,env(safe-area-inset-bottom)) max(var(--space),env(safe-area-inset-left));
 }
 button, select { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation }
@@ -247,7 +254,7 @@ a, summary { color: #355d47; cursor: pointer }
 footer { padding-top: 14px; border-top: 1px solid #cbcbbf; color: var(--muted); font-size: 14px }
 pre { white-space: pre-wrap }
 @media (min-height: 760px) {
-  body { padding-top: max(22px,env(safe-area-inset-top)) }
+  body { padding-top: max(22px,var(--clear-top)) }
 }
 @media (max-height: 670px) {
   main { gap: 12px; padding-top: 6px }
@@ -281,3 +288,11 @@ pre { white-space: pre-wrap }
   .actions { gap: 10px }
   .actions button { gap: 6px; font-size: 14px }
 }
+
+#update:not([hidden]) {
+  display: block; width: 100%; height: auto; min-height: 44px; padding: 10px 14px;
+  font: inherit; font-weight: 600; white-space: normal; overflow-wrap: anywhere;
+  background: #206150; color: white; border: none; border-radius: 12px; cursor: pointer;
+}
+#update:disabled { opacity: .7 }
+#updateStatus:not(:empty) { display: block; margin: 8px 0; font-size: .95em }

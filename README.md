@@ -1,6 +1,8 @@
 # webClinometer
 
-[Open webClinometer](https://peterkuo.github.io/webClinometer/) · [Try the simulator](https://peterkuo.github.io/webClinometer/?demo=1) · [Standalone HTML](https://peterkuo.github.io/webClinometer/offline.html)
+[Open webClinometer](https://peterkuo.github.io/webClinometer/) · [Try the simulator](https://peterkuo.github.io/webClinometer/?demo=1) · [Standalone HTML](https://peterkuo.github.io/webClinometer/offline.html) · [Browse all apps](https://peterkuo.github.io/webApps/)
+
+After the first successful cache, use **? → Check for updates and install** to get a newer version. Reopening the site or Home Screen app keeps the installed version until you request an update. The new version takes effect on the next launch. Clearing site data removes the installed copy. Save the offline HTML first to keep this version. Saved files never update themselves.
 
 A pocket bubble level for iPhone, iPad, Android phones and Android tablets.
 
@@ -26,7 +28,7 @@ The globe menu offers 18 languages. Automatic uses the browser’s primary langu
 - **iPhone and iPad** — In Safari, choose Share → Add to Home Screen → Add.
 - **Android phones and tablets** — In Chrome, open the ⋮ menu and choose Install or Add to Home screen. Follow the prompts.
 
-Open the installed app once online to cache it. Reopen it online to receive updates.
+Open the installed app once online to cache it.
 
 With the website focused, use **Ctrl+S**, **⌘S** or **? → Download offline HTML**. Open the saved `webClinometer.html` in a browser with JavaScript enabled. The file includes all translations and the MIT license. Download again for updates. Local file viewers and browsers may restrict motion access. If that happens, use the installed app or HTTPS site.
 

@@ -2,6 +2,13 @@
 
 const messages = {
   "en": {
+    "updates": "The website and Home Screen app update only when you choose. Download the offline HTML first to keep this version.",
+    "fixedVersion": "The HTML file never updates itself, even online. Download it again for a newer version.",
+    "checkUpdate": "Check for updates and install",
+    "checking": "Checking…",
+    "latest": "Already up to date.",
+    "updated": "Update saved. It will apply next time you open the app.",
+    "updateFailed": "Update failed. Try again when online.",
     "name": "English",
     "language": "Language",
     "auto": "Automatic",
@@ -35,6 +42,13 @@ const messages = {
     "limits": "For rough checks only. Cases and camera bumps affect readings. Use HTTPS and allow motion. Without sensor data you may see a simulation. Offline files may have limited sensor access."
   },
   "zh-TW": {
+    "updates": "網站和主畫面版都由你手動更新。想保留這一版，請在更新前下載離線 HTML。",
+    "fixedVersion": "離線 HTML 即使連網也不會自動更新。想用新版時，請重新下載。",
+    "checkUpdate": "檢查更新並安裝",
+    "checking": "檢查中…",
+    "latest": "已是最新版。",
+    "updated": "新版已下載，下次開啟時生效。",
+    "updateFailed": "更新失敗，請確認連線後再試。",
     "name": "繁體中文",
     "language": "語言",
     "auto": "自動偵測",
@@ -68,6 +82,13 @@ const messages = {
     "limits": "讀數僅供日常參考，保護殼和凸出的鏡頭都會影響結果。請用 HTTPS 開啟並允許動作存取。沒有感測訊號時可能會進入模擬模式。離線檔的感測器權限可能受限。"
   },
   "zh-CN": {
+    "updates": "网站和主屏幕版都由你手动更新。想保留此版本，请在更新前下载离线 HTML。",
+    "fixedVersion": "离线 HTML 即使联网也不会自动更新。想用新版时，请重新下载。",
+    "checkUpdate": "检查更新并安装",
+    "checking": "检查中…",
+    "latest": "已是最新版。",
+    "updated": "新版已下载，下次打开时生效。",
+    "updateFailed": "更新失败，请检查网络后重试。",
     "name": "简体中文",
     "language": "语言",
     "auto": "自动检测",
@@ -101,6 +122,13 @@ const messages = {
     "limits": "读数仅供参考，保护壳和凸起的镜头会影响结果。请使用 HTTPS 并允许运动访问。没有信号时可能显示模拟模式。离线文件的传感器权限可能受限。"
   },
   "ja": {
+    "updates": "ウェブ版とホーム画面のアプリは手動で更新します。今のバージョンを残すには、更新前にオフライン用の HTML をダウンロードしてください。",
+    "fixedVersion": "HTML ファイルはオンラインでも自動更新されません。新版を使うには再度ダウンロードしてください。",
+    "checkUpdate": "更新を確認してインストール",
+    "checking": "確認中…",
+    "latest": "最新のバージョンです。",
+    "updated": "次回起動時に新しいバージョンが適用されます。",
+    "updateFailed": "更新できませんでした。接続を確認して再試行してください。",
     "name": "日本語",
     "language": "言語",
     "auto": "自動",
@@ -134,6 +162,13 @@ const messages = {
     "limits": "目安としてお使いください。ケースやカメラの突起は誤差の原因になります。HTTPS で開きモーションを許可してください。信号がないと模擬表示になる場合があります。オフラインファイルではセンサーが制限されることがあります。"
   },
   "ko": {
+    "updates": "웹사이트와 홈 화면 앱은 직접 업데이트합니다. 현재 버전을 보관하려면 업데이트 전에 오프라인 HTML을 다운로드하세요.",
+    "fixedVersion": "HTML 파일은 인터넷에 연결해도 자동으로 업데이트되지 않습니다. 새 버전은 다시 다운로드하세요.",
+    "checkUpdate": "업데이트 확인 및 설치",
+    "checking": "확인 중…",
+    "latest": "최신 버전입니다.",
+    "updated": "새 버전은 다음에 열 때 적용됩니다.",
+    "updateFailed": "업데이트에 실패했습니다. 연결을 확인하고 다시 시도하세요.",
     "name": "한국어",
     "language": "언어",
     "auto": "자동",
@@ -167,6 +202,13 @@ const messages = {
     "limits": "참고용입니다. 케이스와 카메라 돌출부가 오차를 만듭니다. HTTPS에서 동작을 허용하세요. 신호가 없으면 시뮬레이션이 표시될 수 있습니다. 오프라인 파일에서는 센서 사용이 제한될 수 있습니다."
   },
   "es": {
+    "updates": "La web y la aplicación de la pantalla de inicio se actualizan manualmente. Para conservar esta versión, descarga el HTML sin conexión antes de actualizar.",
+    "fixedVersion": "El archivo HTML no se actualiza automáticamente, ni siquiera con conexión. Vuelve a descargarlo para obtener una versión nueva.",
+    "checkUpdate": "Buscar e instalar actualizaciones",
+    "checking": "Buscando…",
+    "latest": "Ya tienes la última versión.",
+    "updated": "La actualización se aplicará la próxima vez que abras la aplicación.",
+    "updateFailed": "No se pudo actualizar. Comprueba la conexión y vuelve a intentarlo.",
     "name": "Español",
     "language": "Idioma",
     "auto": "Automático",
@@ -200,6 +242,13 @@ const messages = {
     "limits": "Medida aproximada. La funda y la cámara pueden afectar al resultado. Usa HTTPS y permite el movimiento. Sin señal puede aparecer una simulación. El archivo sin conexión puede tener acceso limitado al sensor."
   },
   "pt": {
+    "updates": "O site e o app na tela inicial são atualizados manualmente. Para guardar esta versão, baixe o HTML offline antes de atualizar.",
+    "fixedVersion": "O arquivo HTML não se atualiza sozinho, mesmo com internet. Baixe-o novamente para obter uma versão mais recente.",
+    "checkUpdate": "Verificar e instalar atualizações",
+    "checking": "Verificando…",
+    "latest": "Você já tem a versão mais recente.",
+    "updated": "A nova versão será aplicada na próxima vez que abrir o app.",
+    "updateFailed": "Falha ao atualizar. Confira a conexão e tente novamente.",
     "name": "Português",
     "language": "Idioma",
     "auto": "Automático",
@@ -233,6 +282,13 @@ const messages = {
     "limits": "Uso aproximado. A capa e a câmera podem afetar a leitura. Use HTTPS e permita o movimento. Sem sinal, pode aparecer uma simulação. O arquivo offline pode limitar o acesso ao sensor."
   },
   "fr": {
+    "updates": "Le site et l’application sur l’écran d’accueil se mettent à jour manuellement. Pour conserver cette version, téléchargez le fichier HTML hors ligne avant la mise à jour.",
+    "fixedVersion": "Le fichier HTML ne se met jamais à jour automatiquement, même en ligne. Téléchargez-le à nouveau pour obtenir une version plus récente.",
+    "checkUpdate": "Rechercher et installer les mises à jour",
+    "checking": "Vérification…",
+    "latest": "La version est à jour.",
+    "updated": "La mise à jour s’appliquera à la prochaine ouverture.",
+    "updateFailed": "Échec de la mise à jour. Vérifiez la connexion et réessayez.",
     "name": "Français",
     "language": "Langue",
     "auto": "Automatique",
@@ -266,6 +322,13 @@ const messages = {
     "limits": "Mesure indicative. La coque et l’objectif peuvent la fausser. Utilisez HTTPS et autorisez le mouvement. Sans signal, une simulation peut apparaître. Le fichier hors ligne peut limiter l’accès au capteur."
   },
   "de": {
+    "updates": "Website und Startbildschirm-App werden manuell aktualisiert. Lade vor dem Update die Offline-HTML-Datei herunter, um diese Version zu behalten.",
+    "fixedVersion": "Die HTML-Datei wird auch mit Internetverbindung nicht automatisch aktualisiert. Lade sie für eine neuere Version erneut herunter.",
+    "checkUpdate": "Updates suchen und installieren",
+    "checking": "Suche läuft…",
+    "latest": "Die Version ist aktuell.",
+    "updated": "Das Update wird beim nächsten Öffnen wirksam.",
+    "updateFailed": "Update fehlgeschlagen. Prüfe die Verbindung und versuche es erneut.",
     "name": "Deutsch",
     "language": "Sprache",
     "auto": "Automatisch",
@@ -299,6 +362,13 @@ const messages = {
     "limits": "Nur zur Orientierung. Hülle und Kamera können den Wert verfälschen. HTTPS verwenden und Bewegung erlauben. Ohne Signal kann eine Simulation erscheinen. Offline-Dateien haben eventuell keinen Sensorzugriff."
   },
   "it": {
+    "updates": "Il sito e l’app sulla schermata Home si aggiornano manualmente. Per conservare questa versione, scarica il file HTML offline prima di aggiornare.",
+    "fixedVersion": "Il file HTML non si aggiorna da solo, nemmeno online. Scaricalo di nuovo per ottenere una versione più recente.",
+    "checkUpdate": "Cerca e installa aggiornamenti",
+    "checking": "Verifica in corso…",
+    "latest": "Hai già la versione più recente.",
+    "updated": "L’aggiornamento sarà applicato alla prossima apertura.",
+    "updateFailed": "Aggiornamento non riuscito. Verifica la connessione e riprova.",
     "name": "Italiano",
     "language": "Lingua",
     "auto": "Automatica",
@@ -332,6 +402,13 @@ const messages = {
     "limits": "Misura indicativa. Custodia e fotocamera possono alterarla. Usa HTTPS e consenti il movimento. Senza segnale può apparire una simulazione. Il file offline può limitare l’accesso al sensore."
   },
   "ru": {
+    "updates": "Сайт и приложение на главном экране обновляются вручную. Чтобы сохранить эту версию, скачайте автономный HTML-файл до обновления.",
+    "fixedVersion": "HTML-файл не обновляется автоматически даже при подключении к интернету. Чтобы получить новую версию, скачайте файл ещё раз.",
+    "checkUpdate": "Проверить и установить обновления",
+    "checking": "Проверка…",
+    "latest": "У вас последняя версия.",
+    "updated": "Новая версия будет доступна при следующем запуске.",
+    "updateFailed": "Не удалось обновить. Проверьте подключение и повторите попытку.",
     "name": "Русский",
     "language": "Язык",
     "auto": "Автоматически",
@@ -365,6 +442,13 @@ const messages = {
     "limits": "Замер приблизительный. Чехол и камера могут искажать результат. Используйте HTTPS и разрешите доступ к движению. Без сигнала возможна симуляция. В локальном файле доступ к датчику может быть ограничен."
   },
   "tr": {
+    "updates": "Web sitesi ve ana ekrandaki uygulama elle güncellenir. Bu sürümü saklamak için güncellemeden önce çevrimdışı HTML dosyasını indirin.",
+    "fixedVersion": "HTML dosyası internete bağlıyken bile otomatik olarak güncellenmez. Yeni sürüm için dosyayı yeniden indirin.",
+    "checkUpdate": "Güncellemeleri denetle ve yükle",
+    "checking": "Kontrol ediliyor…",
+    "latest": "Sürüm güncel.",
+    "updated": "Güncelleme bir sonraki açılışta uygulanacak.",
+    "updateFailed": "Güncelleme başarısız. Bağlantıyı kontrol edip tekrar deneyin.",
     "name": "Türkçe",
     "language": "Dil",
     "auto": "Otomatik",
@@ -398,6 +482,13 @@ const messages = {
     "limits": "Yaklaşık ölçümdür. Kılıf ve kamera sonucu etkileyebilir. HTTPS kullanın ve harekete izin verin. Sinyal yoksa simülasyon gösterilebilir. Çevrimdışı dosyada sensör erişimi sınırlı olabilir."
   },
   "ar": {
+    "updates": "يُحدَّث الموقع وتطبيق الشاشة الرئيسية يدويًا. للاحتفاظ بهذا الإصدار، نزّل ملف HTML للاستخدام دون اتصال قبل التحديث.",
+    "fixedVersion": "لا يتحدّث ملف HTML تلقائيًا حتى عند الاتصال بالإنترنت. نزّله مرة أخرى للحصول على إصدار أحدث.",
+    "checkUpdate": "التحقق من التحديثات وتثبيتها",
+    "checking": "جارٍ التحقّق…",
+    "latest": "لديك أحدث إصدار.",
+    "updated": "سيُطبَّق التحديث عند فتح التطبيق في المرة القادمة.",
+    "updateFailed": "تعذّر التحديث. تحقّق من الاتصال وحاول مجددًا.",
     "name": "العربية",
     "language": "اللغة",
     "auto": "تلقائي",
@@ -431,6 +522,13 @@ const messages = {
     "limits": "القياس تقريبي. قد يؤثر الغطاء وبروز الكاميرا في النتيجة. استخدم HTTPS واسمح بالحركة. قد تظهر محاكاة عند غياب الإشارة. قد يقيّد الملف المحلي الوصول إلى المستشعر."
   },
   "hi": {
+    "updates": "वेबसाइट और होम स्क्रीन ऐप को आप खुद अपडेट करते हैं। यह संस्करण रखने के लिए अपडेट से पहले ऑफ़लाइन HTML डाउनलोड करें।",
+    "fixedVersion": "इंटरनेट से जुड़े होने पर भी HTML फ़ाइल अपने आप अपडेट नहीं होती। नए संस्करण के लिए इसे दोबारा डाउनलोड करें।",
+    "checkUpdate": "अपडेट देखें और इंस्टॉल करें",
+    "checking": "जाँच जारी है…",
+    "latest": "आपके पास नवीनतम संस्करण है।",
+    "updated": "अगली बार ऐप खोलने पर नया संस्करण लागू होगा।",
+    "updateFailed": "अपडेट नहीं हुआ। कनेक्शन जाँचकर फिर प्रयास करें।",
     "name": "हिन्दी",
     "language": "भाषा",
     "auto": "स्वचालित",
@@ -464,6 +562,13 @@ const messages = {
     "limits": "माप अनुमानित है। कवर और कैमरे का उभार इसे बदल सकते हैं। HTTPS और गति की अनुमति दें। सिग्नल के बिना सिमुलेशन दिख सकता है। ऑफ़लाइन फ़ाइल में सेंसर सीमित हो सकता है।"
   },
   "bn": {
+    "updates": "ওয়েবসাইট ও হোম স্ক্রিনের অ্যাপ নিজে আপডেট করুন। এই সংস্করণটি রাখতে আপডেটের আগে অফলাইন HTML ডাউনলোড করুন।",
+    "fixedVersion": "ইন্টারনেট সংযোগ থাকলেও HTML ফাইল নিজে থেকে আপডেট হয় না। নতুন সংস্করণের জন্য আবার ডাউনলোড করুন।",
+    "checkUpdate": "আপডেট খুঁজুন ও ইনস্টল করুন",
+    "checking": "যাচাই চলছে…",
+    "latest": "আপনার কাছে সর্বশেষ সংস্করণ আছে।",
+    "updated": "পরের বার অ্যাপ খুললে নতুন সংস্করণ চালু হবে।",
+    "updateFailed": "আপডেট হয়নি। সংযোগ দেখে আবার চেষ্টা করুন।",
     "name": "বাংলা",
     "language": "ভাষা",
     "auto": "স্বয়ংক্রিয়",
@@ -497,6 +602,13 @@ const messages = {
     "limits": "মাপ আনুমানিক। কভার ও উঁচু ক্যামেরা ফল বদলাতে পারে। HTTPS ব্যবহার করুন এবং গতির অনুমতি দিন। সংকেত না পেলে সিমুলেশন দেখা যেতে পারে। অফলাইন ফাইলে সেন্সর সীমিত হতে পারে।"
   },
   "id": {
+    "updates": "Situs dan aplikasi di layar utama diperbarui secara manual. Untuk menyimpan versi ini, unduh HTML offline sebelum memperbarui.",
+    "fixedVersion": "File HTML tidak diperbarui otomatis meskipun terhubung ke internet. Unduh lagi untuk mendapatkan versi yang lebih baru.",
+    "checkUpdate": "Periksa dan instal pembaruan",
+    "checking": "Memeriksa…",
+    "latest": "Versi sudah terbaru.",
+    "updated": "Pembaruan akan diterapkan saat aplikasi dibuka kembali.",
+    "updateFailed": "Pembaruan gagal. Periksa koneksi dan coba lagi.",
     "name": "Bahasa Indonesia",
     "language": "Bahasa",
     "auto": "Otomatis",
@@ -530,6 +642,13 @@ const messages = {
     "limits": "Hanya perkiraan. Casing dan tonjolan kamera dapat memengaruhi hasil. Gunakan HTTPS dan izinkan gerakan. Simulasi dapat muncul tanpa sinyal. File offline dapat membatasi akses sensor."
   },
   "vi": {
+    "updates": "Bạn tự cập nhật trang web và ứng dụng trên màn hình chính. Để giữ phiên bản này, hãy tải tệp HTML ngoại tuyến trước khi cập nhật.",
+    "fixedVersion": "Tệp HTML không tự cập nhật ngay cả khi có mạng. Hãy tải lại để dùng phiên bản mới hơn.",
+    "checkUpdate": "Kiểm tra và cài đặt bản cập nhật",
+    "checking": "Đang kiểm tra…",
+    "latest": "Bạn đang dùng phiên bản mới nhất.",
+    "updated": "Bản cập nhật sẽ có hiệu lực khi mở ứng dụng lần tới.",
+    "updateFailed": "Không thể cập nhật. Hãy kiểm tra kết nối và thử lại.",
     "name": "Tiếng Việt",
     "language": "Ngôn ngữ",
     "auto": "Tự động",
@@ -563,6 +682,13 @@ const messages = {
     "limits": "Chỉ để tham khảo. Ốp và cụm camera có thể gây sai số. Dùng HTTPS và cho phép chuyển động. Khi mất tín hiệu có thể hiện mô phỏng. Tệp ngoại tuyến có thể bị hạn chế quyền cảm biến."
   },
   "th": {
+    "updates": "เว็บไซต์และแอปบนหน้าจอโฮมต้องอัปเดตด้วยตนเอง หากต้องการเก็บเวอร์ชันนี้ไว้ ให้ดาวน์โหลดไฟล์ HTML แบบออฟไลน์ก่อนอัปเดต",
+    "fixedVersion": "ไฟล์ HTML จะไม่อัปเดตอัตโนมัติแม้จะเชื่อมต่ออินเทอร์เน็ต หากต้องการเวอร์ชันใหม่ ให้ดาวน์โหลดอีกครั้ง",
+    "checkUpdate": "ตรวจสอบและติดตั้งการอัปเดต",
+    "checking": "กำลังตรวจสอบ…",
+    "latest": "คุณใช้เวอร์ชันล่าสุดแล้ว",
+    "updated": "เวอร์ชันใหม่จะมีผลเมื่อเปิดแอปครั้งถัดไป",
+    "updateFailed": "อัปเดตไม่สำเร็จ โปรดตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง",
     "name": "ไทย",
     "language": "ภาษา",
     "auto": "อัตโนมัติ",

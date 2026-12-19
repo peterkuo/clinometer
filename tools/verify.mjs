@@ -61,9 +61,9 @@ test('cache upgrades are confined to the current app scope', async () => {
   const scope = 'https://example.org/webClinometer/';
   const handlers = {};
   const removed = [];
-  const self = {registration:{scope},addEventListener(type,fn){ handlers[type]=fn; }};
+  const self = {registration:{scope},clients:{claim(){}},addEventListener(type,fn){ handlers[type]=fn; }};
   const old = 'webapp:'+scope+':v001';
-  const current = 'webapp:'+scope+':v002';
+  const current = 'webapp:'+scope+':manual';
   const caches = {
     keys: async () => [old, current, 'webapp:https://example.org/other/:v001'],
     delete: async key => removed.push(key)
@@ -87,4 +87,47 @@ test('Pages canonical, alternate URLs and sitemap cover automatic and all langua
   const entries = [...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
   assert.deepEqual(entries.sort(),Object.values(urls).sort());
   assert.ok(!read('offline.html').includes(root));
+});
+
+test('opening and worker replacement keep the installed release until a manual request', async () => {
+  const events = {}, calls = [], replies = [];
+  let online = 2, installed = 2;
+  const version = n => new Response("const RELEASE = 'v00" + n + "';");
+  const cache = {
+    match:async () => version(installed),
+    addAll:async requests => {
+      calls.push('install');
+      assert.ok(requests.length > 5);
+      if (online === 4) throw Error('incomplete download');
+      installed = online;
+    }
+  };
+  const self = {registration:{scope:'https://example.org/app/'},
+    addEventListener(type, fn) { events[type] = fn; }, skipWaiting(){}, clients:{claim(){}}};
+  runInNewContext(read('sw.js'), {self, Request:class {},
+    caches:{open:async () => cache, keys:async () => ['webapp:https://example.org/other/:manual']},
+    fetch:async url => { calls.push(url); return version(online); }});
+  let ready;
+  const event = {waitUntil(p) { ready = p; }, ports:[{postMessage:n => replies.push(n)}]};
+  for (const stage of ['install','activate']) {
+    events[stage](event);
+    await ready;
+  }
+  assert.deepEqual(calls, []);
+  for (online of [2,3,4]) {
+    events.message({...event, data:'check-and-update'});
+    await ready;
+  }
+  assert.deepEqual(calls,['./version.js','./version.js','install','./version.js','install']);
+  assert.deepEqual(replies,[2,3,null]);
+  assert.equal(installed,3);
+});
+
+test('Help offers manual installation only on the hosted page', () => {
+  const page = read('index.html');
+  const offline = read('offline.html');
+  assert.match(page, /id="update".*data-text="checkUpdate"/);
+  assert.equal(messages['zh-TW'].checkUpdate, '檢查更新並安裝');
+  assert.match(offline, /data-text="fixedVersion"/);
+  assert.doesNotMatch(offline, /id="update"|serviceWorker/);
 });
