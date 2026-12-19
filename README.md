@@ -6,6 +6,10 @@ Browser tabs check for a newer release each time you open or reload the page. In
 
 A pocket bubble level for iPhone, iPad, Android phones and Android tablets.
 
+## Page views
+
+On the official site, [GoatCounter](https://www.goatcounter.com/help/privacy) counts online page visits under the fixed path `/webClinometer/`. The request uses a fixed title and a random cache buster. It excludes URL parameters, fragments, user input and actions. Local previews, offline launches and downloaded files skip counting.
+
 ## Measure a surface
 
 Open the page over HTTPS. If **Enable motion** appears, tap it and grant motion access. Wait for the bubble to settle.
@@ -21,7 +25,7 @@ This is for approximate checks. Display resolution is 0.1°. Accuracy depends on
 
 If the browser cannot supply readings, check motion permissions or try **Simulation**. Drag the bubble, tap the center or focus the dial and use the arrow keys and Home. Simulation uses synthetic values. Use **? → Retry sensor** to return to measurement.
 
-The globe menu offers 18 languages. Automatic uses the browser’s primary language or English if unsupported. A link such as `?lang=zh-TW` overrides the saved language for that visit. Only the language preference is stored locally. Sensor data stays in memory. The app uses no analytics, accounts or external assets. [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection) logs IP addresses for hosting security.
+The globe menu offers 18 languages. Automatic uses the browser’s primary language or English if unsupported. A link such as `?lang=zh-TW` overrides the saved language for that visit. Only the language preference is stored locally. Sensor data stays in memory. The app requires no account or external assets. [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection) logs IP addresses for hosting security.
 
 ## Offline use
 
