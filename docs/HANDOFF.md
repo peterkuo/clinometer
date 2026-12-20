@@ -55,3 +55,7 @@ Edge 模擬手機、平板直橫向與安全區，測過重開、復線不換版
 - 使用者已確認建立公開的 [peterkuo/webClinometer](https://github.com/peterkuo/webClinometer)，以 main 根目錄發布至 [正式站](https://peterkuo.github.io/webClinometer/)。首次版本 v001。GitHub 英文 About 和 Website 分開設定，已核對。首發權利檢查見 RIGHTS.md。
 - README、canonical、hreflang 與 sitemap.xml 使用正式網址。自動入口和 18 個有效語言網址各自有對應 canonical。GoatCounter 與 Search Console 未設定，未提交網站地圖或確認收錄。
 - 只在明確「存檔並發布」後於乾淨 main 執行 `node tools/publish.mjs`。比對 `git rev-parse HEAD` 與 `git ls-remote origin refs/heads/main`，再查 Pages 部署、正式 version.js、畫面與單檔。
+
+## v009 · 直接更名
+
+- webClinometer 移至 [clinometer](https://peterkuo.github.io/clinometer/)，保留 Git 歷史、舊版封存與原有偏好儲存鍵。舊圖示可能需要從新網址重新加入主畫面。後續使用新專案名稱，較早的紀錄沿用當時路徑。

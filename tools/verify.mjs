@@ -60,7 +60,7 @@ test('cache and home screen assets are local', () => {
 });
 
 test('cache upgrades are confined to the current app scope', async () => {
-  const scope = 'https://example.org/webClinometer/';
+  const scope = 'https://example.org/clinometer/';
   const handlers = {};
   const removed = [];
   const self = {registration:{scope},clients:{claim(){}},addEventListener(type,fn){ handlers[type]=fn; }};
@@ -78,7 +78,7 @@ test('cache upgrades are confined to the current app scope', async () => {
 });
 
 test('Pages canonical, alternate URLs and sitemap cover automatic and all languages', () => {
-  const root = 'https://peterkuo.github.io/webClinometer/';
+  const root = 'https://peterkuo.github.io/clinometer/';
   const urls = {'x-default':root};
   for (const lang of Object.keys(messages)) urls[lang] = root+'?lang='+lang;
   const html = read('index.html');
@@ -179,7 +179,7 @@ test('browser launches advance independently from installed windows, including o
 });
 
 test('one public GoatCounter visit, isolated from private URLs and offline use', () => {
-  const entry = 'https://peterkuo.github.io/webClinometer/';
+  const entry = 'https://peterkuo.github.io/clinometer/';
   const code = read('site.js').split('// Count public page visits only.')[1].split('// End page count.')[0];
   function simulate(url, online = true, frame = false) {
     const hits = [], handlers = new Set();
@@ -204,13 +204,13 @@ test('one public GoatCounter visit, isolated from private URLs and offline use',
     const [[u,options]] = hits;
     assert.equal(u.origin+u.pathname,'https://taione.goatcounter.com/count');
     assert.deepEqual([...u.searchParams.keys()],['p','t','rnd']);
-    assert.equal(u.searchParams.get('p'),'/webClinometer/');
-    assert.equal(u.searchParams.get('t'),'webClinometer');
+    assert.equal(u.searchParams.get('p'),'/clinometer/');
+    assert.equal(u.searchParams.get('t'),'clinometer');
     assert.equal(options.credentials,'omit');
     assert.equal(options.referrerPolicy,'origin');
   }
-  for (const addr of ['file:///webClinometer/index.html','http://localhost/webClinometer/',
-    'https://example.org/webClinometer/',entry+'other.html',entry+'offline.html',entry+'nested/']) {
+  for (const addr of ['file:///clinometer/index.html','http://localhost/clinometer/',
+    'https://example.org/clinometer/',entry+'other.html',entry+'offline.html',entry+'nested/']) {
     assert.equal(simulate(addr).length,0);
   }
   assert.equal(simulate(entry,false).length,0);

@@ -1,6 +1,6 @@
-# webClinometer
+# Bubble level
 
-[Open webClinometer](https://peterkuo.github.io/webClinometer/) · [Try the simulator](https://peterkuo.github.io/webClinometer/?demo=1) · [Standalone HTML](https://peterkuo.github.io/webClinometer/offline.html) · [Browse all apps](https://peterkuo.github.io/webApps/)
+[Open Bubble level](https://peterkuo.github.io/clinometer/) · [Try the simulator](https://peterkuo.github.io/clinometer/?demo=1) · [Standalone HTML](https://peterkuo.github.io/clinometer/offline.html) · [Browse all apps](https://peterkuo.github.io/apps/)
 
 Browser tabs check for a newer release each time you open or reload the page. Installed apps keep a separate cached version. Use **? → Check for updates and install** inside the installed app to upgrade it. The new version takes effect on the next launch. Clearing site data removes the installed copy. Save the offline HTML first to keep this version. Saved files never update themselves.
 
@@ -8,7 +8,7 @@ A pocket bubble level for iPhone, iPad, Android phones and Android tablets.
 
 ## Page views
 
-On the official site, [GoatCounter](https://www.goatcounter.com/help/privacy) counts online page visits under the fixed path `/webClinometer/`. The request uses a fixed title and a random cache buster. It excludes URL parameters, fragments, user input and actions. Local previews, offline launches and downloaded files skip counting.
+On the official site, [GoatCounter](https://www.goatcounter.com/help/privacy) counts online page visits under the fixed path `/clinometer/`. The request uses a fixed title and a random cache buster. It excludes URL parameters, fragments, user input and actions. Local previews, offline launches and downloaded files skip counting.
 
 ## Measure a surface
 
@@ -34,7 +34,7 @@ The globe menu offers 18 languages. Automatic uses the browser’s primary langu
 
 Open the installed app once online to cache it.
 
-With the website focused, use **Ctrl+S**, **⌘S** or **? → Download offline HTML**. Open the saved `webClinometer.html` in a browser with JavaScript enabled. The file includes all translations and the MIT license. Download again for updates. Local file viewers and browsers may restrict motion access. If that happens, use the installed app or HTTPS site.
+With the website focused, use **Ctrl+S**, **⌘S** or **? → Download offline HTML**. Open the saved `clinometer.html` in a browser with JavaScript enabled. The file includes all translations and the MIT license. Download again for updates. Local file viewers and browsers may restrict motion access. If that happens, use the installed app or HTTPS site.
 
 ## Development
 
@@ -50,7 +50,7 @@ node tools/preview.mjs 47952
 
 Open [the local preview](http://127.0.0.1:47952/). Use a new port for a fresh service worker cache. Run `node tools/icons.mjs` only to regenerate the three PNGs. Rebuild and commit `offline.html` with each source change.
 
-GitHub Pages serves the root of the main branch of [peterkuo/webClinometer](https://github.com/peterkuo/webClinometer). Publish only after authorization. Run `node tools/publish.mjs` on clean main with the confirmed origin. Verify the deployment, live version, actual measurements and new download separately.
+GitHub Pages serves the root of the main branch of [peterkuo/clinometer](https://github.com/peterkuo/clinometer). Publish only after authorization. Run `node tools/publish.mjs` on clean main with the confirmed origin. Verify the deployment, live version, actual measurements and new download separately.
 
 ## Author and license
 
