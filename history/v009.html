@@ -1,0 +1,1789 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; base-uri 'none'; form-action 'none'">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f5f4ee">
+  <meta name="description" content="webClinometer — a bubble level for phones and tablets. Check flat surfaces and edges, set a reference angle and hold a reading offline.">
+  <title>Bubble level · Bubble level</title>
+  <meta name="apple-mobile-web-app-title" content="Bubble level">
+  <meta name="application-name" content="Bubble level">
+  <meta name="robots" content="noindex">
+  <style>
+/* Keep controls clear of the status bar and the translucent upper edge. */
+:root {
+  --clear-top: calc(env(safe-area-inset-top, 0px) + 28px);
+}
+@supports (height: 1svh) {
+  :root { --clear-top: calc(env(safe-area-inset-top, 0px) + clamp(20px, 5.5svh, 52px)) }
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+:root {
+  color: #29322e;
+  background: #f5f4ee;
+  font: 16px/1.45 system-ui, sans-serif;
+  --muted: #616962;
+  --space: clamp(14px, 4vw, 52px);
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  padding: max(10px,var(--clear-top)) max(var(--space),env(safe-area-inset-right))
+    max(8px,env(safe-area-inset-bottom)) max(var(--space),env(safe-area-inset-left));
+}
+button, select { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation }
+button { background: none; border: 0; padding: 0; -webkit-tap-highlight-color: transparent }
+button, .globe {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+}
+:focus-visible, .globe:focus-within { outline: 3px solid #417767; outline-offset: 3px }
+svg:not(.mark, #ticks) {
+  width: 23px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+header {
+  display: flex;
+  align-items: center;
+  max-width: 1180px;
+  width: 100%;
+  margin: 0 auto;
+  color: #38413c;
+}
+.mark { width: 33px; margin-inline-end: 10px }
+strong { font-size: clamp(16px, 3.6vw, 19px); font-weight: 620; letter-spacing: -.045em }
+#version { margin: 3px auto 0 9px; font: 12px ui-monospace, monospace; color: var(--muted) }
+.globe { position: relative }
+select { position: absolute; inset: 0; opacity: 0; width: 100% }
+header button, .globe, #close { border-radius: 50% }
+@media (hover: hover) {
+  header button:hover, .globe:hover, #close:hover { background: #2020150c }
+}
+main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(16px, 4vh, 44px);
+  gap: clamp(14px, 4dvh, 44px);
+  padding-block: 14px 0;
+}
+#dial {
+  --size: min(89vw, 51vh, 512px);
+  --size: min(89vw, 51dvh, 512px);
+  position: relative;
+  width: var(--size);
+  max-width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: linear-gradient(155deg,#fff 8%,#d7d5ca 72%,#bab9b1);
+  box-shadow: 0 2px 3px #302a1b3b, 0 9px 12px -4px #392c1836,
+    0 21px 37px -10px #45341930, inset 0 1px 1px white, inset 0 -2px 3px #a7a69e;
+  isolation: isolate;
+  container-type: inline-size;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#dial::before, #ticks, .socket, .face, .vial, .vial::after, #bubble, .target, .cross, .cross::after {
+  position: absolute;
+  border-radius: 50%;
+}
+#dial::before {
+  content: "";
+  inset: 1.55%;
+  background: linear-gradient(145deg,#fafaf6,#eeede5 80%);
+  box-shadow: 0 -1px 1px #fff, 0 1px 2px #847d695c, inset 0 0 2px white;
+}
+#ticks { inset: 0; width: 100% }
+.socket {
+  inset: 9.6%;
+  padding: 1%;
+  background: linear-gradient(#99998c, #fffef6);
+  box-shadow: 0 -1px 2px #5554434a, 0 1px 1px white;
+}
+.face {
+  inset: 1%;
+  background: linear-gradient(155deg,#242921,#585e47 50%,#24291d 85%);
+  box-shadow: inset 0 1px 4px #1d1e16, 0 0 0 1px #292b25;
+}
+.vial {
+  inset: 2.1%;
+  overflow: hidden;
+  background: radial-gradient(circle at 49% 77%, #edfa91 0%, #deef7b 33%, #c9e361 64%, #a1c442 89%);
+  box-shadow: inset 0 1.7cqw 3cqw #222b10a1, inset 0 0 1.5cqw .4cqw #54661aab,
+    inset 0 -1.4cqw 1.4cqw #faffac, 0 1px 1px #ffffd997;
+}
+.vial::after {
+  content: "";
+  inset: 0;
+  background: radial-gradient(ellipse 60% 33% at 47% 16%,#fffff957, transparent 87%),
+    radial-gradient(circle at center, transparent 60%, #faffbd44 66%, #4a571f39 69%, transparent 71%);
+  box-shadow: inset 0 1.6cqw 2.5cqw #2730104f;
+}
+.cross {
+  inset: 50% 6%;
+  height: 1px;
+  border-radius: 0;
+  background: linear-gradient(90deg,#374719a6 33%, transparent 33% 67%,#374719a6 67%);
+}
+.cross::after {
+  content: "";
+  inset: 0;
+  background: inherit;
+  border-radius: 0;
+  transform: rotate(90deg);
+}
+.target {
+  inset: 37%;
+  border: max(2px, .76cqw) solid #303818;
+  box-shadow: 0 1px 1px #ffffdfaa, inset 0 1px 1px #ffffdfaa;
+}
+#bubble {
+  width: 19%;
+  aspect-ratio: 1;
+  left: 40.5%;
+  top: 40.5%;
+  will-change: transform;
+  background:
+    radial-gradient(ellipse 14% 10% at 31% 20%, #fffffff5 25%, #fff9 56%, transparent 100%),
+    radial-gradient(ellipse 33% 17% at 49% 83%, #fffff6ca, transparent 97%),
+    radial-gradient(circle at 47% 50%, #fcffe4 0%, #f2ffb0 48%, #cbe26a 62%, #879b36 67%, #4c5828 70%);
+  box-shadow: 0 0 0 1px #424c21, 0 .65cqw .75cqw #819630ba, 0 -.45cqw .65cqw #faffc5,
+    inset 0 .8cqw 1cqw #57632b9c, inset 0 -.4cqw .5cqw #fffdd98c;
+}
+#bubble::before {
+  content: "";
+  position: absolute;
+  inset: 8%;
+  border-radius: 50%;
+  border-top: .85cqw solid #fffffff2;
+  border-left: .4cqw solid transparent;
+  border-right: .4cqw solid transparent;
+  transform: rotate(-27deg);
+}
+.edge .face { background: linear-gradient(#e0dfd4,#efeee6); box-shadow: inset 0 1cqw 2cqw #4845324a }
+.edge .vial {
+  inset: 37% 4%;
+  border-radius: 14cqw;
+  box-shadow: inset 0 1.5cqw 2cqw #364010aa, inset 0 -1.3cqw 2cqw #ffffb0,
+    0 0 0 1.1cqw #383c28, 0 1.5cqw 2cqw #fff;
+}
+.edge .vial::after { border-radius: inherit; background: linear-gradient(#fffffa59,transparent 45%) }
+.edge #bubble { top: 50%; margin-top: -9.5% }
+.edge .target { inset: 0 37%; border-block: 0; border-radius: 0; box-shadow: none }
+.edge .cross { display: none }
+.demo #dial { touch-action: none; cursor: grab }
+.demo #dial:active { cursor: grabbing }
+.locked #dial { cursor: default; touch-action: auto }
+
+.panel {
+  width: min(100%, 356px);
+  text-align: center;
+}
+#value {
+  font: 500 clamp(54px, 9vh, 92px)/1.08 "Helvetica Neue", Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.045em;
+}
+#value span { position: absolute; font-size: .65em; margin: .05em 0 0 .06em }
+.status, .note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.status { min-height: 2em; font-weight: 550; font-size: clamp(16px, 2.2vh, 19px); color: #53594f }
+.status i { width: 9px; height: 9px; background: #ad6a2e; border-radius: 50% }
+.level .status { color: #406333 }
+.level .status i { background: #658d35; box-shadow: 0 0 0 4px #789c3a1a }
+.idle .status i { display: none }
+.locked .status i { background: #374c55; box-shadow: none }
+.actions {
+  display: flex;
+  gap: 16px;
+  margin: clamp(16px, 3.6vh, 38px) 0 9px;
+}
+.actions button, #retry {
+  flex: 1;
+  gap: 9px;
+  padding: 5px 8px;
+  height: clamp(54px, 7.4vh, 66px);
+  border-radius: 17px;
+  border: 1px solid #cecec4;
+  border-bottom-color: #b9baae;
+  background: linear-gradient(#fffefa,#ebeae2);
+  box-shadow: 0 2px 0 #c4c3b8, 0 4px 6px #39321c1c, inset 0 1px 2px white;
+  font-size: clamp(15px, 3.8vw, 17px);
+  line-height: 1.2;
+  font-weight: 550;
+  overflow-wrap: anywhere;
+}
+.actions button:active:not(:disabled), #retry:active { transform: translateY(2px); box-shadow: inset 0 1px 4px #35372422 }
+.actions button[aria-pressed=true], #start {
+  background: #354c40;
+  color: white;
+  border-color: #293c31;
+  box-shadow: 0 2px 0 #233228, 0 4px 6px #39321c1c;
+}
+button:disabled { cursor: default; opacity: .5 }
+.note { height: 46px; color: var(--muted); font-size: 14px; line-height: 1.4; text-wrap: balance }
+.note svg:not(.mark, #ticks) { width: 18px; display: none }
+.demo:not(.locked) .note svg:not(.mark, #ticks) { display: block }
+dialog {
+  color: inherit;
+  background: #faf9f4;
+  border: 0;
+  padding: 0 24px 24px;
+  width: min(92vw, 470px);
+  max-height: 82vh;
+  max-height: 82dvh;
+  border-radius: 22px;
+  box-shadow: 0 16px 60px #23211c33;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+}
+dialog::backdrop { background: #20241a66 }
+form { position: sticky; top: 0; background: inherit; display: flex; justify-content: space-between; align-items: center; padding-top: 10px }
+#close { font-size: 26px }
+h2 { font-size: 21px; margin-block: .6em }
+h3 { font-size: 16px; margin: 20px 0 0 }
+p { margin: .35em 0 1em }
+#retry { height: auto; width: 100%; margin-bottom: 18px }
+a, summary { color: #355d47; cursor: pointer }
+#offline { display: flex; gap: 6px; align-items: center; justify-content: space-between; min-height: 44px; flex-wrap: wrap }
+footer { padding-top: 14px; border-top: 1px solid #cbcbbf; color: var(--muted); font-size: 14px }
+pre { white-space: pre-wrap }
+@media (min-height: 760px) {
+  body { padding-top: max(22px,var(--clear-top)) }
+}
+@media (max-height: 670px) {
+  main { gap: 12px; padding-top: 6px }
+  #dial { --size: min(81vw, max(205px, 100dvh - 312px)) }
+  .actions { margin: 12px 0 5px }
+  .note { height: 40px; font-size: 13px }
+}
+@media (min-aspect-ratio: 6/5) and (min-width: 498px) {
+  main { flex-direction: row; gap: min(7vw, 114px); padding-block: 8px 5vh; direction: ltr }
+  #dial { --size: min(45vw, 72vh, 558px); --size: min(45vw, 72dvh, 558px) }
+  .panel { width: min(36vw, 360px) }
+  [dir=rtl] .panel { direction: rtl }
+  #value { font-size: clamp(56px, min(8vw, 15vh), 106px) }
+  .actions { margin-top: clamp(16px, 5vh, 54px) }
+}
+@media (min-aspect-ratio: 6/5) and (min-width: 498px) and (max-height: 499px) {
+  :root { --space: 14px }
+  main { gap: 4vw; padding-block: 4px 0 }
+  #dial { --size: min(42vw, max(180px, 100dvh - 86px)) }
+  .panel { width: min(44vw, 330px) }
+  .actions { gap: 10px; margin-top: 12px }
+  .actions button { height: 49px; font-size: 14px; border-radius: 13px; gap: 6px }
+}
+@media (max-width: 665px) and (orientation: landscape) {
+  .actions button svg { display: none }
+  .panel { width: 45vw }
+}
+@media (max-width: 358px) {
+  .mark { width: 26px; margin-inline-end: 5px }
+  #version { margin-left: 5px }
+  .actions { gap: 10px }
+  .actions button { gap: 6px; font-size: 14px }
+}
+
+#update:not([hidden]) {
+  display: block; width: 100%; height: auto; min-height: 44px; padding: 10px 14px;
+  font: inherit; font-weight: 600; white-space: normal; overflow-wrap: anywhere;
+  background: #206150; color: white; border: none; border-radius: 12px; cursor: pointer;
+}
+#update:disabled { opacity: .7 }
+#updateStatus:not(:empty) { display: block; margin: 8px 0; font-size: .95em }
+
+/* Keep the release chooser inside Help. Allow long labels and large text. */
+#versions, #versions * { box-sizing:border-box }
+#versions { margin-block:1rem; border-block:1px solid color-mix(in srgb, currentColor 22%, transparent); overflow-wrap:anywhere }
+#versions summary { display:list-item; margin:0; padding-block:12px; min-height:46px; font-weight:600; cursor:pointer }
+#versions[open] { padding-bottom:10px }
+#versions p { margin:6px 0 12px; font-size:.94rem; line-height:1.5 }
+.current-version { font-weight:600 }
+#pastVersions { list-style:none; padding:0; margin:0 }
+#pastVersions li { display:flex; align-items:center; gap:6px; padding:8px 0; border-top:1px solid color-mix(in srgb, currentColor 22%, transparent); flex-wrap:wrap }
+#pastVersions div { flex:1 0 6rem; font-weight:600; font-variant-numeric:tabular-nums }
+#pastVersions time { display:block; font-weight:400; font-size:.85rem; color:inherit }
+#pastVersions a,#allVersions { position:static; height:auto; border:0; margin:0; display:flex; align-items:center; justify-content:center; font:inherit; color:inherit; background:color-mix(in srgb, currentColor 13%, transparent); text-decoration:none; padding:8px 12px; border-radius:12px; min-width:48px; min-height:44px; text-align:center; touch-action:manipulation }
+#pastVersions span { display:flex; flex-wrap:wrap; gap:6px; flex:2 0 max-content; max-width:100% }
+#pastVersions a { flex:1 0 auto; min-width:4rem; max-width:100%; overflow-wrap:break-word }
+#allVersions { width:100%; margin-top:4px; cursor:pointer }
+#versions [hidden] { display:none }
+#versions :focus-visible { outline:2px solid currentColor; outline-offset:-2px }
+#pastVersions a:active { opacity:.72 }
+</style>
+</head>
+<body>
+  <header dir="ltr">
+    <svg class="mark" viewBox="0 0 36 24" aria-hidden="true">
+      <rect x="1" y="5" width="34" height="14" rx="7" fill="#cadf72" stroke="currentColor" stroke-width="2"/>
+      <path d="M11 5v14M25 5v14" stroke="currentColor" stroke-width="1.6"/>
+      <circle cx="18" cy="12" r="4.3" fill="#ffffef" stroke="currentColor" stroke-width="1.5"/>
+    </svg>
+    <strong>Bubble level</strong>
+    <small id="version"></small>
+    <label class="globe">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/>
+      </svg>
+      <select id="language" aria-label="Language"></select>
+    </label>
+    <button id="help" aria-label="Help" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="9.5"/><path d="M9.3 9a2.75 2.75 0 1 1 4.2 2.35Q12 12.2 12 13.5M12 16.5v.1"/>
+      </svg>
+    </button>
+  </header>
+  <main>
+    <div id="dial" dir="ltr">
+      <svg id="ticks" viewBox="0 0 400 400" aria-hidden="true"></svg>
+      <div class="socket">
+        <div class="face">
+          <div class="vial">
+            <div class="cross"></div>
+            <div id="bubble" hidden></div>
+            <div class="target"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="panel">
+      <div id="value" dir="ltr">–<span>°</span></div>
+      <div class="status" role="status"><i></i><span id="state"></span></div>
+      <div class="actions">
+        <button id="zero">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="1.5"/>
+            <path d="M12 2v4m0 12v4M2 12h4m12 0h4"/>
+          </svg>
+          <span></span>
+        </button>
+        <button id="hold">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="5" y="10" width="14" height="11" rx="2.5"/>
+            <path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/>
+          </svg>
+          <span></span>
+        </button>
+        <button id="start" hidden></button>
+        <button id="try" data-text="sim" hidden></button>
+      </div>
+      <div class="note">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M8 12V5a1.6 1.6 0 0 1 3.2 0v6-2a1.6 1.6 0 0 1 3.2 0v2-1a1.6 1.6 0 0 1 3.2 0v2a1.6 1.6 0 0 1 3.2 0v3q0 6-6 6H13q-4 0-6-3l-3-5c-1-2 1-3 2.5-1L8 14z"/>
+        </svg>
+        <span id="note"></span>
+      </div>
+    </div>
+  </main>
+  <dialog aria-labelledby="guide">
+    <form method="dialog">
+      <h2 id="guide" data-text="help">Help</h2>
+      <button id="close" aria-label="Close">×</button>
+    </form>
+    <p data-text="usage"></p>
+    <p data-text="limits"></p>
+    <button id="retry" data-text="retry" hidden></button>
+    <p data-text="fixedVersion"></p>
+    <footer>
+      <p data-text="author"></p>
+      <details dir="ltr" lang="en"><summary>© 2026 TaiOne · MIT License</summary><pre>MIT License
+
+Copyright (c) 2026 TaiOne
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre></details>
+    </footer>
+  </dialog>
+<script>
+const RELEASE = 'v009';
+</script>
+<script>
+'use strict';
+
+const messages = {
+  "en": {
+    "browserUpdates": "Your browser checks for updates when you open this page.",
+    "updates": "To update this installed app, select “Check for updates and install”. The new version takes effect next time you open it.",
+    "downloadHelp": "Save the current version as an offline HTML file. This does not update the installed app. Download again for a newer version.",
+    "fixedVersion": "The HTML file never updates itself, even online. Download it again for a newer version.",
+    "checkUpdate": "Check for updates and install",
+    "checking": "Checking…",
+    "latest": "Already up to date.",
+    "updated": "Update saved. It will apply next time you open the app.",
+    "updateFailed": "Update failed. Try again when online.",
+    "name": "English",
+    "language": "Language",
+    "auto": "Automatic",
+    "help": "Help",
+    "close": "Close",
+    "installApple": "In Safari, tap Share → Add to Home Screen → Add.",
+    "installAndroid": "In Chrome, open the ⋮ menu and choose Install or Add to Home screen. Follow the prompts.",
+    "download": "Download offline HTML",
+    "author": "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.",
+    "level": "Level",
+    "tilt": "Tilt",
+    "aligned": "At reference",
+    "relative": "Relative tilt",
+    "locked": "Reading held",
+    "hold": "Hold",
+    "release": "Resume",
+    "zero": "Set zero",
+    "reset": "Reset zero",
+    "enable": "Enable motion",
+    "retry": "Retry sensor",
+    "waiting": "Connecting…",
+    "prompt": "Motion access",
+    "promptHint": "Allow motion to measure tilt.",
+    "denied": "Access denied",
+    "deniedHint": "Allow motion in site settings and try again.",
+    "missing": "No reading",
+    "missingHint": "Move the device or open the HTTPS site.",
+    "sim": "Simulation",
+    "demo": "Simulation · Drag the bubble",
+    "usage": "Lay the device flat or rest an edge against a surface. The bubble moves to the high side. Center it to within 0.3°. Set zero to compare slopes. Changing the measuring face clears the reference. Hold freezes the reading.",
+    "limits": "For rough checks only. Cases and camera bumps affect readings. Use HTTPS and allow motion. Without sensor data you may see a simulation. Offline files may have limited sensor access."
+  },
+  "zh-TW": {
+    "browserUpdates": "連網開啟或重新載入時，瀏覽器會自動檢查並套用新版。",
+    "updates": "主畫面版只在你按「檢查更新並安裝」時更新，下次開啟時生效。",
+    "downloadHelp": "另存目前版本為離線 HTML。下載不會更新主畫面版。要用新版，請更新後再下載。",
+    "fixedVersion": "離線 HTML 即使連網也不會自動更新。想用新版時，請重新下載。",
+    "checkUpdate": "檢查更新並安裝",
+    "checking": "檢查中…",
+    "latest": "已是最新版。",
+    "updated": "新版已下載，下次開啟時生效。",
+    "updateFailed": "更新失敗，請確認連線後再試。",
+    "name": "繁體中文",
+    "language": "語言",
+    "auto": "自動偵測",
+    "help": "使用說明",
+    "close": "關閉",
+    "installApple": "在 Safari 點「分享」→「加入主畫面」→「加入」。",
+    "installAndroid": "在 Chrome 點「⋮」，選擇「安裝」或「加到主畫面」，再依畫面提示操作。",
+    "download": "下載離線版 HTML",
+    "author": "TaiOne，諧音「臺灣」。希望你喜歡這些小工具，也因此多喜歡臺灣一點。",
+    "level": "已水平",
+    "tilt": "傾斜",
+    "aligned": "已對齊零點",
+    "relative": "相對傾角",
+    "locked": "讀數已鎖定",
+    "hold": "鎖定讀數",
+    "release": "繼續量測",
+    "zero": "設為零點",
+    "reset": "還原零點",
+    "enable": "啟用感測器",
+    "retry": "重試感測器",
+    "waiting": "連接感測器中…",
+    "prompt": "需要動作權限",
+    "promptHint": "請允許存取動作與方向，才能量測傾角。",
+    "denied": "未取得權限",
+    "deniedHint": "請在網站設定允許動作與方向，再試一次。",
+    "missing": "沒有感測訊號",
+    "missingHint": "請輕動裝置，或用 HTTPS 開啟網站。",
+    "sim": "模擬模式",
+    "demo": "模擬模式 · 拖曳氣泡體驗",
+    "usage": "將裝置平放，或讓側邊貼齊物體。氣泡會往較高的一側移動，偏差在 0.3° 以內就算水平。點「設為零點」可比較兩個斜面，換邊或改成平放會清除零點。點「鎖定讀數」可拿起來看。",
+    "limits": "讀數僅供日常參考，保護殼和凸出的鏡頭都會影響結果。請用 HTTPS 開啟並允許動作存取。沒有感測訊號時可能會進入模擬模式。離線檔的感測器權限可能受限。"
+  },
+  "zh-CN": {
+    "browserUpdates": "浏览器每次打开时自动检查并更新。",
+    "updates": "主屏幕版仅在你点击“检查更新并安装”时更新，下次打开时生效。",
+    "downloadHelp": "将当前版本另存为离线 HTML。下载不会更新已安装的应用。更新后请重新下载。",
+    "fixedVersion": "离线 HTML 即使联网也不会自动更新。想用新版时，请重新下载。",
+    "checkUpdate": "检查更新并安装",
+    "checking": "检查中…",
+    "latest": "已是最新版。",
+    "updated": "新版已下载，下次打开时生效。",
+    "updateFailed": "更新失败，请检查网络后重试。",
+    "name": "简体中文",
+    "language": "语言",
+    "auto": "自动检测",
+    "help": "使用说明",
+    "close": "关闭",
+    "installApple": "在 Safari 中点“分享”→“添加到主屏幕”→“添加”。",
+    "installAndroid": "在 Chrome 中点按“⋮”，选择“安装”或“添加到主屏幕”，再按提示操作。",
+    "download": "下载离线版 HTML",
+    "author": "TaiOne，谐音“台湾”。希望你喜欢这些小工具，也因此多喜欢台湾一点。",
+    "level": "已水平",
+    "tilt": "倾斜",
+    "aligned": "已对齐零点",
+    "relative": "相对倾角",
+    "locked": "读数已锁定",
+    "hold": "锁定读数",
+    "release": "继续测量",
+    "zero": "设为零点",
+    "reset": "还原零点",
+    "enable": "启用传感器",
+    "retry": "重试传感器",
+    "waiting": "正在连接…",
+    "prompt": "需要运动权限",
+    "promptHint": "请允许运动和方向访问以测量倾角。",
+    "denied": "权限被拒绝",
+    "deniedHint": "请在网站设置中允许运动访问，然后重试。",
+    "missing": "无传感器信号",
+    "missingHint": "请轻动设备，或通过 HTTPS 打开网站。",
+    "sim": "模拟模式",
+    "demo": "模拟模式 · 拖动气泡体验",
+    "usage": "将设备平放或让侧边紧贴物体。气泡会移向较高的一侧，偏差不超过 0.3° 即为水平。设置零点可比较坡度，切换测量面会清除零点。锁定后可拿起查看读数。",
+    "limits": "读数仅供参考，保护壳和凸起的镜头会影响结果。请使用 HTTPS 并允许运动访问。没有信号时可能显示模拟模式。离线文件的传感器权限可能受限。"
+  },
+  "ja": {
+    "browserUpdates": "ブラウザでは開くたびに更新を確認します。",
+    "updates": "インストール版は「更新を確認してインストール」を押したときだけ更新され、次回起動時に反映されます。",
+    "downloadHelp": "現在の版をオフライン用 HTML として保存します。インストール版は更新されません。更新後に再度ダウンロードしてください。",
+    "fixedVersion": "HTML ファイルはオンラインでも自動更新されません。新版を使うには再度ダウンロードしてください。",
+    "checkUpdate": "更新を確認してインストール",
+    "checking": "確認中…",
+    "latest": "最新のバージョンです。",
+    "updated": "次回起動時に新しいバージョンが適用されます。",
+    "updateFailed": "更新できませんでした。接続を確認して再試行してください。",
+    "name": "日本語",
+    "language": "言語",
+    "auto": "自動",
+    "help": "使い方",
+    "close": "閉じる",
+    "installApple": "Safari で「共有」→「ホーム画面に追加」→「追加」。",
+    "installAndroid": "Chrome で「⋮」をタップし、「インストール」または「ホーム画面に追加」を選んで画面の指示に従います。",
+    "download": "オフライン版 HTML を保存",
+    "author": "TaiOne は「台湾」と響きが似ています。この小さなツールを気に入って、台湾のことも少し好きになってくれたらうれしいです。",
+    "level": "水平",
+    "tilt": "傾き",
+    "aligned": "基準と一致",
+    "relative": "相対角度",
+    "locked": "固定中",
+    "hold": "固定",
+    "release": "再開",
+    "zero": "ゼロ設定",
+    "reset": "ゼロ解除",
+    "enable": "センサーを有効にする",
+    "retry": "再試行",
+    "waiting": "接続中…",
+    "prompt": "モーションの許可",
+    "promptHint": "傾きを測るにはアクセスを許可してください。",
+    "denied": "アクセス拒否",
+    "deniedHint": "サイト設定でモーションを許可して再試行してください。",
+    "missing": "信号なし",
+    "missingHint": "端末を少し動かすか HTTPS で開いてください。",
+    "sim": "シミュレーション",
+    "demo": "シミュレーション · 気泡をドラッグ",
+    "usage": "端末を平らに置くか側面を当てます。気泡は高い方へ移動し、0.3° 以内で水平と表示します。ゼロ設定で傾きを比較できます。測定面を変えると基準が消えます。固定すると値を保持します。",
+    "limits": "目安としてお使いください。ケースやカメラの突起は誤差の原因になります。HTTPS で開きモーションを許可してください。信号がないと模擬表示になる場合があります。オフラインファイルではセンサーが制限されることがあります。"
+  },
+  "ko": {
+    "browserUpdates": "브라우저에서는 열 때마다 업데이트를 확인합니다.",
+    "updates": "설치된 앱은 ‘업데이트 확인 및 설치’를 누를 때만 업데이트됩니다. 다음 실행부터 적용됩니다.",
+    "downloadHelp": "현재 버전을 오프라인 HTML로 저장합니다. 설치된 앱은 업데이트되지 않습니다. 업데이트 후 다시 다운로드하세요.",
+    "fixedVersion": "HTML 파일은 인터넷에 연결해도 자동으로 업데이트되지 않습니다. 새 버전은 다시 다운로드하세요.",
+    "checkUpdate": "업데이트 확인 및 설치",
+    "checking": "확인 중…",
+    "latest": "최신 버전입니다.",
+    "updated": "새 버전은 다음에 열 때 적용됩니다.",
+    "updateFailed": "업데이트에 실패했습니다. 연결을 확인하고 다시 시도하세요.",
+    "name": "한국어",
+    "language": "언어",
+    "auto": "자동",
+    "help": "도움말",
+    "close": "닫기",
+    "installApple": "Safari에서 공유 → 홈 화면에 추가 → 추가를 탭하세요.",
+    "installAndroid": "Chrome에서 ⋮ 메뉴를 열고 설치 또는 홈 화면에 추가를 선택한 다음 화면 안내를 따르세요.",
+    "download": "오프라인 HTML 다운로드",
+    "author": "TaiOne은 대만의 영어 이름인 Taiwan과 발음이 비슷해요. 이 작은 도구들이 마음에 드셨다면 대만도 조금 더 좋아해 주시면 좋겠어요.",
+    "level": "수평",
+    "tilt": "기울기",
+    "aligned": "기준과 일치",
+    "relative": "상대 각도",
+    "locked": "측정값 고정됨",
+    "hold": "고정",
+    "release": "계속",
+    "zero": "영점 설정",
+    "reset": "영점 해제",
+    "enable": "센서 활성화",
+    "retry": "센서 재시도",
+    "waiting": "연결 중…",
+    "prompt": "동작 권한 필요",
+    "promptHint": "기울기를 측정하려면 동작을 허용하세요.",
+    "denied": "권한 거부됨",
+    "deniedHint": "사이트 설정에서 동작을 허용한 후 다시 시도하세요.",
+    "missing": "신호 없음",
+    "missingHint": "기기를 움직이거나 HTTPS로 여세요.",
+    "sim": "시뮬레이션",
+    "demo": "시뮬레이션 · 기포를 드래그하세요",
+    "usage": "기기를 평평하게 놓거나 모서리를 대세요. 기포는 높은 쪽으로 이동하며 0.3° 이내면 수평입니다. 영점을 설정해 경사를 비교하세요. 측정 면을 바꾸면 영점이 해제됩니다. 고정하면 측정값이 유지됩니다.",
+    "limits": "참고용입니다. 케이스와 카메라 돌출부가 오차를 만듭니다. HTTPS에서 동작을 허용하세요. 신호가 없으면 시뮬레이션이 표시될 수 있습니다. 오프라인 파일에서는 센서 사용이 제한될 수 있습니다."
+  },
+  "es": {
+    "browserUpdates": "El navegador busca actualizaciones al abrir la página.",
+    "updates": "Para actualizar la aplicación instalada, pulsa «Buscar e instalar actualizaciones». El cambio se aplicará al volver a abrirla.",
+    "downloadHelp": "Guarda la versión actual como HTML sin conexión. La descarga no actualiza la aplicación instalada. Vuelve a descargar el archivo tras actualizar.",
+    "fixedVersion": "El archivo HTML no se actualiza automáticamente, ni siquiera con conexión. Vuelve a descargarlo para obtener una versión nueva.",
+    "checkUpdate": "Buscar e instalar actualizaciones",
+    "checking": "Buscando…",
+    "latest": "Ya tienes la última versión.",
+    "updated": "La actualización se aplicará la próxima vez que abras la aplicación.",
+    "updateFailed": "No se pudo actualizar. Comprueba la conexión y vuelve a intentarlo.",
+    "name": "Español",
+    "language": "Idioma",
+    "auto": "Automático",
+    "help": "Ayuda",
+    "close": "Cerrar",
+    "installApple": "En Safari, toca Compartir → Añadir a pantalla de inicio → Añadir.",
+    "installAndroid": "En Chrome, abre el menú ⋮, elige Instalar o Añadir a la pantalla de inicio y sigue las instrucciones.",
+    "download": "Descargar HTML sin conexión",
+    "author": "TaiOne suena a Taiwán. Si te gustan estas pequeñas herramientas, espero que también le tomes un poco más de cariño a Taiwán.",
+    "level": "Nivelado",
+    "tilt": "Inclinación",
+    "aligned": "En referencia",
+    "relative": "Ángulo relativo",
+    "locked": "Lectura fija",
+    "hold": "Fijar",
+    "release": "Reanudar",
+    "zero": "Poner a cero",
+    "reset": "Restablecer",
+    "enable": "Activar sensor",
+    "retry": "Reintentar",
+    "waiting": "Conectando…",
+    "prompt": "Acceso al movimiento",
+    "promptHint": "Permite el movimiento para medir la inclinación.",
+    "denied": "Acceso denegado",
+    "deniedHint": "Permite el movimiento en los ajustes del sitio.",
+    "missing": "Sin señal",
+    "missingHint": "Mueve el dispositivo o abre el sitio con HTTPS.",
+    "sim": "Simulación",
+    "demo": "Simulación · Arrastra la burbuja",
+    "usage": "Apoya el dispositivo plano o de canto. La burbuja va al lado alto. El margen de nivel es de 0,3°. Pon a cero para comparar pendientes. Al cambiar de cara se borra la referencia. Fija la lectura para conservarla.",
+    "limits": "Medida aproximada. La funda y la cámara pueden afectar al resultado. Usa HTTPS y permite el movimiento. Sin señal puede aparecer una simulación. El archivo sin conexión puede tener acceso limitado al sensor."
+  },
+  "pt": {
+    "browserUpdates": "O navegador procura atualizações ao abrir a página.",
+    "updates": "Para atualizar o aplicativo instalado, toque em “Verificar e instalar atualizações”. A nova versão será usada na próxima abertura.",
+    "downloadHelp": "Salva a versão atual como HTML offline. O download não atualiza o aplicativo instalado. Baixe o arquivo novamente após atualizar.",
+    "fixedVersion": "O arquivo HTML não se atualiza sozinho, mesmo com internet. Baixe-o novamente para obter uma versão mais recente.",
+    "checkUpdate": "Verificar e instalar atualizações",
+    "checking": "Verificando…",
+    "latest": "Você já tem a versão mais recente.",
+    "updated": "A nova versão será aplicada na próxima vez que abrir o app.",
+    "updateFailed": "Falha ao atualizar. Confira a conexão e tente novamente.",
+    "name": "Português",
+    "language": "Idioma",
+    "auto": "Automático",
+    "help": "Ajuda",
+    "close": "Fechar",
+    "installApple": "No Safari, toque em Compartilhar → Adicionar à Tela de Início → Adicionar.",
+    "installAndroid": "No Chrome, abra o menu ⋮, escolha Instalar ou Adicionar à tela inicial e siga as instruções.",
+    "download": "Baixar HTML para uso offline",
+    "author": "TaiOne soa como Taiwan. Se você gostar destas pequenas ferramentas, espero que goste um pouquinho mais de Taiwan também.",
+    "level": "Nivelado",
+    "tilt": "Inclinação",
+    "aligned": "Na referência",
+    "relative": "Ângulo relativo",
+    "locked": "Leitura fixa",
+    "hold": "Fixar",
+    "release": "Retomar",
+    "zero": "Zerar",
+    "reset": "Restaurar",
+    "enable": "Ativar sensor",
+    "retry": "Tentar de novo",
+    "waiting": "Conectando…",
+    "prompt": "Acesso ao movimento",
+    "promptHint": "Permita o movimento para medir a inclinação.",
+    "denied": "Acesso negado",
+    "deniedHint": "Permita o movimento nas opções do site.",
+    "missing": "Sem sinal",
+    "missingHint": "Mova o dispositivo ou abra o site com HTTPS.",
+    "sim": "Simulação",
+    "demo": "Simulação · Arraste a bolha",
+    "usage": "Apoie o aparelho deitado ou de lado. A bolha vai para o lado mais alto. A tolerância é de 0,3°. Zere para comparar inclinações. Mudar a face de apoio apaga a referência. Fixe para manter a leitura.",
+    "limits": "Uso aproximado. A capa e a câmera podem afetar a leitura. Use HTTPS e permita o movimento. Sem sinal, pode aparecer uma simulação. O arquivo offline pode limitar o acesso ao sensor."
+  },
+  "fr": {
+    "browserUpdates": "Le navigateur recherche les mises à jour à chaque ouverture.",
+    "updates": "Pour mettre à jour l’application installée, choisissez « Rechercher et installer les mises à jour ». La mise à jour prendra effet à la prochaine ouverture.",
+    "downloadHelp": "Enregistre la version actuelle en HTML hors ligne sans mettre à jour l’application installée. Téléchargez à nouveau le fichier après la mise à jour.",
+    "fixedVersion": "Le fichier HTML ne se met jamais à jour automatiquement, même en ligne. Téléchargez-le à nouveau pour obtenir une version plus récente.",
+    "checkUpdate": "Rechercher et installer les mises à jour",
+    "checking": "Vérification…",
+    "latest": "La version est à jour.",
+    "updated": "La mise à jour s’appliquera à la prochaine ouverture.",
+    "updateFailed": "Échec de la mise à jour. Vérifiez la connexion et réessayez.",
+    "name": "Français",
+    "language": "Langue",
+    "auto": "Automatique",
+    "help": "Aide",
+    "close": "Fermer",
+    "installApple": "Dans Safari, touchez Partager → Sur l’écran d’accueil → Ajouter.",
+    "installAndroid": "Dans Chrome, ouvrez le menu ⋮, choisissez Installer ou Ajouter à l’écran d’accueil, puis suivez les instructions.",
+    "download": "Télécharger le fichier HTML hors ligne",
+    "author": "TaiOne se prononce presque comme Taïwan. Si ces petits outils vous plaisent, j’espère qu’ils vous feront aimer Taïwan un peu plus.",
+    "level": "De niveau",
+    "tilt": "Inclinaison",
+    "aligned": "Sur le repère",
+    "relative": "Angle relatif",
+    "locked": "Mesure figée",
+    "hold": "Figer",
+    "release": "Reprendre",
+    "zero": "Zéro relatif",
+    "reset": "Réinitialiser",
+    "enable": "Activer le capteur",
+    "retry": "Réessayer",
+    "waiting": "Connexion…",
+    "prompt": "Accès au mouvement",
+    "promptHint": "Autorisez le mouvement pour mesurer la pente.",
+    "denied": "Accès refusé",
+    "deniedHint": "Autorisez le mouvement dans les réglages du site.",
+    "missing": "Aucun signal",
+    "missingHint": "Bougez l’appareil ou ouvrez le site en HTTPS.",
+    "sim": "Simulation",
+    "demo": "Simulation · Déplacez la bulle",
+    "usage": "Posez l’appareil à plat ou sur la tranche. La bulle va vers le côté haut. La tolérance est de 0,3°. Utilisez le zéro relatif pour comparer les pentes. Changer de face efface le repère. Figez la mesure pour la conserver.",
+    "limits": "Mesure indicative. La coque et l’objectif peuvent la fausser. Utilisez HTTPS et autorisez le mouvement. Sans signal, une simulation peut apparaître. Le fichier hors ligne peut limiter l’accès au capteur."
+  },
+  "de": {
+    "browserUpdates": "Der Browser sucht bei jedem Öffnen nach Updates.",
+    "updates": "Zum Aktualisieren der installierten App „Updates suchen und installieren“ wählen. Die neue Version wird beim nächsten Öffnen aktiv.",
+    "downloadHelp": "Speichert die aktuelle Version als Offline-HTML. Die installierte App bleibt unverändert. Nach einem Update die Datei erneut herunterladen.",
+    "fixedVersion": "Die HTML-Datei wird auch mit Internetverbindung nicht automatisch aktualisiert. Lade sie für eine neuere Version erneut herunter.",
+    "checkUpdate": "Updates suchen und installieren",
+    "checking": "Suche läuft…",
+    "latest": "Die Version ist aktuell.",
+    "updated": "Das Update wird beim nächsten Öffnen wirksam.",
+    "updateFailed": "Update fehlgeschlagen. Prüfe die Verbindung und versuche es erneut.",
+    "name": "Deutsch",
+    "language": "Sprache",
+    "auto": "Automatisch",
+    "help": "Hilfe",
+    "close": "Schließen",
+    "installApple": "In Safari auf Teilen → Zum Home-Bildschirm → Hinzufügen tippen.",
+    "installAndroid": "Öffne in Chrome das Menü ⋮, wähle „Installieren“ oder „Zum Startbildschirm hinzufügen“ und folge den Anweisungen.",
+    "download": "HTML für die Offline-Nutzung laden",
+    "author": "TaiOne klingt wie Taiwan. Wenn dir diese kleinen Helfer gefallen, hoffe ich, dass dir auch Taiwan ein wenig mehr ans Herz wächst.",
+    "level": "Waagerecht",
+    "tilt": "Neigung",
+    "aligned": "Am Nullpunkt",
+    "relative": "Relative Neigung",
+    "locked": "Wert gehalten",
+    "hold": "Halten",
+    "release": "Weiter",
+    "zero": "Null setzen",
+    "reset": "Zurücksetzen",
+    "enable": "Sensor aktivieren",
+    "retry": "Erneut versuchen",
+    "waiting": "Verbinden…",
+    "prompt": "Bewegungszugriff",
+    "promptHint": "Zum Messen Bewegungsdaten erlauben.",
+    "denied": "Zugriff verweigert",
+    "deniedHint": "Bewegung in den Website-Einstellungen erlauben.",
+    "missing": "Kein Signal",
+    "missingHint": "Gerät bewegen oder Website mit HTTPS öffnen.",
+    "sim": "Simulation",
+    "demo": "Simulation · Blase ziehen",
+    "usage": "Gerät flach oder auf eine Kante legen. Die Blase steigt zur höheren Seite. Toleranz 0,3°. Zum Vergleichen Null setzen. Ein Wechsel der Auflagefläche löscht den Bezug. Halten friert den Wert ein.",
+    "limits": "Nur zur Orientierung. Hülle und Kamera können den Wert verfälschen. HTTPS verwenden und Bewegung erlauben. Ohne Signal kann eine Simulation erscheinen. Offline-Dateien haben eventuell keinen Sensorzugriff."
+  },
+  "it": {
+    "browserUpdates": "Il browser cerca aggiornamenti a ogni apertura.",
+    "updates": "Per aggiornare l’app installata, seleziona «Cerca e installa aggiornamenti». La nuova versione sarà attiva alla prossima apertura.",
+    "downloadHelp": "Salva la versione attuale come HTML offline senza aggiornare l’app installata. Scarica di nuovo il file dopo l’aggiornamento.",
+    "fixedVersion": "Il file HTML non si aggiorna da solo, nemmeno online. Scaricalo di nuovo per ottenere una versione più recente.",
+    "checkUpdate": "Cerca e installa aggiornamenti",
+    "checking": "Verifica in corso…",
+    "latest": "Hai già la versione più recente.",
+    "updated": "L’aggiornamento sarà applicato alla prossima apertura.",
+    "updateFailed": "Aggiornamento non riuscito. Verifica la connessione e riprova.",
+    "name": "Italiano",
+    "language": "Lingua",
+    "auto": "Automatica",
+    "help": "Guida",
+    "close": "Chiudi",
+    "installApple": "In Safari tocca Condividi → Aggiungi alla schermata Home → Aggiungi.",
+    "installAndroid": "In Chrome, apri il menu ⋮, scegli Installa o Aggiungi a schermata Home e segui le istruzioni.",
+    "download": "Scarica HTML per l’uso offline",
+    "author": "TaiOne suona come Taiwan. Se questi piccoli strumenti ti piacciono, spero che ti facciano amare un po’ di più anche Taiwan.",
+    "level": "In piano",
+    "tilt": "Inclinazione",
+    "aligned": "Sul riferimento",
+    "relative": "Angolo relativo",
+    "locked": "Lettura bloccata",
+    "hold": "Blocca",
+    "release": "Riprendi",
+    "zero": "Azzera",
+    "reset": "Ripristina",
+    "enable": "Attiva sensore",
+    "retry": "Riprova",
+    "waiting": "Connessione…",
+    "prompt": "Accesso al movimento",
+    "promptHint": "Consenti il movimento per misurare l’inclinazione.",
+    "denied": "Accesso negato",
+    "deniedHint": "Consenti il movimento nelle impostazioni del sito.",
+    "missing": "Nessun segnale",
+    "missingHint": "Muovi il dispositivo o usa HTTPS.",
+    "sim": "Simulazione",
+    "demo": "Simulazione · Trascina la bolla",
+    "usage": "Appoggia il dispositivo in piano o su un bordo. La bolla va verso il lato alto. Tolleranza di 0,3°. Azzera per confrontare due pendenze. Cambiando lato si perde il riferimento. Blocca per conservare la misura.",
+    "limits": "Misura indicativa. Custodia e fotocamera possono alterarla. Usa HTTPS e consenti il movimento. Senza segnale può apparire una simulazione. Il file offline può limitare l’accesso al sensore."
+  },
+  "ru": {
+    "browserUpdates": "При каждом открытии браузер проверяет обновления.",
+    "updates": "Чтобы обновить установленное приложение, нажмите «Проверить и установить обновления». Новая версия откроется при следующем запуске.",
+    "downloadHelp": "Сохраните текущую версию в автономный HTML-файл. Скачивание не обновляет установленное приложение. После обновления скачайте файл снова.",
+    "fixedVersion": "HTML-файл не обновляется автоматически даже при подключении к интернету. Чтобы получить новую версию, скачайте файл ещё раз.",
+    "checkUpdate": "Проверить и установить обновления",
+    "checking": "Проверка…",
+    "latest": "У вас последняя версия.",
+    "updated": "Новая версия будет доступна при следующем запуске.",
+    "updateFailed": "Не удалось обновить. Проверьте подключение и повторите попытку.",
+    "name": "Русский",
+    "language": "Язык",
+    "auto": "Автоматически",
+    "help": "Справка",
+    "close": "Закрыть",
+    "installApple": "В Safari нажмите «Поделиться» → «На экран Домой» → «Добавить».",
+    "installAndroid": "В Chrome откройте меню ⋮, выберите «Установить» или «Добавить на главный экран» и следуйте инструкциям.",
+    "download": "Скачать HTML для работы офлайн",
+    "author": "TaiOne созвучно слову «Тайвань». Надеюсь, если вам понравятся эти маленькие инструменты, Тайвань тоже станет вам чуточку ближе.",
+    "level": "Ровно",
+    "tilt": "Наклон",
+    "aligned": "На отметке",
+    "relative": "Относительный угол",
+    "locked": "Замер сохранён",
+    "hold": "Зафиксировать",
+    "release": "Продолжить",
+    "zero": "Задать ноль",
+    "reset": "Сбросить",
+    "enable": "Включить датчик",
+    "retry": "Повторить",
+    "waiting": "Подключение…",
+    "prompt": "Доступ к движению",
+    "promptHint": "Разрешите доступ к движению для замера угла.",
+    "denied": "Доступ запрещён",
+    "deniedHint": "Разрешите движение в настройках сайта.",
+    "missing": "Нет сигнала",
+    "missingHint": "Подвигайте устройство или откройте сайт по HTTPS.",
+    "sim": "Симуляция",
+    "demo": "Симуляция · Двигайте пузырёк",
+    "usage": "Положите устройство плашмя или на ребро. Пузырёк движется к верхней стороне. Допуск 0,3°. Задайте ноль для сравнения углов. При смене грани отметка сбросится. Зафиксируйте показание, чтобы его прочитать.",
+    "limits": "Замер приблизительный. Чехол и камера могут искажать результат. Используйте HTTPS и разрешите доступ к движению. Без сигнала возможна симуляция. В локальном файле доступ к датчику может быть ограничен."
+  },
+  "tr": {
+    "browserUpdates": "Tarayıcı her açılışta güncellemeleri denetler.",
+    "updates": "Yüklü uygulamayı güncellemek için “Güncellemeleri denetle ve yükle” seçeneğine dokunun. Yeni sürüm bir sonraki açılışta etkinleşir.",
+    "downloadHelp": "Geçerli sürümü çevrimdışı HTML olarak kaydeder. Yüklü uygulama güncellenmez. Güncellemeden sonra dosyayı yeniden indirin.",
+    "fixedVersion": "HTML dosyası internete bağlıyken bile otomatik olarak güncellenmez. Yeni sürüm için dosyayı yeniden indirin.",
+    "checkUpdate": "Güncellemeleri denetle ve yükle",
+    "checking": "Kontrol ediliyor…",
+    "latest": "Sürüm güncel.",
+    "updated": "Güncelleme bir sonraki açılışta uygulanacak.",
+    "updateFailed": "Güncelleme başarısız. Bağlantıyı kontrol edip tekrar deneyin.",
+    "name": "Türkçe",
+    "language": "Dil",
+    "auto": "Otomatik",
+    "help": "Yardım",
+    "close": "Kapat",
+    "installApple": "Safari’de Paylaş → Ana Ekrana Ekle → Ekle seçeneklerine dokunun.",
+    "installAndroid": "Chrome’da ⋮ menüsünü açın, Yükle veya Ana ekrana ekle seçeneğine dokunun ve talimatları izleyin.",
+    "download": "Çevrimdışı HTML dosyasını indir",
+    "author": "TaiOne, Tayvan gibi okunuyor. Umarım bu küçük araçları beğenir ve Tayvan’ı da biraz daha seversiniz.",
+    "level": "Yatay",
+    "tilt": "Eğim",
+    "aligned": "Referansta",
+    "relative": "Bağıl açı",
+    "locked": "Ölçüm sabit",
+    "hold": "Sabitle",
+    "release": "Devam et",
+    "zero": "Sıfırla",
+    "reset": "Geri al",
+    "enable": "Sensörü aç",
+    "retry": "Tekrar dene",
+    "waiting": "Bağlanıyor…",
+    "prompt": "Hareket izni",
+    "promptHint": "Eğimi ölçmek için harekete izin verin.",
+    "denied": "Erişim reddedildi",
+    "deniedHint": "Site ayarlarında harekete izin verin.",
+    "missing": "Sinyal yok",
+    "missingHint": "Cihazı hareket ettirin veya HTTPS kullanın.",
+    "sim": "Simülasyon",
+    "demo": "Simülasyon · Kabarcığı sürükleyin",
+    "usage": "Cihazı düz veya kenarı üzerine koyun. Kabarcık yüksek tarafa gider. Tolerans 0,3°’dir. Eğimleri karşılaştırmak için sıfırlayın. Yüzey değişince referans silinir. Değeri korumak için sabitleyin.",
+    "limits": "Yaklaşık ölçümdür. Kılıf ve kamera sonucu etkileyebilir. HTTPS kullanın ve harekete izin verin. Sinyal yoksa simülasyon gösterilebilir. Çevrimdışı dosyada sensör erişimi sınırlı olabilir."
+  },
+  "ar": {
+    "browserUpdates": "يتحقق المتصفح من التحديثات عند كل فتح.",
+    "updates": "لتحديث التطبيق المثبّت، اختر «التحقق من التحديثات وتثبيتها». يسري التحديث عند فتح التطبيق مجددًا.",
+    "downloadHelp": "احفظ الإصدار الحالي كملف HTML للاستخدام دون اتصال. لا يؤدي التنزيل إلى تحديث التطبيق المثبّت. نزّل الملف مجددًا بعد التحديث.",
+    "fixedVersion": "لا يتحدّث ملف HTML تلقائيًا حتى عند الاتصال بالإنترنت. نزّله مرة أخرى للحصول على إصدار أحدث.",
+    "checkUpdate": "التحقق من التحديثات وتثبيتها",
+    "checking": "جارٍ التحقّق…",
+    "latest": "لديك أحدث إصدار.",
+    "updated": "سيُطبَّق التحديث عند فتح التطبيق في المرة القادمة.",
+    "updateFailed": "تعذّر التحديث. تحقّق من الاتصال وحاول مجددًا.",
+    "name": "العربية",
+    "language": "اللغة",
+    "auto": "تلقائي",
+    "help": "المساعدة",
+    "close": "إغلاق",
+    "installApple": "في Safari اختر مشاركة ← إضافة إلى الشاشة الرئيسية ← إضافة.",
+    "installAndroid": "في Chrome، افتح قائمة ⋮ واختر «تثبيت» أو «إضافة إلى الشاشة الرئيسية»، ثم اتبع التعليمات.",
+    "download": "تنزيل ملف HTML للعمل دون اتصال",
+    "author": "يُشبه نطق TaiOne اسم تايوان. إذا أعجبتك هذه الأدوات الصغيرة، فأتمنى أن تحبّ تايوان أكثر قليلًا أيضًا.",
+    "level": "مستوٍ",
+    "tilt": "الميل",
+    "aligned": "عند المرجع",
+    "relative": "الميل النسبي",
+    "locked": "القراءة مثبّتة",
+    "hold": "تثبيت",
+    "release": "متابعة",
+    "zero": "ضبط الصفر",
+    "reset": "إعادة الضبط",
+    "enable": "تفعيل المستشعر",
+    "retry": "إعادة المحاولة",
+    "waiting": "جارٍ الاتصال…",
+    "prompt": "إذن الحركة",
+    "promptHint": "اسمح بالوصول إلى الحركة لقياس الميل.",
+    "denied": "رُفض الوصول",
+    "deniedHint": "اسمح بالحركة في إعدادات الموقع ثم أعد المحاولة.",
+    "missing": "لا توجد إشارة",
+    "missingHint": "حرّك الجهاز أو افتح الموقع عبر HTTPS.",
+    "sim": "محاكاة",
+    "demo": "محاكاة · اسحب الفقاعة",
+    "usage": "ضع الجهاز مسطحًا أو على حافته. تتجه الفقاعة نحو الجانب الأعلى. هامش الاستواء 0.3°. اضبط الصفر لمقارنة الميل. يتلاشى المرجع عند تغيير وجه القياس. ثبّت القراءة للاحتفاظ بها.",
+    "limits": "القياس تقريبي. قد يؤثر الغطاء وبروز الكاميرا في النتيجة. استخدم HTTPS واسمح بالحركة. قد تظهر محاكاة عند غياب الإشارة. قد يقيّد الملف المحلي الوصول إلى المستشعر."
+  },
+  "hi": {
+    "browserUpdates": "ब्राउज़र हर बार खोलने पर अपडेट जाँचता है।",
+    "updates": "इंस्टॉल किए गए ऐप को अपडेट करने के लिए “अपडेट देखें और इंस्टॉल करें” चुनें। अगली बार खोलने पर नया संस्करण चलेगा।",
+    "downloadHelp": "मौजूदा संस्करण को ऑफ़लाइन HTML फ़ाइल में सहेजें। डाउनलोड से इंस्टॉल किया गया ऐप अपडेट नहीं होगा। अपडेट के बाद फ़ाइल फिर डाउनलोड करें।",
+    "fixedVersion": "इंटरनेट से जुड़े होने पर भी HTML फ़ाइल अपने आप अपडेट नहीं होती। नए संस्करण के लिए इसे दोबारा डाउनलोड करें।",
+    "checkUpdate": "अपडेट देखें और इंस्टॉल करें",
+    "checking": "जाँच जारी है…",
+    "latest": "आपके पास नवीनतम संस्करण है।",
+    "updated": "अगली बार ऐप खोलने पर नया संस्करण लागू होगा।",
+    "updateFailed": "अपडेट नहीं हुआ। कनेक्शन जाँचकर फिर प्रयास करें।",
+    "name": "हिन्दी",
+    "language": "भाषा",
+    "auto": "स्वचालित",
+    "help": "सहायता",
+    "close": "बंद करें",
+    "installApple": "Safari में शेयर करें → होम स्क्रीन पर जोड़ें → जोड़ें पर टैप करें।",
+    "installAndroid": "Chrome में ⋮ मेन्यू खोलें, इंस्टॉल करें या होम स्क्रीन पर जोड़ें चुनें और निर्देशों का पालन करें।",
+    "download": "ऑफ़लाइन इस्तेमाल के लिए HTML डाउनलोड करें",
+    "author": "TaiOne सुनने में ताइवान जैसा लगता है। उम्मीद है कि अगर आपको ये छोटे-छोटे टूल पसंद आएँ, तो ताइवान भी थोड़ा और प्यारा लगेगा।",
+    "level": "समतल",
+    "tilt": "झुकाव",
+    "aligned": "संदर्भ पर",
+    "relative": "सापेक्ष कोण",
+    "locked": "रीडिंग रुकी है",
+    "hold": "रोकें",
+    "release": "जारी रखें",
+    "zero": "शून्य तय करें",
+    "reset": "रीसेट करें",
+    "enable": "सेंसर चालू करें",
+    "retry": "फिर कोशिश करें",
+    "waiting": "जुड़ रहा है…",
+    "prompt": "गति की अनुमति",
+    "promptHint": "झुकाव मापने के लिए गति की अनुमति दें।",
+    "denied": "अनुमति नहीं मिली",
+    "deniedHint": "साइट सेटिंग में गति की अनुमति देकर फिर कोशिश करें।",
+    "missing": "सिग्नल नहीं है",
+    "missingHint": "डिवाइस हिलाएँ या HTTPS से खोलें।",
+    "sim": "सिमुलेशन",
+    "demo": "सिमुलेशन · बुलबुला खींचें",
+    "usage": "डिवाइस को सपाट या किनारे पर रखें। बुलबुला ऊँची तरफ जाता है। 0.3° तक समतल माना जाता है। ढलानों की तुलना के लिए शून्य तय करें। मापने का तल बदलने पर संदर्भ मिट जाता है। रीडिंग रोककर देख सकते हैं।",
+    "limits": "माप अनुमानित है। कवर और कैमरे का उभार इसे बदल सकते हैं। HTTPS और गति की अनुमति दें। सिग्नल के बिना सिमुलेशन दिख सकता है। ऑफ़लाइन फ़ाइल में सेंसर सीमित हो सकता है।"
+  },
+  "bn": {
+    "browserUpdates": "ব্রাউজার প্রতিবার খোলার সময় আপডেট খোঁজে।",
+    "updates": "ইনস্টল করা অ্যাপ আপডেট করতে “আপডেট খুঁজুন ও ইনস্টল করুন” বেছে নিন। পরের বার খুললে নতুন সংস্করণ চালু হবে।",
+    "downloadHelp": "বর্তমান সংস্করণ অফলাইন HTML ফাইল হিসেবে রাখুন। ডাউনলোড করলে ইনস্টল করা অ্যাপ আপডেট হয় না। আপডেটের পর আবার ডাউনলোড করুন।",
+    "fixedVersion": "ইন্টারনেট সংযোগ থাকলেও HTML ফাইল নিজে থেকে আপডেট হয় না। নতুন সংস্করণের জন্য আবার ডাউনলোড করুন।",
+    "checkUpdate": "আপডেট খুঁজুন ও ইনস্টল করুন",
+    "checking": "যাচাই চলছে…",
+    "latest": "আপনার কাছে সর্বশেষ সংস্করণ আছে।",
+    "updated": "পরের বার অ্যাপ খুললে নতুন সংস্করণ চালু হবে।",
+    "updateFailed": "আপডেট হয়নি। সংযোগ দেখে আবার চেষ্টা করুন।",
+    "name": "বাংলা",
+    "language": "ভাষা",
+    "auto": "স্বয়ংক্রিয়",
+    "help": "সহায়তা",
+    "close": "বন্ধ করুন",
+    "installApple": "Safari-তে শেয়ার → হোম স্ক্রিনে যোগ করুন → যোগ করুন চাপুন।",
+    "installAndroid": "Chrome-এ ⋮ মেনু খুলুন, ইনস্টল করুন বা হোম স্ক্রিনে যোগ করুন বেছে নিন এবং নির্দেশনা অনুসরণ করুন।",
+    "download": "অফলাইনে ব্যবহারের জন্য HTML ডাউনলোড করুন",
+    "author": "TaiOne নামটি শুনতে তাইওয়ানের মতো। আশা করি এই ছোট ছোট টুলগুলো আপনার ভালো লাগলে তাইওয়ানকেও আরেকটু বেশি ভালো লাগবে।",
+    "level": "সমতল",
+    "tilt": "ঢাল",
+    "aligned": "রেফারেন্সে",
+    "relative": "আপেক্ষিক কোণ",
+    "locked": "পাঠ স্থির",
+    "hold": "স্থির করুন",
+    "release": "চালু করুন",
+    "zero": "শূন্য ধরুন",
+    "reset": "রিসেট করুন",
+    "enable": "সেন্সর চালু করুন",
+    "retry": "আবার চেষ্টা করুন",
+    "waiting": "সংযোগ হচ্ছে…",
+    "prompt": "গতির অনুমতি",
+    "promptHint": "ঢাল মাপতে গতির অনুমতি দিন।",
+    "denied": "অনুমতি মেলেনি",
+    "deniedHint": "সাইট সেটিংসে গতির অনুমতি দিয়ে আবার চেষ্টা করুন।",
+    "missing": "সংকেত নেই",
+    "missingHint": "ডিভাইস নাড়ান বা HTTPS দিয়ে খুলুন।",
+    "sim": "সিমুলেশন",
+    "demo": "সিমুলেশন · বুদবুদ টানুন",
+    "usage": "ডিভাইসটি সমতলে বা ধারে রাখুন। বুদবুদ উঁচু দিকে যায়। 0.3° পর্যন্ত সমতল ধরা হয়। ঢাল তুলনা করতে শূন্য ধরুন। মাপার তল বদলালে রেফারেন্স মুছে যায়। পাঠ স্থির করে দেখতে পারেন।",
+    "limits": "মাপ আনুমানিক। কভার ও উঁচু ক্যামেরা ফল বদলাতে পারে। HTTPS ব্যবহার করুন এবং গতির অনুমতি দিন। সংকেত না পেলে সিমুলেশন দেখা যেতে পারে। অফলাইন ফাইলে সেন্সর সীমিত হতে পারে।"
+  },
+  "id": {
+    "browserUpdates": "Browser memeriksa pembaruan setiap kali dibuka.",
+    "updates": "Untuk memperbarui aplikasi terinstal, pilih “Periksa dan instal pembaruan”. Versi baru berlaku saat aplikasi dibuka kembali.",
+    "downloadHelp": "Simpan versi saat ini sebagai HTML luring. Unduhan tidak memperbarui aplikasi terinstal. Unduh kembali setelah memperbarui aplikasi.",
+    "fixedVersion": "File HTML tidak diperbarui otomatis meskipun terhubung ke internet. Unduh lagi untuk mendapatkan versi yang lebih baru.",
+    "checkUpdate": "Periksa dan instal pembaruan",
+    "checking": "Memeriksa…",
+    "latest": "Versi sudah terbaru.",
+    "updated": "Pembaruan akan diterapkan saat aplikasi dibuka kembali.",
+    "updateFailed": "Pembaruan gagal. Periksa koneksi dan coba lagi.",
+    "name": "Bahasa Indonesia",
+    "language": "Bahasa",
+    "auto": "Otomatis",
+    "help": "Bantuan",
+    "close": "Tutup",
+    "installApple": "Di Safari, ketuk Bagikan → Tambah ke Layar Utama → Tambah.",
+    "installAndroid": "Di Chrome, buka menu ⋮, pilih Instal atau Tambahkan ke layar utama, lalu ikuti petunjuknya.",
+    "download": "Unduh HTML untuk penggunaan offline",
+    "author": "TaiOne terdengar seperti Taiwan. Jika Anda menyukai alat-alat kecil ini, semoga Anda juga makin menyukai Taiwan.",
+    "level": "Datar",
+    "tilt": "Kemiringan",
+    "aligned": "Sesuai acuan",
+    "relative": "Sudut relatif",
+    "locked": "Bacaan terkunci",
+    "hold": "Kunci",
+    "release": "Lanjut",
+    "zero": "Atur nol",
+    "reset": "Pulihkan",
+    "enable": "Aktifkan sensor",
+    "retry": "Coba lagi",
+    "waiting": "Menghubungkan…",
+    "prompt": "Akses gerakan",
+    "promptHint": "Izinkan gerakan untuk mengukur kemiringan.",
+    "denied": "Akses ditolak",
+    "deniedHint": "Izinkan gerakan di setelan situs lalu coba lagi.",
+    "missing": "Tanpa sinyal",
+    "missingHint": "Gerakkan perangkat atau gunakan HTTPS.",
+    "sim": "Simulasi",
+    "demo": "Simulasi · Geser gelembung",
+    "usage": "Letakkan perangkat mendatar atau pada sisinya. Gelembung bergerak ke sisi yang lebih tinggi. Toleransi datar 0,3°. Atur nol untuk membandingkan kemiringan. Mengganti sisi akan menghapus acuan. Kunci untuk menahan bacaan.",
+    "limits": "Hanya perkiraan. Casing dan tonjolan kamera dapat memengaruhi hasil. Gunakan HTTPS dan izinkan gerakan. Simulasi dapat muncul tanpa sinyal. File offline dapat membatasi akses sensor."
+  },
+  "vi": {
+    "browserUpdates": "Trình duyệt kiểm tra cập nhật mỗi khi mở.",
+    "updates": "Để cập nhật ứng dụng đã cài, chọn “Kiểm tra và cài đặt bản cập nhật”. Phiên bản mới có hiệu lực vào lần mở tiếp theo.",
+    "downloadHelp": "Lưu phiên bản hiện tại dưới dạng HTML ngoại tuyến. Việc tải xuống không cập nhật ứng dụng đã cài. Hãy tải lại tệp sau khi cập nhật.",
+    "fixedVersion": "Tệp HTML không tự cập nhật ngay cả khi có mạng. Hãy tải lại để dùng phiên bản mới hơn.",
+    "checkUpdate": "Kiểm tra và cài đặt bản cập nhật",
+    "checking": "Đang kiểm tra…",
+    "latest": "Bạn đang dùng phiên bản mới nhất.",
+    "updated": "Bản cập nhật sẽ có hiệu lực khi mở ứng dụng lần tới.",
+    "updateFailed": "Không thể cập nhật. Hãy kiểm tra kết nối và thử lại.",
+    "name": "Tiếng Việt",
+    "language": "Ngôn ngữ",
+    "auto": "Tự động",
+    "help": "Hướng dẫn",
+    "close": "Đóng",
+    "installApple": "Trong Safari, chạm Chia sẻ → Thêm vào MH chính → Thêm.",
+    "installAndroid": "Trong Chrome, mở trình đơn ⋮, chọn Cài đặt hoặc Thêm vào màn hình chính rồi làm theo hướng dẫn.",
+    "download": "Tải tệp HTML dùng ngoại tuyến",
+    "author": "TaiOne nghe gần giống Taiwan, tên tiếng Anh của Đài Loan. Nếu bạn thích những công cụ nhỏ này, hy vọng bạn cũng sẽ yêu Đài Loan thêm một chút.",
+    "level": "Cân bằng",
+    "tilt": "Độ nghiêng",
+    "aligned": "Khớp mốc",
+    "relative": "Góc tương đối",
+    "locked": "Đã giữ số đo",
+    "hold": "Giữ",
+    "release": "Tiếp tục",
+    "zero": "Đặt mốc 0",
+    "reset": "Đặt lại",
+    "enable": "Bật cảm biến",
+    "retry": "Thử lại",
+    "waiting": "Đang kết nối…",
+    "prompt": "Quyền chuyển động",
+    "promptHint": "Cho phép truy cập chuyển động để đo độ nghiêng.",
+    "denied": "Bị từ chối",
+    "deniedHint": "Cho phép chuyển động trong cài đặt trang rồi thử lại.",
+    "missing": "Không có tín hiệu",
+    "missingHint": "Di chuyển thiết bị hoặc mở qua HTTPS.",
+    "sim": "Mô phỏng",
+    "demo": "Mô phỏng · Kéo bọt khí",
+    "usage": "Đặt thiết bị nằm phẳng hoặc tựa lên cạnh. Bọt khí di chuyển về phía cao hơn. Dung sai cân bằng là 0,3°. Đặt mốc 0 để so độ dốc. Đổi mặt đo sẽ xóa mốc. Nhấn Giữ để cố định số đo.",
+    "limits": "Chỉ để tham khảo. Ốp và cụm camera có thể gây sai số. Dùng HTTPS và cho phép chuyển động. Khi mất tín hiệu có thể hiện mô phỏng. Tệp ngoại tuyến có thể bị hạn chế quyền cảm biến."
+  },
+  "th": {
+    "browserUpdates": "เบราว์เซอร์จะตรวจสอบการอัปเดตทุกครั้งที่เปิด",
+    "updates": "หากต้องการอัปเดตแอปที่ติดตั้ง ให้เลือก “ตรวจสอบและติดตั้งการอัปเดต” เวอร์ชันใหม่จะมีผลเมื่อเปิดครั้งถัดไป",
+    "downloadHelp": "บันทึกเวอร์ชันปัจจุบันเป็นไฟล์ HTML ออฟไลน์ การดาวน์โหลดจะไม่อัปเดตแอปที่ติดตั้ง โปรดดาวน์โหลดไฟล์อีกครั้งหลังอัปเดต",
+    "fixedVersion": "ไฟล์ HTML จะไม่อัปเดตอัตโนมัติแม้จะเชื่อมต่ออินเทอร์เน็ต หากต้องการเวอร์ชันใหม่ ให้ดาวน์โหลดอีกครั้ง",
+    "checkUpdate": "ตรวจสอบและติดตั้งการอัปเดต",
+    "checking": "กำลังตรวจสอบ…",
+    "latest": "คุณใช้เวอร์ชันล่าสุดแล้ว",
+    "updated": "เวอร์ชันใหม่จะมีผลเมื่อเปิดแอปครั้งถัดไป",
+    "updateFailed": "อัปเดตไม่สำเร็จ โปรดตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง",
+    "name": "ไทย",
+    "language": "ภาษา",
+    "auto": "อัตโนมัติ",
+    "help": "วิธีใช้",
+    "close": "ปิด",
+    "installApple": "ใน Safari แตะแชร์ → เพิ่มไปยังหน้าจอโฮม → เพิ่ม",
+    "installAndroid": "ใน Chrome ให้เปิดเมนู ⋮ เลือกติดตั้งหรือเพิ่มลงในหน้าจอหลัก แล้วทำตามคำแนะนำ",
+    "download": "ดาวน์โหลด HTML สำหรับใช้ออฟไลน์",
+    "author": "TaiOne ออกเสียงคล้ายกับคำว่าไต้หวัน ถ้าคุณชอบเครื่องมือเล็ก ๆ เหล่านี้ ก็หวังว่าคุณจะชอบไต้หวันมากขึ้นอีกนิดด้วย",
+    "level": "ได้ระดับ",
+    "tilt": "ความเอียง",
+    "aligned": "ตรงจุดอ้างอิง",
+    "relative": "มุมสัมพัทธ์",
+    "locked": "ล็อกค่าแล้ว",
+    "hold": "ล็อกค่า",
+    "release": "วัดต่อ",
+    "zero": "ตั้งศูนย์",
+    "reset": "คืนค่า",
+    "enable": "เปิดเซ็นเซอร์",
+    "retry": "ลองอีกครั้ง",
+    "waiting": "กำลังเชื่อมต่อ…",
+    "prompt": "สิทธิ์การเคลื่อนไหว",
+    "promptHint": "อนุญาตการเคลื่อนไหวเพื่อวัดความเอียง",
+    "denied": "ไม่ได้รับอนุญาต",
+    "deniedHint": "อนุญาตการเคลื่อนไหวในการตั้งค่าเว็บไซต์แล้วลองอีกครั้ง",
+    "missing": "ไม่มีสัญญาณ",
+    "missingHint": "ขยับอุปกรณ์หรือเปิดผ่าน HTTPS",
+    "sim": "โหมดจำลอง",
+    "demo": "โหมดจำลอง · ลากฟองอากาศ",
+    "usage": "วางอุปกรณ์ราบหรือตั้งบนขอบ ฟองอากาศจะลอยไปด้านที่สูงกว่า ถือว่าได้ระดับภายใน 0.3° ตั้งศูนย์เพื่อเปรียบเทียบความลาดเอียง เมื่อเปลี่ยนด้านวัดจุดอ้างอิงจะหายไป ล็อกค่าเพื่ออ่านภายหลัง",
+    "limits": "ใช้วัดคร่าว ๆ เท่านั้น เคสและกล้องที่นูนอาจทำให้คลาดเคลื่อน ใช้ HTTPS และอนุญาตการเคลื่อนไหว หากไม่มีสัญญาณอาจแสดงโหมดจำลอง ไฟล์ออฟไลน์อาจเข้าถึงเซ็นเซอร์ได้จำกัด"
+  }
+};
+
+function matchLanguage(tag) {
+  if (!tag) return;
+  const [base, ...parts] = tag.toLowerCase().replaceAll('_', '-').split('-');
+  if (base === 'zh') {
+    if (parts.includes('hant')) return 'zh-TW';
+    if (parts.includes('hans')) return 'zh-CN';
+    return parts.some(part => ['tw', 'hk', 'mo'].includes(part)) ? 'zh-TW' : 'zh-CN';
+  }
+  if (Object.hasOwn(messages, base)) return base;
+}
+
+function detectLanguage(preferences, language) {
+  const primary = preferences?.[0] || language;
+  return matchLanguage(primary) || 'en';
+}
+
+if (typeof module !== 'undefined') module.exports = { messages, matchLanguage, detectLanguage };
+
+// Version history in Help.
+for (const [code, labels] of Object.entries({
+  "en": {
+    "pastTitle": "Version history",
+    "pastCurrent": "Current version",
+    "pastHint": "Open a fixed version in a new tab with separate settings, or download its HTML file. Your current app stays unchanged.",
+    "openPast": "Open",
+    "savePast": "Download",
+    "pastAll": "Show all versions",
+    "pastLoading": "Loading…",
+    "pastEmpty": "No earlier versions available.",
+    "pastUnavailable": "Connect to the internet and reopen version history to retry."
+  },
+  "zh-TW": {
+    "pastTitle": "歷史版本",
+    "pastCurrent": "目前版本",
+    "pastHint": "開啟舊版會另開分頁，版本固定、設定分開保存，不影響目前版本。也可下載單檔 HTML。",
+    "openPast": "開啟",
+    "savePast": "下載",
+    "pastAll": "顯示全部版本",
+    "pastLoading": "載入中…",
+    "pastEmpty": "目前沒有可用的舊版。",
+    "pastUnavailable": "無法載入。請確認網路連線後重新展開歷史版本。"
+  },
+  "zh-CN": {
+    "pastTitle": "历史版本",
+    "pastCurrent": "当前版本",
+    "pastHint": "旧版会在新标签页中打开，版本固定，设置单独保存，不影响当前版本。也可下载单个 HTML 文件。",
+    "openPast": "打开",
+    "savePast": "下载",
+    "pastAll": "显示全部版本",
+    "pastLoading": "正在加载…",
+    "pastEmpty": "暂无可用的旧版。",
+    "pastUnavailable": "加载失败。请联网后重新展开历史版本。"
+  },
+  "ja": {
+    "pastTitle": "バージョン履歴",
+    "pastCurrent": "現在のバージョン",
+    "pastHint": "旧版は別のタブで開きます。自動更新はなく、設定は別に保存されます。現在の版には影響しません。HTML ファイルもダウンロードできます。",
+    "openPast": "開く",
+    "savePast": "ダウンロード",
+    "pastAll": "すべてのバージョンを表示",
+    "pastLoading": "読み込み中…",
+    "pastEmpty": "利用できる旧版はありません。",
+    "pastUnavailable": "接続を確認して履歴を開き直してください。"
+  },
+  "ko": {
+    "pastTitle": "버전 기록",
+    "pastCurrent": "현재 버전",
+    "pastHint": "이전 버전은 새 탭에서 열리며 자동으로 업데이트되지 않습니다. 설정은 별도로 저장되며 현재 버전에는 영향을 주지 않습니다. HTML 파일도 받을 수 있습니다.",
+    "openPast": "열기",
+    "savePast": "다운로드",
+    "pastAll": "모든 버전 표시",
+    "pastLoading": "불러오는 중…",
+    "pastEmpty": "사용 가능한 이전 버전이 없습니다.",
+    "pastUnavailable": "인터넷 연결을 확인하고 버전 기록을 다시 여세요."
+  },
+  "es": {
+    "pastTitle": "Historial de versiones",
+    "pastCurrent": "Versión actual",
+    "pastHint": "Abre una versión fija en otra pestaña con ajustes independientes o descarga el archivo HTML. La versión actual no cambia.",
+    "openPast": "Abrir",
+    "savePast": "Descargar",
+    "pastAll": "Ver todas las versiones",
+    "pastLoading": "Cargando…",
+    "pastEmpty": "No hay versiones anteriores disponibles.",
+    "pastUnavailable": "Comprueba la conexión y vuelve a abrir el historial."
+  },
+  "pt": {
+    "pastTitle": "Histórico de versões",
+    "pastCurrent": "Versão atual",
+    "pastHint": "Abra uma versão fixa em outra aba com configurações separadas ou baixe o arquivo HTML. A versão atual não muda.",
+    "openPast": "Abrir",
+    "savePast": "Baixar",
+    "pastAll": "Ver todas as versões",
+    "pastLoading": "Carregando…",
+    "pastEmpty": "Não há versões anteriores disponíveis.",
+    "pastUnavailable": "Confira a conexão e abra o histórico novamente."
+  },
+  "fr": {
+    "pastTitle": "Historique des versions",
+    "pastCurrent": "Version actuelle",
+    "pastHint": "Ouvrez une version fixe dans un nouvel onglet avec ses propres réglages ou téléchargez le fichier HTML. La version actuelle reste inchangée.",
+    "openPast": "Ouvrir",
+    "savePast": "Télécharger",
+    "pastAll": "Voir toutes les versions",
+    "pastLoading": "Chargement…",
+    "pastEmpty": "Aucune version antérieure disponible.",
+    "pastUnavailable": "Vérifiez votre connexion et rouvrez l’historique."
+  },
+  "de": {
+    "pastTitle": "Versionsverlauf",
+    "pastCurrent": "Aktuelle Version",
+    "pastHint": "Öffne eine feste Version mit eigenen Einstellungen in einem neuen Tab oder lade die HTML-Datei herunter. Die aktuelle Version bleibt unverändert.",
+    "openPast": "Öffnen",
+    "savePast": "Herunterladen",
+    "pastAll": "Alle Versionen anzeigen",
+    "pastLoading": "Wird geladen…",
+    "pastEmpty": "Keine älteren Versionen verfügbar.",
+    "pastUnavailable": "Prüfe die Internetverbindung und öffne den Versionsverlauf erneut."
+  },
+  "it": {
+    "pastTitle": "Cronologia versioni",
+    "pastCurrent": "Versione attuale",
+    "pastHint": "Apri una versione fissa in una nuova scheda con impostazioni separate o scarica il file HTML. La versione attuale non cambia.",
+    "openPast": "Apri",
+    "savePast": "Scarica",
+    "pastAll": "Mostra tutte le versioni",
+    "pastLoading": "Caricamento…",
+    "pastEmpty": "Nessuna versione precedente disponibile.",
+    "pastUnavailable": "Controlla la connessione e riapri la cronologia."
+  },
+  "ru": {
+    "pastTitle": "История версий",
+    "pastCurrent": "Текущая версия",
+    "pastHint": "Откройте версию без автообновлений в новой вкладке с отдельными настройками или скачайте HTML-файл. Текущая версия не изменится.",
+    "openPast": "Открыть",
+    "savePast": "Скачать",
+    "pastAll": "Все версии",
+    "pastLoading": "Загрузка…",
+    "pastEmpty": "Нет доступных предыдущих версий.",
+    "pastUnavailable": "Проверьте подключение и снова откройте историю версий."
+  },
+  "tr": {
+    "pastTitle": "Sürüm geçmişi",
+    "pastCurrent": "Geçerli sürüm",
+    "pastHint": "Ayarları ayrı tutulan sabit bir sürümü yeni sekmede açın veya HTML dosyasını indirin. Geçerli sürüm değişmez.",
+    "openPast": "Aç",
+    "savePast": "İndir",
+    "pastAll": "Tüm sürümleri göster",
+    "pastLoading": "Yükleniyor…",
+    "pastEmpty": "Önceki sürüm yok.",
+    "pastUnavailable": "Bağlantıyı kontrol edip sürüm geçmişini yeniden açın."
+  },
+  "ar": {
+    "pastTitle": "سجل الإصدارات",
+    "pastCurrent": "الإصدار الحالي",
+    "pastHint": "افتح إصدارًا ثابتًا بإعدادات مستقلة في علامة تبويب جديدة أو نزّل ملف HTML. لن يتغير الإصدار الحالي.",
+    "openPast": "فتح",
+    "savePast": "تنزيل",
+    "pastAll": "عرض كل الإصدارات",
+    "pastLoading": "جارٍ التحميل…",
+    "pastEmpty": "لا توجد إصدارات سابقة متاحة.",
+    "pastUnavailable": "تحقق من الاتصال بالإنترنت وافتح سجل الإصدارات مجددًا."
+  },
+  "hi": {
+    "pastTitle": "संस्करण इतिहास",
+    "pastCurrent": "मौजूदा संस्करण",
+    "pastHint": "अलग सेटिंग वाला पुराना संस्करण नए टैब में खोलें या HTML फ़ाइल डाउनलोड करें। यह अपने आप अपडेट नहीं होगा और मौजूदा संस्करण नहीं बदलेगा।",
+    "openPast": "खोलें",
+    "savePast": "डाउनलोड करें",
+    "pastAll": "सभी संस्करण दिखाएँ",
+    "pastLoading": "लोड हो रहा है…",
+    "pastEmpty": "कोई पुराना संस्करण उपलब्ध नहीं है।",
+    "pastUnavailable": "इंटरनेट कनेक्शन जाँचें और इतिहास फिर से खोलें।"
+  },
+  "bn": {
+    "pastTitle": "সংস্করণের ইতিহাস",
+    "pastCurrent": "বর্তমান সংস্করণ",
+    "pastHint": "আলাদা সেটিংসসহ পুরোনো সংস্করণ নতুন ট্যাবে খুলুন বা HTML ফাইল ডাউনলোড করুন। এটি নিজে থেকে আপডেট হবে না এবং বর্তমান সংস্করণ বদলাবে না।",
+    "openPast": "খুলুন",
+    "savePast": "ডাউনলোড",
+    "pastAll": "সব সংস্করণ দেখুন",
+    "pastLoading": "লোড হচ্ছে…",
+    "pastEmpty": "কোনো পুরোনো সংস্করণ নেই।",
+    "pastUnavailable": "ইন্টারনেট সংযোগ দেখে আবার ইতিহাস খুলুন।"
+  },
+  "id": {
+    "pastTitle": "Riwayat versi",
+    "pastCurrent": "Versi saat ini",
+    "pastHint": "Buka versi tetap di tab baru dengan pengaturan terpisah atau unduh file HTML. Versi saat ini tidak berubah.",
+    "openPast": "Buka",
+    "savePast": "Unduh",
+    "pastAll": "Tampilkan semua versi",
+    "pastLoading": "Memuat…",
+    "pastEmpty": "Belum ada versi sebelumnya.",
+    "pastUnavailable": "Periksa koneksi internet dan buka kembali riwayat versi."
+  },
+  "vi": {
+    "pastTitle": "Lịch sử phiên bản",
+    "pastCurrent": "Phiên bản hiện tại",
+    "pastHint": "Mở phiên bản cố định trong thẻ mới với cài đặt riêng hoặc tải tệp HTML. Phiên bản hiện tại không thay đổi.",
+    "openPast": "Mở",
+    "savePast": "Tải xuống",
+    "pastAll": "Hiện tất cả phiên bản",
+    "pastLoading": "Đang tải…",
+    "pastEmpty": "Chưa có phiên bản cũ.",
+    "pastUnavailable": "Kiểm tra kết nối rồi mở lại lịch sử phiên bản."
+  },
+  "th": {
+    "pastTitle": "ประวัติเวอร์ชัน",
+    "pastCurrent": "เวอร์ชันปัจจุบัน",
+    "pastHint": "เปิดเวอร์ชันเก่าที่ไม่อัปเดตอัตโนมัติในแท็บใหม่โดยแยกการตั้งค่า หรือดาวน์โหลดไฟล์ HTML เวอร์ชันปัจจุบันจะไม่เปลี่ยนแปลง",
+    "openPast": "เปิด",
+    "savePast": "ดาวน์โหลด",
+    "pastAll": "แสดงทุกเวอร์ชัน",
+    "pastLoading": "กำลังโหลด…",
+    "pastEmpty": "ไม่มีเวอร์ชันเก่าให้ใช้",
+    "pastUnavailable": "ตรวจสอบการเชื่อมต่อแล้วเปิดประวัติเวอร์ชันอีกครั้ง"
+  }
+})) Object.assign(messages[code],labels);
+</script>
+<script>
+// Generated by tools/home.mjs from tools/directory-names.json.
+const homeNames = {
+  "en": "Bubble level",
+  "zh-TW": "水平儀",
+  "zh-CN": "水平仪",
+  "ja": "水準器",
+  "ko": "수평계",
+  "es": "Nivel",
+  "pt": "Nível",
+  "fr": "Niveau à bulle",
+  "de": "Wasserwaage",
+  "it": "Livella",
+  "ru": "Уровень",
+  "tr": "Su terazisi",
+  "ar": "ميزان الماء",
+  "hi": "लेवल",
+  "bn": "লেভেল",
+  "id": "Waterpas",
+  "vi": "Thước thủy",
+  "th": "ระดับน้ำ"
+};
+
+function updateInstallName(code) {
+  const name = homeNames[code];
+  document.title = name;
+  for (const meta of document.querySelectorAll('meta[name="apple-mobile-web-app-title"],meta[name="application-name"]')) {
+    meta.content = name;
+  }
+  const link = document.getElementById('installManifest');
+  if (!link || location.protocol === 'file:') return;
+  const url = code === 'en' ? './manifest.webmanifest' : './manifest-' + code + '.webmanifest';
+  if (link.getAttribute('href') !== url) link.setAttribute('href', url);
+}
+</script>
+<script>
+'use strict';
+
+// Coordinates are heights along the right, top and outward screen axes.
+// Convert before smoothing so the beta/gamma wrap cannot move the bubble.
+const Level = (() => {
+  const rad = Math.PI / 180;
+  const wrap = a => ((a + 90) % 180 + 180) % 180 - 90;
+
+  function up(beta, gamma) {
+    if (!Number.isFinite(beta) || !Number.isFinite(gamma)) return null;
+    const b = beta * rad, g = gamma * rad;
+    return [-Math.cos(b) * Math.sin(g), Math.sin(b), Math.cos(b) * Math.cos(g)];
+  }
+
+  function rotate([x,y,z], angle) {
+    const a = angle * rad;
+    return [x * Math.cos(a) - y * Math.sin(a), y * Math.cos(a) + x * Math.sin(a), z];
+  }
+
+  function smooth(prev, next, dt) {
+    if (!prev || !Number.isFinite(dt) || dt > 400) return next;
+    const f = -Math.expm1(-dt / 105);
+    const v = prev.map((n,i) => n + f * (next[i] - n));
+    const length = Math.hypot(...v);
+    if (length < .5 || Math.hypot(...prev.map((n,i) => n + next[i])) < .1) return next;
+    return v.map(n => n / length);
+  }
+
+  // Prefer the edge nearest horizontal. Use hysteresis at both boundaries.
+  function mode([x,y,z], previous = 'flat') {
+    if (Math.abs(z) > Math.cos((previous === 'flat' ? 68 : 56) * rad)) return 'flat';
+    const a = Math.abs(wrap(Math.atan2(x,y) / rad));
+    if (previous === 'side' && a > 42) return 'side';
+    if (previous === 'bottom' && a < 48) return 'bottom';
+    return a > 45 ? 'side' : 'bottom';
+  }
+
+  function read(vector, kind, reference, angle) {
+    let [x,y,z] = vector;
+    const vertical = Math.abs(Math.cos(angle * rad)) < .5;
+    if (kind !== 'flat') {
+      const axis = ([u,v]) => Math.atan2(u,v) / rad;
+      const degrees = wrap(axis(vector) - (reference ? axis(reference) : kind === 'side' ? 90 : 0));
+      const side = (kind === 'side') !== vertical;
+      const [right,top] = rotate(vector,angle);
+      const direction = Math.sign(degrees) * Math.sign(side ? right : top);
+      return {degrees: Math.abs(degrees), dx: side ? 0 : direction, dy: side ? direction : 0, side};
+    }
+    z = Math.abs(z);
+    if (reference) {
+      // Rotate the reference normal onto +Z along its shortest arc.
+      const [a,b,c] = reference;
+      const dot = x*a + y*b + z*Math.abs(c);
+      const scale = (z + dot) / (1 + Math.abs(c));
+      x -= scale*a;
+      y -= scale*b;
+      z = dot;
+    }
+    [x,y] = rotate([x,y,z], angle);
+    const length = Math.hypot(x,y);
+    return {degrees: Math.atan2(length,z) / rad, dx: x/(length || 1), dy: -y/(length || 1), side:false};
+  }
+
+  // Fraction of vial diameter. At 0.3° the bubble just fits the target.
+  function travel(degrees) {
+    return .39 * Math.tanh(degrees / 3.5);
+  }
+  return { up, rotate, smooth, mode, read, travel };
+})();
+if (typeof module !== 'undefined') module.exports = Level;
+</script>
+<script>
+'use strict';
+
+const el = id => document.getElementById(id);
+const storageKey = 'webClinometer.language';
+const language = el('language');
+const dialog = document.querySelector('dialog');
+let choice = matchLanguage(new URLSearchParams(location.search).get('lang'));
+try { choice ||= matchLanguage(localStorage.getItem('archive:webClinometer:v009:' + storageKey)); } catch {}
+el('version').textContent = RELEASE;
+language.add(new Option('', 'auto'));
+for (const [code, text] of Object.entries(messages)) language.add(new Option(text.name,code));
+
+function translate() {
+  const code = choice || detectLanguage(navigator.languages, navigator.language);
+  t = messages[code];
+  const locale = matchLanguage(new URLSearchParams(location.search).get('lang')) || 'x-default';
+  const alternate = document.querySelector('link[hreflang="' + locale + '"]');
+  if (alternate) document.querySelector('link[rel="canonical"]').setAttribute('href', alternate.href);
+  document.documentElement.lang = code;
+  updateInstallName(code);
+  document.documentElement.dir = code === 'ar' ? 'rtl' : 'ltr';
+  language.options[0].textContent = t.auto;
+  language.value = choice || 'auto';
+  for (const id of ['language','help','close']) el(id).setAttribute('aria-label',t[id]);
+  for (const node of document.querySelectorAll('[data-text]')) node.textContent = t[node.dataset.text];
+  render();
+}
+language.onchange = () => {
+  choice = matchLanguage(language.value);
+  try {
+    if (choice) localStorage.setItem('archive:webClinometer:v009:' + storageKey, choice);
+    else localStorage.removeItem('archive:webClinometer:v009:' + storageKey);
+  } catch {}
+  if (location.protocol !== 'file:') {
+    const url = new URL(location.href);
+    url.searchParams.delete('lang');
+    history.replaceState(null,'',url);
+  }
+  translate();
+};
+window.addEventListener('languagechange',()=>{ if (!choice) translate(); });
+el('help').onclick = () => dialog.showModal();
+
+const dial = el('dial');
+const bubble = el('bubble');
+const value = el('value').firstChild;
+const start = el('start');
+const hold = el('hold');
+const zero = el('zero');
+const orientation = window.DeviceOrientationEvent;
+const needsPermission = typeof orientation?.requestPermission === 'function';
+const screenAngle = () => screen.orientation?.angle ?? window.orientation ?? 0;
+let t, phase = 'waiting', kind = 'flat', held = false, reference = null;
+let vector, target, frame, lastFrame, timer;
+let heldAngle, controlsKey;
+let demo = [0,0,1];
+
+for (let i=0; i<120; i++) {
+  const tick = document.createElementNS('http://www.w3.org/2000/svg','line');
+  const major = i % 30 === 0;
+  tick.setAttribute('x1',200);
+  tick.setAttribute('x2',200);
+  tick.setAttribute('y1',major ? 14 : i % 5 === 0 ? 17 : 23);
+  tick.setAttribute('y2',32);
+  tick.setAttribute('stroke', i === 0 ? '#ce6b36' : major ? '#394039' : i % 5 === 0 ? '#646960' : '#979a90');
+  tick.setAttribute('stroke-width',major ? 4 : i % 5 === 0 ? 2 : 1.25);
+  tick.setAttribute('transform','rotate('+i*3+' 200 200)');
+  el('ticks').append(tick);
+}
+
+function label(node, text) {
+  if (node.textContent !== text) node.textContent = text;
+}
+
+function render() {
+  const simulated = phase === 'demo';
+  const active = simulated || phase === 'live';
+  const edge = kind !== 'flat';
+  const angle = simulated ? 0 : held ? heldAngle : screenAngle();
+  const reading = active && Level.read(simulated ? demo : vector, kind, reference, angle);
+  const level = active && reading.degrees <= .3;
+  const classes = [simulated && 'demo', !active && 'idle', held && 'locked',
+    edge && 'edge', level && 'level'].filter(Boolean).join(' ');
+  if (document.body.className !== classes) document.body.className = classes;
+  const number = active ? reading.degrees.toFixed(1) : '–';
+  if (value.data !== number) value.data = number;
+  dial.querySelector('.face').style.transform = reading.side ? 'rotate(90deg)' : '';
+  if (active) {
+    const shift = Level.travel(reading.degrees) * 100 / .19;
+    bubble.style.transform = 'translate(' + (reading.side ? reading.dy : reading.dx)*shift +
+      '%, ' + (reading.side ? 0 : reading.dy)*shift + '%)';
+  }
+  // Sensor frames only move the bubble and digits unless a control changes.
+  const key = [document.documentElement.lang, phase, held, !!reference, level].join('/');
+  if (controlsKey === key) return;
+  controlsKey = key;
+  bubble.hidden = !active;
+  const status = held ? 'locked' : reference ? (level ? 'aligned' : 'relative') : (level ? 'level' : 'tilt');
+  label(el('state'), t[active ? status : phase]);
+  label(el('note'), simulated ? t[held ? 'sim' : 'demo'] : active ? '' : t[phase+'Hint'] || '');
+  el('try').hidden = start.hidden = active || phase === 'waiting';
+  label(start, t[phase === 'prompt' ? 'enable' : 'retry']);
+  el('retry').hidden = !simulated;
+  hold.hidden = zero.hidden = !start.hidden;
+  hold.disabled = !active;
+  zero.disabled = !active || held;
+  hold.setAttribute('aria-pressed', String(held));
+  zero.setAttribute('aria-pressed', String(!!reference));
+  label(hold.querySelector('span'), t[held ? 'release' : 'hold']);
+  label(zero.querySelector('span'), t[reference ? 'reset' : 'zero']);
+  dial.tabIndex = simulated && !held ? 0 : -1;
+  if (simulated) dial.setAttribute('aria-label',t.demo);
+  else dial.removeAttribute('aria-label');
+}
+
+function changePhase(next) {
+  clearTimeout(timer);
+  cancelAnimationFrame(frame);
+  frame = 0;
+  vector = target = reference = null;
+  kind = 'flat';
+  held = false;
+  phase = next;
+  render();
+}
+
+function animate(now) {
+  frame = 0;
+  vector = Level.smooth(vector,target,now - lastFrame);
+  lastFrame = now;
+  const next = Level.mode(vector,kind);
+  if (next !== kind) reference = null;
+  kind = next;
+  if (Math.hypot(...vector.map((n,i) => n - target[i])) < .00005) vector = target;
+  else frame = requestAnimationFrame(animate);
+  render();
+}
+
+function receive({beta,gamma}) {
+  if (document.hidden || held) return;
+  const sample = Level.up(beta,gamma);
+  if (!sample) return;
+  if (phase !== 'live') {
+    clearTimeout(timer);
+    if (phase !== 'waiting') reference = null;
+    phase = 'live';
+  }
+  if (!vector) {
+    vector = sample;
+    const mode = Level.mode(vector,kind);
+    if (mode !== kind) reference = null;
+    kind = mode;
+  }
+  target = sample;
+  if (!frame) frame = requestAnimationFrame(animate);
+}
+
+function listen(preserve = false) {
+  const saved = reference, previous = kind;
+  changePhase('waiting');
+  if (preserve) {
+    reference = saved;
+    kind = previous;
+  }
+  window.addEventListener('deviceorientation', receive);
+  timer = setTimeout(() => {
+    if (needsPermission || preserve) changePhase('missing');
+    else changePhase('demo');
+  }, 1800);
+}
+
+async function connect() {
+  dialog.close();
+  if (needsPermission) {
+    try {
+      if (await orientation.requestPermission() !== 'granted') return changePhase('denied');
+    } catch { return changePhase('denied'); }
+  }
+  listen();
+}
+
+el('try').onclick = () => {
+  window.removeEventListener('deviceorientation', receive);
+  changePhase('demo');
+};
+start.onclick = el('retry').onclick = connect;
+zero.onclick = () => {
+  reference = reference ? null : phase === 'demo' ? demo : vector;
+  render();
+};
+hold.onclick = () => {
+  held = !held;
+  if (held) heldAngle = screenAngle();
+  if (phase === 'live') {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    if (!held) {
+      listen(true);
+      return;
+    }
+  }
+  render();
+};
+document.addEventListener('visibilitychange', () => {
+  if (!held && !document.hidden && ['live','waiting'].includes(phase)) listen(true);
+});
+window.addEventListener('resize', render);
+screen.orientation?.addEventListener('change', render);
+
+// Without readings the dial is an explicitly labelled simulator.
+function simulate(x,y) {
+  const length = Math.hypot(x,y);
+  const a = 3.5 * Math.atanh(Math.min(length / .39, .99)) * Math.PI / 180;
+  const scale = Math.sin(a) / (length || 1);
+  demo = [x * scale,-y * scale,Math.cos(a)];
+  render();
+}
+
+function drag(event) {
+  if (phase !== 'demo' || held || !dial.hasPointerCapture(event.pointerId)) return;
+  const box = dial.querySelector('.vial').getBoundingClientRect();
+  const x = (event.clientX-box.left)/box.width - .5;
+  const y = (event.clientY-box.top)/box.height - .5;
+  if (Math.hypot(x,y) < .035) simulate(0,0);
+  else simulate(x,y);
+}
+dial.onpointerdown = event => {
+  if (phase !== 'demo' || held || !event.isPrimary) return;
+  dial.setPointerCapture(event.pointerId);
+  drag(event);
+};
+dial.onpointermove = drag;
+dial.onkeydown = event => {
+  if (phase !== 'demo' || held) return;
+  const delta = {ArrowRight:[1,0],ArrowLeft:[-1,0],ArrowUp:[0,-1],ArrowDown:[0,1],Home:[0,0]}[event.key];
+  if (!delta) return;
+  event.preventDefault();
+  const {degrees,dx,dy} = Level.read(demo,'flat',null,0);
+  const r = event.key === 'Home' ? 0 : Level.travel(degrees);
+  simulate(dx*r + delta[0]*.025,dy*r + delta[1]*.025);
+};
+
+translate();
+if (!orientation || new URLSearchParams(location.search).get('demo') === '1') changePhase('demo');
+else if (needsPermission) changePhase('prompt');
+else listen();
+</script>
+<script>
+(function enableDownload() {
+  if (!/^https?:$/.test(location.protocol)) return;
+  const link = document.createElement('a');
+  link.href = location.pathname;
+  link.download = 'webClinometer-' + RELEASE + '.html';
+  link.dataset.text = 'download';
+  link.textContent = messages[document.documentElement.lang].download;
+  document.querySelector('dialog footer')?.prepend(link);
+  document.addEventListener('keydown',event=>{
+    if (event.defaultPrevented || !event.cancelable || event.altKey || event.shiftKey ||
+        event.ctrlKey===event.metaKey || event.key.toLowerCase()!=='s') return;
+    event.preventDefault();
+    if (!event.repeat) link.click();
+  });
+})();
+</script>
+</body>
+</html>
