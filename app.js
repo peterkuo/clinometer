@@ -10,6 +10,18 @@ el('version').textContent = RELEASE;
 language.add(new Option('', 'auto'));
 for (const [code, text] of Object.entries(messages)) language.add(new Option(text.name,code));
 
+function renderRich(node, text) {
+  node.textContent = '';
+  for (const part of String(text || '').split(/(\*\*[^*]+\*\*)/g)) {
+    if (!part) continue;
+    if (part.startsWith('**') && part.endsWith('**')) {
+      const strong = document.createElement('strong');
+      strong.textContent = part.slice(2, -2);
+      node.append(strong);
+    } else node.append(document.createTextNode(part));
+  }
+}
+
 function translate() {
   const code = choice || detectLanguage(navigator.languages, navigator.language);
   t = messages[code];
@@ -24,6 +36,7 @@ function translate() {
   for (const id of ['language','help','close']) el(id).setAttribute('aria-label',t[id]);
   if (el('moreApps')) el('moreApps').setAttribute('aria-label', t.moreAppsLabel);
   for (const node of document.querySelectorAll('[data-text]')) node.textContent = t[node.dataset.text];
+  for (const node of document.querySelectorAll('[data-rich]')) renderRich(node, t[node.dataset.rich]);
   render();
 }
 language.onchange = () => {

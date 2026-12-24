@@ -1,5 +1,15 @@
 # clinometer 接手紀錄
 
+## v012 補齊 R053 分享鍵、R034 說明分段粗體、R037 清單入口與歷史檔名統一（2026-12-25 發布）
+
+- **查核依據**：2026-12-25 依使用者授權（「依你判斷。開工，git gh，收尾」）一次補齊剩餘未決項目。
+- **已實作項目**：
+  - **R053 分享按鈕（歸類：純個人即時工具）**：於「？」說明頁頂端顯眼處新增 `#share` 按鈕與 `#shareStatus` 回饋（主畫面維持極簡不增按鈕）。優先呼叫原生 `navigator.share({ title, url })`，取消分享靜默不誤報；桌機或不支援時自動退回剪貼簿複製純淨首頁網址（不夾帶私人參數），18 語系完整翻譯；`offline.html` 自動移除該區塊。
+  - **R034 使用說明按主題分段、重點加粗**：將說明分為三段（`usage` 量測與 0.3°、`usageControls` 設為零點與鎖定、`limits` 限制與 HTTPS／模擬），以無 `innerHTML` 之 `renderRich()` 將 `**...**` 轉為 `<strong>` DOM 節點，涵蓋全部 18 語系。
+  - **R037 清單入口優先於顯示模式（`from=webApps`）**：`sw.js` 遇到 `?from=webApps` 一律走 `browser` 快取自動查版且不更動 `manual` 安裝快取；`site.js` 辨識 `from=webApps` 顯示瀏覽器更新說明並移除內部參數，不寫入偏好。
+  - **`tools/history.mjs` 下載檔名統一**：封存版下載檔名由 `webClinometer-<ver>.html` 統一為 `clinometer-<ver>.html`（`webClinometer.language` 與 `archive:webClinometer:<ver>:` 儲存鍵維持不動）。
+- **驗證與發布**：`node tools/offline.mjs` 重建離線檔、`node --test tools/verify.mjs` 26/26 通過、無頭 Edge CDP（`1280x800`、`390x844`、`320x568`、`ar` RTL、`offline.html`）驗證 0 錯誤與 0 溢位。
+
 ## v011 規範檢查與修補（2026-12-25 發布）
 
 - **查核依據**：2026-12-25 規範檢查與發行前測試（對齊 `webapp-kit` 最新 `design.md`、`publishing.md`、`legal.md`、`KNOWLEDGE.md`；`audit.mjs changes` 提示無穩定基準快照，改以原文逐項核對）。

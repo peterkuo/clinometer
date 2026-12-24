@@ -16,7 +16,7 @@ test('18 languages, complete labels and primary language fallback', () => {
   for (const [lang, t] of Object.entries(messages)) {
     assert.equal(detectLanguage([lang]),lang);
     for (const field of Object.keys(messages.en)) assert.ok(t[field]?.trim(),lang+' '+field);
-    for (const [,field] of read('index.html').matchAll(/data-text="([^"]+)"/g)) assert.ok(t[field],field);
+    for (const [,field] of read('index.html').matchAll(/data-(?:text|rich)="([^"]+)"/g)) assert.ok(t[field],field);
   }
   assert.equal(detectLanguage(['pl-PL','pt-BR']),'en');
   assert.equal(detectLanguage(['zh-Hant-CN']),'zh-TW');
@@ -281,4 +281,32 @@ test('service worker acknowledges prime-browser after caching completes', async 
   });
   await done;
   assert.deepEqual(replies,[true]);
+});
+
+test('R053 share button at top of Help, R034 bold paragraphs, and R037 from=webApps browser routing', async () => {
+  const page = read('index.html'), offline = read('offline.html');
+  assert.match(page, /<dialog\b[\s\S]*?<form method="dialog">[\s\S]*?id="share"[\s\S]*?class="guide-body"/);
+  assert.doesNotMatch(offline, /id="share"/);
+  for (const [lang, t] of Object.entries(messages)) {
+    for (const k of ['share','shareCopied','shareFailed']) assert.ok(t[k]?.trim(), lang + ' ' + k);
+    for (const k of ['usage','usageControls','limits']) assert.match(t[k], /\*\*[^*]+\*\*/, lang + ' ' + k);
+  }
+  const scope = 'https://example.org/app/';
+  const events = {}, state = {manual:1, browser:1};
+  const version = n => new Response("const RELEASE = 'v00" + n + "';");
+  const mode = key => key.split(':').at(-1);
+  const caches = {
+    open: async key => ({
+      match: async () => version(state[mode(key)]),
+      addAll: async () => { state[mode(key)] = 2; }
+    }),
+    match: async (file, {cacheName}) => new Response('<head></head>' + state[mode(cacheName)])
+  };
+  const self = {registration:{scope}, addEventListener(k,fn){events[k]=fn;}};
+  runInNewContext(read('sw.js'), {self, caches, Request:class{}, Response, URL, setTimeout, clearTimeout,
+    fetch: async () => version(2)});
+  let res;
+  events.fetch({request:{url:scope+'?from=webApps&lang=zh-TW', mode:'navigate', method:'GET'}, respondWith(p){res=p;}});
+  assert.match(await (await res).text(), /2$/);
+  assert.deepEqual(state, {manual:1, browser:2});
 });

@@ -89,7 +89,8 @@ const htmlHeaders = {'Content-Type':'text/html; charset=utf-8','Cache-Control':'
 function launch() {
   return new Response('<!doctype html><meta charset="utf-8"><script>' +
     'const url=new URL(location.href);' +
-    'const app=navigator.standalone||matchMedia("(display-mode: standalone), (display-mode: minimal-ui)").matches;' +
+    'const dir=url.searchParams.get("from")==="webApps";' +
+    'const app=!dir&&(navigator.standalone||matchMedia("(display-mode: standalone), (display-mode: minimal-ui)").matches);' +
     'url.searchParams.set("__launch",app?"installed":"browser");location.replace(url.href);' +
     '</script>',{headers:htmlHeaders});
 }
@@ -127,7 +128,7 @@ self.addEventListener('fetch', event => {
   const url = new URL(request.url);
   const file = './'+url.pathname.slice(new URL(self.registration.scope).pathname.length);
   if (request.mode==='navigate' && (file==='./' || file==='./index.html')) {
-    const mode = url.searchParams.get('__launch');
+    const mode = url.searchParams.get('from')==='webApps' ? 'browser' : url.searchParams.get('__launch');
     event.respondWith(mode==='installed' ? openPage(installed) :
       mode==='browser' ? openPage(browser) : launch());
     return;

@@ -19,6 +19,7 @@ export function offlineHTML() {
   return source
     .replace(/<!-- web:head -->[\s\S]*?<!-- \/web:head -->/, () =>
       '<meta name="robots" content="noindex">\n  <style>\n' + read('style.css') + '</style>')
+    .replace(/ *<!-- web:share -->[\s\S]*?<!-- \/web:share -->\n/, '')
     .replace(/ *<!-- web:install -->[\s\S]*?<!-- \/web:install -->\n/, '    <p data-text="fixedVersion"></p>\n')
     .replace(/<a href="\.\/LICENSE" dir="ltr">([^<]+)<\/a>/, (_, label) =>
       '<details dir="ltr" lang="en"><summary>' + label + '</summary><pre>' + notice + '</pre></details>')

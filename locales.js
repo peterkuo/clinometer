@@ -999,3 +999,150 @@ for (const [code, labels] of Object.entries({
   "vi": { "moreApps": "Xem ứng dụng khác của TaiOne ↗", "moreAppsLabel": "Xem ứng dụng khác của TaiOne (mở trong tab mới)" },
   "th": { "moreApps": "ดูแอปอื่น ๆ ของ TaiOne ↗", "moreAppsLabel": "ดูแอปอื่น ๆ ของ TaiOne (เปิดในแท็บใหม่)" }
 })) Object.assign(messages[code], labels);
+
+for (const [code, labels] of Object.entries({
+  "en": {
+    "share": "Share this app",
+    "shareCopied": "Link copied.",
+    "shareFailed": "Could not copy link.",
+    "usage": "Lay the device **flat** or rest an **edge** against a surface. The bubble moves to the high side; center it within **0.3°** to reach level.",
+    "usageControls": "Tap **Set zero** to compare two slopes (changing faces clears the reference). Tap **Hold** to freeze the reading before picking up the device.",
+    "limits": "For **rough checks** only — cases and camera bumps affect readings. Open over **HTTPS** and allow motion access; without sensor data the app falls back to **Simulation**."
+  },
+  "zh-TW": {
+    "share": "分享這個工具",
+    "shareCopied": "已複製連結。",
+    "shareFailed": "無法複製連結。",
+    "usage": "將裝置**平放**，或讓**側邊**貼齊物體。氣泡會往較高的一側移動，偏差在 **0.3°** 以內即為水平。",
+    "usageControls": "點「**設為零點**」可比較兩個斜面（換邊或改平放會清除零點）。點「**鎖定讀數**」可先凍結角度再拿起來查看。",
+    "limits": "讀數僅供**日常參考**，保護殼與凸出鏡頭都會影響結果。請透過 **HTTPS** 開啟並允許動作存取；無感測訊號時將進入**模擬模式**。"
+  },
+  "zh-CN": {
+    "share": "分享这个工具",
+    "shareCopied": "已复制链接。",
+    "shareFailed": "无法复制链接。",
+    "usage": "将设备**平放**，或让**侧边**贴齐物体。气泡会向较高一侧移动，偏差在 **0.3°** 以内即为水平。",
+    "usageControls": "点“**设为零点**”可比较两个斜面（换边或改平放会清除零点）。点“**锁定读数**”可冻结角度后再拿起查看。",
+    "limits": "读数仅供**日常参考**，保护壳和凸起镜头会影响结果。请通过 **HTTPS** 打开并允许动作访问；无传感器信号时将进入**模拟模式**。"
+  },
+  "ja": {
+    "share": "このアプリを共有",
+    "shareCopied": "リンクをコピーしました。",
+    "shareFailed": "リンクをコピーできませんでした。",
+    "usage": "端末を**平らに置く**か、**側面**を対象に当てます。気泡は高い方へ動き、**0.3°** 以内で水平になります。",
+    "usageControls": "**ゼロ点設定**で2つの傾きを比較できます（面を変えると解除）。**固定**で数値を止めて持ち上げて確認できます。",
+    "limits": "**簡易確認用**です。ケースやカメラの出っ張りに注意してください。**HTTPS** で開き動作センサーを許可してください。信号がない場合は**シミュレーション**になります。"
+  },
+  "ko": {
+    "share": "이 앱 공유",
+    "shareCopied": "링크를 복사했습니다.",
+    "shareFailed": "링크를 복사할 수 없습니다.",
+    "usage": "기기를 **평평하게** 놓거나 **모서리**를 대세요. 기포는 높은 쪽으로 이동하며 **0.3°** 이내면 수평입니다.",
+    "usageControls": "**영점 설정**으로 두 경사를 비교할 수 있습니다(측정 면을 바꾸면 초기화). **고정**으로 값을 멈춘 뒤 들어 확인할 수 있습니다.",
+    "limits": "**간이 확인용**입니다. 케이스와 카메라 돌출에 유의하세요. **HTTPS**에서 열고 동작 접근을 허용해야 하며, 신호가 없으면 **시뮬레이션**으로 전환됩니다."
+  },
+  "es": {
+    "share": "Compartir esta app",
+    "shareCopied": "Enlace copiado.",
+    "shareFailed": "No se pudo copiar el enlace.",
+    "usage": "Coloca el dispositivo **plano** o apoya un **borde**. La burbuja va al lado alto; céntrala dentro de **0.3°** para nivelar.",
+    "usageControls": "Pulsa **Fijar cero** para comparar pendientes (cambiar de lado borra la referencia). Pulsa **Retener** para congelar la lectura.",
+    "limits": "Solo para **comprobaciones aproximadas**; fundas y cámaras afectan la lectura. Usa **HTTPS** y permite movimiento; sin datos entra en **Simulación**."
+  },
+  "pt": {
+    "share": "Compartilhar este app",
+    "shareCopied": "Link copiado.",
+    "shareFailed": "Não foi possível copiar o link.",
+    "usage": "Deite o aparelho **plano** ou apoie uma **borda**. A bolha vai para o lado mais alto; centralize em até **0.3°** para nivelar.",
+    "usageControls": "Toque em **Definir zero** para comparar inclinações (trocar de face limpa a referência). Toque em **Reter** para congelar a leitura.",
+    "limits": "Apenas para **verificações aproximadas**; capas e câmeras afetam a leitura. Use **HTTPS** e permita movimento; sem sinal entra em **Simulação**."
+  },
+  "fr": {
+    "share": "Partager cette app",
+    "shareCopied": "Lien copié.",
+    "shareFailed": "Impossible de copier le lien.",
+    "usage": "Posez l’appareil **à plat** ou sur un **bord**. La bulle va vers le côté haut ; centrez-la à **0,3°** près pour être de niveau.",
+    "usageControls": "Touchez **Mettre à zéro** pour comparer deux pentes (changer de face efface la référence). Touchez **Figer** pour lire après avoir relevé l’appareil.",
+    "limits": "Pour **vérifications approximatives** uniquement ; coques et caméras faussent la mesure. Utilisez **HTTPS** et autorisez le mouvement ; sans capteur, le mode **Simulation** s’active."
+  },
+  "de": {
+    "share": "Diese App teilen",
+    "shareCopied": "Link kopiert.",
+    "shareFailed": "Link konnte nicht kopiert werden.",
+    "usage": "Gerät **flach** ablegen oder eine **Kante** anlegen. Die Blase wandert zur hohen Seite; innerhalb von **0,3°** ist es waagerecht.",
+    "usageControls": "Mit **Nullpunkt** zwei Neigungen vergleichen (Flächenwechsel löscht die Referenz). Mit **Halten** den Messwert einfrieren.",
+    "limits": "Nur zur **groben Prüfung**; Hüllen und Kameras beeinflussen die Messung. Per **HTTPS** öffnen und Bewegung erlauben; ohne Sensoren startet die **Simulation**."
+  },
+  "it": {
+    "share": "Condividi questa app",
+    "shareCopied": "Link copiato.",
+    "shareFailed": "Impossibile copiare il link.",
+    "usage": "Appoggia il dispositivo **in piano** o su un **bordo**. La bolla va verso il lato alto; centrala entro **0,3°** per essere in bolla.",
+    "usageControls": "Tocca **Imposta zero** per confrontare pendenze (cambiare lato azzera il riferimento). Tocca **Blocca** per congelare la lettura.",
+    "limits": "Solo per **controlli approssimativi**; cover e fotocamere alterano la misura. Usa **HTTPS** e consenti il movimento; senza sensore si apre la **Simulazione**."
+  },
+  "ru": {
+    "share": "Поделиться приложением",
+    "shareCopied": "Ссылка скопирована.",
+    "shareFailed": "Не удалось скопировать ссылку.",
+    "usage": "Положите устройство **плашмя** или приложите **грань**. Пузырёк смещается к высокой стороне; до **0,3°** — уровень.",
+    "usageControls": "Нажмите **Задать ноль** для сравнения наклонов (смена грани сбрасывает ноль). **Удержать** фиксирует показание.",
+    "limits": "Только для **примерной проверки**; чехол и камера влияют на точность. Откройте по **HTTPS** и разрешите датчики; без сигнала включится **Симуляция**."
+  },
+  "tr": {
+    "share": "Bu uygulamayı paylaş",
+    "shareCopied": "Bağlantı kopyalandı.",
+    "shareFailed": "Bağlantı kopyalanamadı.",
+    "usage": "Cihazı **düz** koyun veya bir **kenarı** dayayın. Kabarcık yüksek tarafa gider; **0,3°** içinde düz kabul edilir.",
+    "usageControls": "Eğimleri karşılaştırmak için **Sıfırla**’ya dokunun (yüzey değişince sıfırlanır). Okumayı dondurmak için **Sabitle**’ye dokunun.",
+    "limits": "Yalnızca **yaklaşık kontrol** içindir; kılıf ve kamera çıkıntısı ölçümü etkiler. **HTTPS** ile açın ve hareket izni verin; veri yoksa **Simülasyon** açılır."
+  },
+  "ar": {
+    "share": "مشاركة هذا التطبيق",
+    "shareCopied": "تم نسخ الرابط.",
+    "shareFailed": "تعذر نسخ الرابط.",
+    "usage": "ضع الجهاز **مسطحاً** أو أسند **حافة** على السطح. تتحرك الفقاعة للجانب الأعلى، ويكون مستوياً ضمن **0.3°**.",
+    "usageControls": "اضغط **تعيين الصفر** لمقارنة ميلين (تغيير الوجه يلغي المرجع). اضغط **تثبيت** لتجميد القراءة قبل رفع الجهاز.",
+    "limits": "للفحص **التقريبي** فقط؛ الأغطية وبروز الكاميرا يؤثران في القراءة. افتحه عبر **HTTPS** واسمح بالحركة؛ دون بيانات يعمل وضع **المحاكاة**."
+  },
+  "hi": {
+    "share": "यह ऐप साझा करें",
+    "shareCopied": "लिंक कॉपी हो गया।",
+    "shareFailed": "लिंक कॉपी नहीं हो सका।",
+    "usage": "डिवाइस को **सपाट** रखें या **किनारे** को सतह से लगाएँ। बुलबुला ऊँचे सिरे की ओर जाता है; **0.3°** के भीतर समतल माना जाता है।",
+    "usageControls": "दो ढलानों की तुलना के लिए **शून्य सेट करें** दबाएँ (सतह बदलने पर शून्य हट जाता है)। रीडिंग रोकने के लिए **रोकें** दबाएँ।",
+    "limits": "केवल **मोटे अनुमान** के लिए; केस और कैमरा उभार रीडिंग बदल सकते हैं। **HTTPS** पर खोलें और मोशन अनुमति दें; सेंसर न होने पर **सिमुलेशन** चलता है।"
+  },
+  "bn": {
+    "share": "এই অ্যাপটি শেয়ার করুন",
+    "shareCopied": "লিঙ্ক কপি হয়েছে।",
+    "shareFailed": "লিঙ্ক কপি করা যায়নি।",
+    "usage": "ডিভাইসটি **সমতল** রাখুন বা **কিনারা** স্পর্শ করান। বুদবুদ উঁচু দিকে সরে; **0.3°**-এর মধ্যে থাকলে সমতল।",
+    "usageControls": "দুটি ঢাল তুলনা করতে **শূন্য সেট** চাপুন (দিক বদলালে শূন্য মুছে যায়)। মান স্থির রাখতে **ধরে রাখুন** চাপুন।",
+    "limits": "শুধু **মোটামুটি যাচাইয়ের** জন্য; কভার ও ক্যামেরা উঁচু অংশ মাপ বদলাতে পারে। **HTTPS**-এ খুলুন ও মোশন অনুমতি দিন; ডেটা না থাকলে **সিমুলেশন** চলবে।"
+  },
+  "id": {
+    "share": "Bagikan aplikasi ini",
+    "shareCopied": "Tautan disalin.",
+    "shareFailed": "Gagal menyalin tautan.",
+    "usage": "Letakkan perangkat **datar** atau tempelkan **sisi** ke permukaan. Gelembung menuju sisi tinggi; dalam **0,3°** dianggap rata.",
+    "usageControls": "Ketuk **Atur nol** untuk membandingkan kemiringan (ganti sisi menghapus referensi). Ketuk **Tahan** untuk membekukan angka.",
+    "limits": "Hanya untuk **pemeriksaan kasar**; casing dan tonjolan kamera memengaruhi bacaan. Buka lewat **HTTPS** dan izinkan sensor; tanpa data masuk **Simulasi**."
+  },
+  "vi": {
+    "share": "Chia sẻ ứng dụng này",
+    "shareCopied": "Đã sao chép liên kết.",
+    "shareFailed": "Không thể sao chép liên kết.",
+    "usage": "Đặt thiết bị **phẳng** hoặc áp một **cạnh** lên bề mặt. Bọt khí chạy về phía cao; trong phạm vi **0,3°** là cân bằng.",
+    "usageControls": "Chạm **Đặt điểm 0** để so sánh hai độ nghiêng (đổi mặt sẽ xóa mốc). Chạm **Giữ** để khóa số đo trước khi nhấc máy.",
+    "limits": "Chỉ để **kiểm tra tương đối**; ốp lưng và cụm camera ảnh hưởng kết quả. Mở qua **HTTPS** và cấp quyền cảm biến; không có tín hiệu sẽ chạy **Mô phỏng**."
+  },
+  "th": {
+    "share": "แชร์แอปนี้",
+    "shareCopied": "คัดลอกลิงก์แล้ว",
+    "shareFailed": "ไม่สามารถคัดลอกลิงก์ได้",
+    "usage": "วางอุปกรณ์ให้**ราบ**หรือแนบ**ขอบ**กับพื้นผิว ฟองอากาศจะเลื่อนไปด้านที่สูงกว่า ภายใน **0.3°** ถือว่าได้ระดับ",
+    "usageControls": "แตะ **ตั้งค่าศูนย์** เพื่อเทียบความเอียงสองด้าน (เปลี่ยนด้านจะล้างค่าอ้างอิง) แตะ **ค้างค่า** เพื่อหยุดตัวเลขก่อนยกดู",
+    "limits": "ใช้สำหรับ**ตรวจคร่าว ๆ** เท่านั้น เคสและเลนส์กล้องที่นูนมีผลต่อค่า เปิดผ่าน **HTTPS** และอนุญาตเซนเซอร์ หากไม่มีสัญญาณจะเข้าสู่**โหมดจำลอง**"
+  }
+})) Object.assign(messages[code], labels);

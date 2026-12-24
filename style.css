@@ -301,6 +301,17 @@ pre { white-space: pre-wrap }
 #update:disabled { opacity: .7 }
 #updateStatus:not(:empty) { display: block; margin: 8px 0; font-size: .95em }
 
+.share-bar { margin: 4px 0 14px }
+#share {
+  width: 100%; min-height: 44px; padding: 10px 14px; gap: 8px;
+  border-radius: 12px; border: 1px solid #293c31; background: #354c40; color: white;
+  font-weight: 600;
+}
+#share:active { transform: translateY(1px) }
+#shareStatus:not(:empty) { display: block; margin: 6px 0 0; font-size: .92em; color: #355d47 }
+.guide-body p { margin: 0 0 .85em; line-height: 1.55 }
+.guide-body strong { font-size: inherit; font-weight: 650; letter-spacing: normal; color: #1f2924 }
+
 /* Keep the release chooser inside Help. Allow long labels and large text. */
 #versions, #versions * { box-sizing:border-box }
 #versions { margin-block:1rem; border-block:1px solid color-mix(in srgb, currentColor 22%, transparent); overflow-wrap:anywhere }

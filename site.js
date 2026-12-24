@@ -2,8 +2,16 @@
 
 // Keep website-only services out of the portable file.
 // Configure the verified production origin, path and analytics per project.
-const installedMode = navigator.standalone === true ||
-  (typeof matchMedia === 'function' && matchMedia('(display-mode: standalone), (display-mode: minimal-ui)').matches);
+const launchParams = location.protocol === 'file:' ? null : new URLSearchParams(location.search);
+const fromDirectory = launchParams?.get('from') === 'webApps';
+if (launchParams && (launchParams.has('from') || launchParams.has('__launch'))) {
+  const clean = new URL(location.href);
+  clean.searchParams.delete('from');
+  clean.searchParams.delete('__launch');
+  history.replaceState(history.state, '', clean.href);
+}
+const installedMode = !fromDirectory && (navigator.standalone === true ||
+  (typeof matchMedia === 'function' && matchMedia('(display-mode: standalone), (display-mode: minimal-ui)').matches));
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   const button = document.getElementById('update');
   const status = document.getElementById('updateStatus');
@@ -119,4 +127,36 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', notice, {once:true});
   else notice();
+})();
+
+// Share clean app link from Help (R053). Falls back to clipboard when Web Share is unavailable.
+(() => {
+  const shareBtn = document.getElementById('share');
+  const shareStatus = document.getElementById('shareStatus');
+  if (!shareBtn || !shareStatus) return;
+  function showStatus(key) {
+    shareStatus.dataset.text = key;
+    const dict = messages[document.documentElement.lang] || messages.en;
+    shareStatus.textContent = dict[key] || '';
+  }
+  shareBtn.onclick = async () => {
+    const url = new URL('./', location.href).href;
+    if (typeof navigator.share === 'function') {
+      try {
+        await navigator.share({ title: document.title, url });
+        shareStatus.dataset.text = '';
+        shareStatus.textContent = '';
+        return;
+      } catch (err) {
+        if (err?.name === 'AbortError') return;
+      }
+    }
+    try {
+      if (!navigator.clipboard?.writeText) throw Error('Clipboard unavailable');
+      await navigator.clipboard.writeText(url);
+      showStatus('shareCopied');
+    } catch {
+      showStatus('shareFailed');
+    }
+  };
 })();

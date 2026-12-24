@@ -5,9 +5,7 @@
 
 ## ⚠️ 待裁決衝突／待確認是否過時
 
-- **R053 分享按鈕歸類**：目前無分享按鈕。建議歸為「純個人即時工具」，置於「？」說明頁頂端顯眼處、不增加主畫面按鈕；待使用者確認。
-- **R034 說明分段與粗體**：目前 `usage`、`limits` 為各一段純文字，未加粗重點；待與使用者確認 18 語系文案與版面。
-- **`tools/history.mjs` 舊名稱下載檔名**：歷史版下載檔名仍為 `webClinometer-<ver>.html`（`versions.js` 為 `clinometer-<ver>.html`）；`archive:webClinometer:` 儲存鍵須保留以免遺失隔離偏好，下載檔名是否調整待確認。
+（目前無；R053、R034、R037 與 `tools/history.mjs` 下載檔名已於 `v012` 定案實作）
 
 ## 🏛️ 第一層：憲法原則（不可動底線）
 
@@ -39,4 +37,5 @@
 
 > 日常討論拍板、解坑、換題或點名記錄時自動追加於此；滿 10 則、超過 180 行、滿 30 天或里程碑完成時壓縮上移並清空。
 
-- `2026-12-25`｜`v011` 規範檢查與修補收尾｜補齊 `docs/KNOWLEDGE.md`、R042 `v011 by TaiOne` 純文字署名（`#555e57` / `#676f68`，皆 ≥ 4.5:1 對比）與 18 語系 `moreApps` 底部連結、修正 `<title>` 重複與 `<meta name="description">` 舊名、修補 R005 `download.js` 首訪競態並補單元測試；已向共通規範立案 `R089`（`#2761`）；待續談 R053、R034 及歷史下載檔名一致性。
+- `2026-12-25`｜`v012` 補齊 R053／R034／R037 與檔名統一｜依使用者授權自主定案：(1) R053 歸類純個人即時工具，分享鍵置於「？」頂端、原生分享＋剪貼簿備援、`offline.html` 隱藏；(2) R034 拆三段並以無 `innerHTML` `renderRich()` 呈現 18 語系粗體重點；(3) R037 `sw.js`／`site.js` 支援 `from=webApps` 優先走 `browser` 快取並清參數；(4) `tools/history.mjs` 下載檔名統一為 `clinometer-<ver>.html`（保留 `archive:webClinometer:` 儲存鍵）。
+- `2026-12-25`｜`v011` 規範檢查與修補收尾｜補齊 `docs/KNOWLEDGE.md`、R042 `v011 by TaiOne` 純文字署名（`#555e57` / `#676f68`，皆 ≥ 4.5:1 對比）與 18 語系 `moreApps` 底部連結、修正 `<title>` 重複與 `<meta name="description">` 舊名、修補 R005 `download.js` 首訪競態並補單元測試；已向共通規範立案 `R089`（`#2761`）。

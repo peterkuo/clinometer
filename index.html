@@ -112,8 +112,23 @@
       <h2 id="guide" data-text="help">Help</h2>
       <button id="close" aria-label="Close">×</button>
     </form>
-    <p data-text="usage"></p>
-    <p data-text="limits"></p>
+    <!-- web:share -->
+    <div class="share-bar">
+      <button id="share" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/>
+          <path d="M8.3 10.9l7.4-4.8M8.3 13.1l7.4 4.8"/>
+        </svg>
+        <span data-text="share">Share</span>
+      </button>
+      <span id="shareStatus" role="status"></span>
+    </div>
+    <!-- /web:share -->
+    <div class="guide-body">
+      <p data-rich="usage"></p>
+      <p data-rich="usageControls"></p>
+      <p data-rich="limits"></p>
+    </div>
     <button id="retry" data-text="retry" hidden></button>
     <!-- web:install -->
     <button id="update" type="button" data-text="checkUpdate" hidden>Check for updates and install</button>
