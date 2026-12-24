@@ -4,18 +4,31 @@
 // The browser releases the object URL when this document is unloaded.
 const offlineLink = document.getElementById('offline');
 if (offlineLink?.href && 'caches' in window && navigator.serviceWorker && URL.createObjectURL) {
-  navigator.serviceWorker.ready.then(async ({scope}) => {
-    // Reuse the installed file without another request, including on first launch.
-    const name = installedMode ? 'manual' : 'browser';
-    const response = await caches.match(offlineLink.href, {
-      cacheName:'webapp:' + scope + ':' + name, ignoreSearch:true
-    });
-    if (!response?.ok) return;
-    const file = await response.blob();
-    if ((await file.text()).includes("const RELEASE = '" + RELEASE + "';")) {
-      offlineLink.href = URL.createObjectURL(file);
-    }
-  }).catch(() => { /* The direct download link still works on a later retry. */ });
+  let bound = false, binding = null;
+  const bindOffline = () => {
+    if (bound) return Promise.resolve();
+    if (binding) return binding;
+    binding = navigator.serviceWorker.ready.then(async ({scope}) => {
+      // Reuse the installed file without another request, including on first launch.
+      const name = installedMode ? 'manual' : 'browser';
+      const response = await caches.match(offlineLink.href, {
+        cacheName:'webapp:' + scope + ':' + name, ignoreSearch:true
+      });
+      if (!response?.ok) return;
+      const file = await response.blob();
+      if ((await file.text()).includes("const RELEASE = '" + RELEASE + "';")) {
+        offlineLink.href = URL.createObjectURL(file);
+        bound = true;
+      }
+    }).catch(() => { /* The direct download link still works on a later retry. */ })
+      .finally(() => { binding = null; });
+    return binding;
+  };
+  bindOffline();
+  window.addEventListener('webapp-cache-ready', bindOffline);
+  document.getElementById('help')?.addEventListener('click', bindOffline);
+  offlineLink.addEventListener('pointerenter', bindOffline);
+  offlineLink.addEventListener('focus', bindOffline);
 }
 
 // Both the shortcut and the touch target save the same clean, static document.

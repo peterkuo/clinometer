@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="author" content="TaiOne">
   <meta name="theme-color" content="#f5f4ee">
-  <meta name="description" content="webClinometer — a bubble level for phones and tablets. Check flat surfaces and edges, set a reference angle and hold a reading offline.">
-  <title>Bubble level · Bubble level</title>
+  <meta name="description" content="Bubble level — a pocket bubble level for phones and tablets. Check flat surfaces and edges, set a reference angle and hold a reading offline.">
+  <title>Bubble level</title>
   <meta name="apple-mobile-web-app-title" content="Bubble level">
   <meta name="application-name" content="Bubble level">
   <meta name="robots" content="noindex">
@@ -65,7 +65,9 @@ header {
 }
 .mark { width: 33px; margin-inline-end: 10px }
 strong { font-size: clamp(16px, 3.6vw, 19px); font-weight: 620; letter-spacing: -.045em }
-#version { margin: 3px auto 0 9px; font: 12px ui-monospace, monospace; color: var(--muted) }
+.release { margin: 3px auto 0 9px; font: 12px ui-monospace, monospace; color: #555e57; white-space: nowrap }
+#version { font: inherit; color: inherit }
+.byline { color: #676f68 }
 .globe { position: relative }
 select { position: absolute; inset: 0; opacity: 0; width: 100% }
 header button, .globe, #close { border-radius: 50% }
@@ -265,6 +267,8 @@ p { margin: .35em 0 1em }
 a, summary { color: #355d47; cursor: pointer }
 #offline { display: flex; gap: 6px; align-items: center; justify-content: space-between; min-height: 44px; flex-wrap: wrap }
 footer { padding-top: 14px; border-top: 1px solid #cbcbbf; color: var(--muted); font-size: 14px }
+footer a { display: inline-flex; align-items: center; min-height: 44px }
+footer #moreApps { display: flex; width: fit-content }
 pre { white-space: pre-wrap }
 @media (min-height: 760px) {
   body { padding-top: max(22px,var(--clear-top)) }
@@ -297,7 +301,7 @@ pre { white-space: pre-wrap }
 }
 @media (max-width: 358px) {
   .mark { width: 26px; margin-inline-end: 5px }
-  #version { margin-left: 5px }
+  .release { margin-left: 5px; font-size: 11px }
   .actions { gap: 10px }
   .actions button { gap: 6px; font-size: 14px }
 }
@@ -338,7 +342,7 @@ pre { white-space: pre-wrap }
       <circle cx="18" cy="12" r="4.3" fill="#ffffef" stroke="currentColor" stroke-width="1.5"/>
     </svg>
     <strong>Bubble level</strong>
-    <small id="version"></small>
+    <span class="release" dir="ltr"><small id="version"></small> <span class="byline">by TaiOne</span></span>
     <label class="globe">
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/>
@@ -425,10 +429,11 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.</pre></details>
+      <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps"></a>
     </footer>
   </dialog>
 <script>
-const RELEASE = 'v010';
+const RELEASE = 'v011';
 </script>
 <script>
 'use strict';
@@ -1411,6 +1416,27 @@ for (const [code, labels] of Object.entries({
     "pastUnavailable": "ตรวจสอบการเชื่อมต่อแล้วเปิดประวัติเวอร์ชันอีกครั้ง"
   }
 })) Object.assign(messages[code],labels);
+
+for (const [code, labels] of Object.entries({
+  "en": { "moreApps": "More apps by TaiOne ↗", "moreAppsLabel": "More apps by TaiOne (opens in a new tab)" },
+  "zh-TW": { "moreApps": "查看 TaiOne 的其他應用程式 ↗", "moreAppsLabel": "查看 TaiOne 的其他應用程式（另開分頁）" },
+  "zh-CN": { "moreApps": "查看 TaiOne 的其他应用 ↗", "moreAppsLabel": "查看 TaiOne 的其他应用（在新标签页打开）" },
+  "ja": { "moreApps": "TaiOne の他のアプリを見る ↗", "moreAppsLabel": "TaiOne の他のアプリを見る（新しいタブで開く）" },
+  "ko": { "moreApps": "TaiOne의 다른 앱 보기 ↗", "moreAppsLabel": "TaiOne의 다른 앱 보기 (새 탭에서 열기)" },
+  "es": { "moreApps": "Más aplicaciones de TaiOne ↗", "moreAppsLabel": "Más aplicaciones de TaiOne (se abre en una pestaña nueva)" },
+  "pt": { "moreApps": "Mais aplicativos de TaiOne ↗", "moreAppsLabel": "Mais aplicativos de TaiOne (abre em uma nova aba)" },
+  "fr": { "moreApps": "Autres applications de TaiOne ↗", "moreAppsLabel": "Autres applications de TaiOne (s’ouvre dans un nouvel onglet)" },
+  "de": { "moreApps": "Weitere Apps von TaiOne ↗", "moreAppsLabel": "Weitere Apps von TaiOne (öffnet in neuem Tab)" },
+  "it": { "moreApps": "Altre app di TaiOne ↗", "moreAppsLabel": "Altre app di TaiOne (si apre in una nuova scheda)" },
+  "ru": { "moreApps": "Другие приложения TaiOne ↗", "moreAppsLabel": "Другие приложения TaiOne (откроется в новой вкладке)" },
+  "tr": { "moreApps": "TaiOne’ın diğer uygulamaları ↗", "moreAppsLabel": "TaiOne’ın diğer uygulamaları (yeni sekmede açılır)" },
+  "ar": { "moreApps": "المزيد من تطبيقات TaiOne ↗", "moreAppsLabel": "المزيد من تطبيقات TaiOne (يُفتح في علامة تبويب جديدة)" },
+  "hi": { "moreApps": "TaiOne के अन्य ऐप देखें ↗", "moreAppsLabel": "TaiOne के अन्य ऐप देखें (नए टैब में खुलेगा)" },
+  "bn": { "moreApps": "TaiOne-এর আরও অ্যাপ দেখুন ↗", "moreAppsLabel": "TaiOne-এর আরও অ্যাপ দেখুন (নতুন ট্যাবে খুলবে)" },
+  "id": { "moreApps": "Aplikasi lain dari TaiOne ↗", "moreAppsLabel": "Aplikasi lain dari TaiOne (terbuka di tab baru)" },
+  "vi": { "moreApps": "Xem ứng dụng khác của TaiOne ↗", "moreAppsLabel": "Xem ứng dụng khác của TaiOne (mở trong tab mới)" },
+  "th": { "moreApps": "ดูแอปอื่น ๆ ของ TaiOne ↗", "moreAppsLabel": "ดูแอปอื่น ๆ ของ TaiOne (เปิดในแท็บใหม่)" }
+})) Object.assign(messages[code], labels);
 </script>
 <script>
 // Generated by tools/home.mjs from tools/directory-names.json.
@@ -1544,6 +1570,7 @@ function translate() {
   language.options[0].textContent = t.auto;
   language.value = choice || 'auto';
   for (const id of ['language','help','close']) el(id).setAttribute('aria-label',t[id]);
+  if (el('moreApps')) el('moreApps').setAttribute('aria-label', t.moreAppsLabel);
   for (const node of document.querySelectorAll('[data-text]')) node.textContent = t[node.dataset.text];
   render();
 }

@@ -18,8 +18,19 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
 
   // On a first, uncontrolled visit the network has already supplied this page.
   if (!workers.controller) {
-    workers.ready.then(reg => reg.active.postMessage(installedMode ? 'prime-installed' : 'prime-browser'))
-      .catch(()=>{});
+    workers.ready.then(reg => {
+      const msg = installedMode ? 'prime-installed' : 'prime-browser';
+      if (typeof MessageChannel !== 'function') { reg.active?.postMessage(msg); return; }
+      const channel = new MessageChannel();
+      const timer = setTimeout(() => channel.port1.close(), 30000);
+      channel.port1.onmessage = event => {
+        clearTimeout(timer);
+        channel.port1.close();
+        if (event.data) window.dispatchEvent(new Event('webapp-cache-ready'));
+      };
+      try { reg.active?.postMessage(msg, [channel.port2]); }
+      catch { clearTimeout(timer); channel.port1.close(); }
+    }).catch(()=>{});
   }
   const hint = document.querySelector('[data-text="browserUpdates"]');
   if (installedMode && hint) {

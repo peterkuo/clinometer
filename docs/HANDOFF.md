@@ -1,4 +1,28 @@
-# webClinometer 接手紀錄
+# clinometer 接手紀錄
+
+## v011 規範檢查與修補（2026-12-25 發布）
+
+- **查核依據**：2026-12-25 規範檢查與發行前測試（對齊 `webapp-kit` 最新 `design.md`、`publishing.md`、`legal.md`、`KNOWLEDGE.md`；`audit.mjs changes` 提示無穩定基準快照，改以原文逐項核對）。
+- **已修補項目**：
+  - **R005 首訪離線下載競態**：`sw.js` 在 `prime-browser`／`prime-installed` 完成後透過可選 `MessagePort` 回覆，`site.js` 派發 `webapp-cache-ready` 事件，`download.js` 改為冪等 `bindOffline()`（在 `ready`、`webapp-cache-ready`、點開「？」、`pointerenter`、`focus` 重試綁定 `blob:` 並核對 `RELEASE`），避免首次未受控分頁在別的分頁升級後誤下載新版。
+  - **R042 署名與公開清單連結**：頁首改為 `<span class="release" dir="ltr"><small id="version"></small> <span class="byline">by TaiOne</span></span>`（純文字可選取複製、不可點擊、`#555e57` / `#676f68` 對比 ≥ 4.5:1）；「？」底部新增 18 語系 `#moreApps` 連結（指向 `https://peterkuo.github.io/webApps/`、`target="_blank"`、`rel="noopener noreferrer"`、含「另開分頁」`aria-label`、高度 44px）；`tools/verify.mjs` 與 `tools/history.mjs` 精準白名單該單一連結，其餘 `href`/`src` 仍嚴格阻擋。
+  - **文字與標記修正**：`<title>` 由 `Bubble level · Bubble level` 改為 `Bubble level`；`<meta name="description">` 移除舊名 `webClinometer`。
+  - **文件補齊**：新增 `docs/KNOWLEDGE.md`（三層結構）並更新本檔；依 `publishing.md` 先編下一版 `v011` 並重建 `offline.html`。
+- **驗證結果（本機）**：
+  - `node --check` 全部 `.js` 與 `tools/*.mjs` 通過。
+  - `node --test tools/verify.mjs`：**25/25 通過**（新增 R042、R005 `download.js` 重試與 SW `prime-browser` 回覆測試）。
+  - 無頭 Edge（CDP，`tools/preview.mjs` + `file://`）：0 筆 `console.error`／`pageerror`／失敗請求；桌面 `1280x800`、手機 `390x844`、窄螢幕 `320x568` 與 `ar` RTL 均無水平溢位且頁首無裁切；首次未受控分頁 `offline.html` 成功綁定 `v011` `blob:` URL；核心模擬流程（方向鍵 → 歸零 → 鎖定 → 恢復 → 還原）、說明與歷史版本展開、`localStorage`（`ja`）重整還原、`offline.html` 單檔開啟皆通過。
+- **待討論（未更動）**：
+  - **R053 分享按鈕位置**：建議歸為「純個人即時工具」，置於「？」說明頁頂端顯眼處、不增主頁按鈕，待確認。
+  - **R034 使用說明分段與粗體**：目前 `usage`／`limits` 為純文字單段，18 語系粗體與分段待確認。
+  - **`tools/history.mjs` 下載檔名**：歷史版下載仍為 `webClinometer-<ver>.html`（`archive:webClinometer:` 儲存鍵須保留勿動）。
+  - **已送共通規範提案**：`R089`（回條 `#2761`），提議將 R005 首訪離線下載快取競態修補納入 `webapp-kit/template`；另已確認 `R045`（`#2717`）已由 `note-paper` 立案，本案採用相同之單一 `#moreApps` 白名單。
+  - 既有待辦：實機（iPhone、iPad Safari、Android 手機與平板 Chrome）感測精度、安全區、主畫面與瀏覽器交替升級、R005 雙分頁升級實測、`tools/prepare-preview.mjs` 尚未建立、`preview.mjs` 同版熱重載差異。
+  - **本輪目標**：提交並發布 `v011` 至 `origin/main`（由 `tools/publish.mjs` 自動封存 `v010` 並推送），再透過 `publish-app.mjs clinometer --sync` 核對 Pages 部署並同步公開目錄 `webApps` 與本機測試清單。
+
+## v010（HEAD `61ff4fd`）
+
+- 補回 `/webApps/` 公開清單連結。
 
 ## v008 更新說明（R030）
 
@@ -6,7 +30,7 @@
 
 ## v005 正式站瀏覽統計
 
-- 使用 taione 的 GoatCounter，限定正式站 /webClinometer/ 及其 index.html。線上頂層頁面可見時只計一次，僅傳固定路徑、固定標題及隨機防快取值。不載入第三方統計腳本。此設定取代先前統計相關紀錄，搜尋驗證維持原狀。
+- 使用 taione 的 GoatCounter，限定正式站 /clinometer/ 及其 index.html（早期曾用 /webClinometer/，已於 v009 搬遷）。線上頂層頁面可見時只計一次，僅傳固定路徑、固定標題及隨機防快取值。不載入第三方統計腳本。此設定取代先前統計相關紀錄，搜尋驗證維持原狀。
 - 執行 node --test tools/verify.mjs 檢查私人參數隔離及離線、預覽、其他路徑不計數。發布時另核對正式請求，後台收件須獨立確認。
 
 ## v004 依開啟方式更新
@@ -54,7 +78,7 @@ Edge 模擬手機、平板直橫向與安全區，測過重開、復線不換版
 - 待 iPhone、iPad Safari、Android 手機與平板 Chrome，在瀏覽器及主畫面測權限、實際高側方向、水平基準、相機凸起、旋轉鎖、安全區、觸控、背景返回與離線冷啟動、重連升級。待 macOS 實際 ⌘S 與多語校對。離線檔能否取得感測器由瀏覽器決定。
 - 使用者已確認建立公開的 [peterkuo/webClinometer](https://github.com/peterkuo/webClinometer)，以 main 根目錄發布至 [正式站](https://peterkuo.github.io/webClinometer/)。首次版本 v001。GitHub 英文 About 和 Website 分開設定，已核對。首發權利檢查見 RIGHTS.md。
 - README、canonical、hreflang 與 sitemap.xml 使用正式網址。自動入口和 18 個有效語言網址各自有對應 canonical。GoatCounter 與 Search Console 未設定，未提交網站地圖或確認收錄。
-- 只在明確「存檔並發布」後於乾淨 main 執行 `node tools/publish.mjs`。比對 `git rev-parse HEAD` 與 `git ls-remote origin refs/heads/main`，再查 Pages 部署、正式 version.js、畫面與單檔。
+- 只在明確「存檔並發布」後於乾淨 main 執行 `node tools/publish.mjs`（建議改走共用庫 `node tools/publish-app.mjs clinometer --publish` 以自動同步兩份清單）。比對 `git rev-parse HEAD` 與 `git ls-remote origin refs/heads/main`，再查 Pages 部署、正式 version.js、畫面與單檔。
 
 ## v009 · 直接更名
 

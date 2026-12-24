@@ -71,12 +71,15 @@ function refresh(name, check) {
 }
 
 self.addEventListener('message', event => {
-  const port = event.ports[0];
+  const port = event.ports?.[0];
   if (event.data === 'check-and-update' && port) {
     event.waitUntil(refresh(installed,true).then(n=>port.postMessage(n),()=>port.postMessage(null)));
   } else if (event.data === 'prime-browser' || event.data === 'prime-installed') {
     const name = event.data === 'prime-browser' ? browser : installed;
-    event.waitUntil(refresh(name,false).catch(()=>{}));
+    event.waitUntil(refresh(name,false).then(
+      () => port?.postMessage(true),
+      () => port?.postMessage(false)
+    ));
   }
 });
 

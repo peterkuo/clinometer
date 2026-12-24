@@ -29,7 +29,11 @@ test('one portable file with same version and full license', () => {
   assert.equal(html,offlineHTML(),'Rebuild with node tools/offline.mjs');
   assert.ok(html.includes(read('LICENSE').trimEnd()));
   assert.ok(html.includes(read('version.js').trim()));
-  assert.doesNotMatch(html, /(?:href|src)\s*=|goatcounter|google-site-verification/i);
+  const withoutDirectoryLink = html.replace(
+    /<a id="moreApps" href="https:\/\/peterkuo\.github\.io\/webApps\/" target="_blank" rel="noopener noreferrer" data-text="moreApps"><\/a>/,
+    ''
+  );
+  assert.doesNotMatch(withoutDirectoryLink, /(?:href|src)\s*=|goatcounter|google-site-verification/i);
   assert.doesNotMatch(read('style.css'),/@import\b|url\(/i);
   assert.match(read('index.html'), /href="\.\/offline.html" download=/);
 });
@@ -215,4 +219,66 @@ test('one public GoatCounter visit, isolated from private URLs and offline use',
   }
   assert.equal(simulate(entry,false).length,0);
   assert.equal(simulate(entry,true,true).length,0);
+});
+
+test('R042 plain-text byline and Help bottom directory link across 18 languages', () => {
+  const moreAppsTag = '<a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps"></a>';
+  for (const file of ['index.html', 'offline.html']) {
+    const html = read(file);
+    assert.match(html, /<span class="release" dir="ltr"><small id="version"><\/small> <span class="byline">by TaiOne<\/span><\/span>/, file);
+    assert.equal(html.split(moreAppsTag).length - 1, 1, file);
+  }
+  for (const [lang, t] of Object.entries(messages)) {
+    assert.ok(t.moreApps?.includes('TaiOne') && t.moreApps.includes('↗'), lang + ' moreApps');
+    assert.ok(t.moreAppsLabel?.includes('TaiOne'), lang + ' moreAppsLabel');
+  }
+});
+
+test('download.js retries binding after webapp-cache-ready on first uncontrolled visit', async () => {
+  const link = {href:'https://example.org/clinometer/offline.html', addEventListener(){}};
+  const listeners = new Map();
+  let calls = 0;
+  runInNewContext(read('download.js'), {
+    RELEASE: 'v011',
+    installedMode: false,
+    document: {
+      getElementById: id => id === 'offline' ? link : null,
+      addEventListener(){}
+    },
+    window: { caches: true, addEventListener: (type, fn) => listeners.set(type, fn) },
+    navigator: { serviceWorker: { ready: Promise.resolve({scope:'https://example.org/clinometer/'}) } },
+    caches: {
+      match: async () => {
+        calls++;
+        if (calls === 1) return undefined;
+        return {
+          ok: true,
+          blob: async () => ({ text: async () => "const RELEASE = 'v011';" })
+        };
+      }
+    },
+    URL: { createObjectURL: () => 'blob:https://example.org/v011' }
+  });
+  await new Promise(r => setTimeout(r, 10));
+  assert.equal(link.href, 'https://example.org/clinometer/offline.html');
+  assert.equal(calls, 1);
+  await listeners.get('webapp-cache-ready')();
+  assert.equal(link.href, 'blob:https://example.org/v011');
+  assert.equal(calls, 2);
+});
+
+test('service worker acknowledges prime-browser after caching completes', async () => {
+  const events = {}, replies = [];
+  const version = new Response("const RELEASE = 'v011';");
+  const cache = { match: async () => version, addAll: async () => {} };
+  const self = {registration:{scope:'https://example.org/app/'}, addEventListener(k,fn){events[k]=fn;}};
+  runInNewContext(read('sw.js'), {self, caches:{open:async()=>cache}, Request:class{}});
+  let done;
+  events.message({
+    data:'prime-browser',
+    ports:[{postMessage:v => replies.push(v)}],
+    waitUntil(p){ done=p; }
+  });
+  await done;
+  assert.deepEqual(replies,[true]);
 });

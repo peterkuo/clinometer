@@ -52,7 +52,9 @@ header {
 }
 .mark { width: 33px; margin-inline-end: 10px }
 strong { font-size: clamp(16px, 3.6vw, 19px); font-weight: 620; letter-spacing: -.045em }
-#version { margin: 3px auto 0 9px; font: 12px ui-monospace, monospace; color: var(--muted) }
+.release { margin: 3px auto 0 9px; font: 12px ui-monospace, monospace; color: #555e57; white-space: nowrap }
+#version { font: inherit; color: inherit }
+.byline { color: #676f68 }
 .globe { position: relative }
 select { position: absolute; inset: 0; opacity: 0; width: 100% }
 header button, .globe, #close { border-radius: 50% }
@@ -252,6 +254,8 @@ p { margin: .35em 0 1em }
 a, summary { color: #355d47; cursor: pointer }
 #offline { display: flex; gap: 6px; align-items: center; justify-content: space-between; min-height: 44px; flex-wrap: wrap }
 footer { padding-top: 14px; border-top: 1px solid #cbcbbf; color: var(--muted); font-size: 14px }
+footer a { display: inline-flex; align-items: center; min-height: 44px }
+footer #moreApps { display: flex; width: fit-content }
 pre { white-space: pre-wrap }
 @media (min-height: 760px) {
   body { padding-top: max(22px,var(--clear-top)) }
@@ -284,7 +288,7 @@ pre { white-space: pre-wrap }
 }
 @media (max-width: 358px) {
   .mark { width: 26px; margin-inline-end: 5px }
-  #version { margin-left: 5px }
+  .release { margin-left: 5px; font-size: 11px }
   .actions { gap: 10px }
   .actions button { gap: 6px; font-size: 14px }
 }
