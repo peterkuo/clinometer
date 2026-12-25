@@ -2,10 +2,49 @@
 
 const el = id => document.getElementById(id);
 const storageKey = 'webClinometer.language';
+const STORAGE_SCHEMA = 1;
+
+// Global escape hatch: surface a low-key recovery bar on uncaught runtime errors.
+function showCrashGuard() {
+  const guard = el('crashGuard');
+  if (guard) guard.hidden = false;
+}
+window.addEventListener('error', event => {
+  if (event?.error || event?.message) showCrashGuard();
+});
+window.addEventListener('unhandledrejection', () => showCrashGuard());
+el('crashReset')?.addEventListener('click', () => {
+  try { localStorage.removeItem(storageKey); } catch {}
+  location.reload();
+});
+el('crashReload')?.addEventListener('click', () => location.reload());
+
+// Use direct storage getItem/setItem/removeItem calls so tools/history.mjs isolates archive keys.
+function readSavedLanguage() {
+  let raw;
+  try { raw = localStorage.getItem(storageKey); } catch { return null; }
+  if (!raw) return null;
+  if (raw.trimStart().startsWith('{')) {
+    try {
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === 'object' && parsed.schemaVersion === STORAGE_SCHEMA) {
+        return matchLanguage(parsed.language);
+      }
+      return null;
+    } catch { return null; }
+  }
+  return matchLanguage(raw);
+}
+function writeSavedLanguage(lang) {
+  try {
+    if (lang) localStorage.setItem(storageKey, JSON.stringify({ schemaVersion: STORAGE_SCHEMA, language: lang }));
+    else localStorage.removeItem(storageKey);
+  } catch {}
+}
+
 const language = el('language');
 const dialog = document.querySelector('dialog');
-let choice = matchLanguage(new URLSearchParams(location.search).get('lang'));
-try { choice ||= matchLanguage(localStorage.getItem(storageKey)); } catch {}
+let choice = matchLanguage(new URLSearchParams(location.search).get('lang')) || readSavedLanguage();
 el('version').textContent = RELEASE;
 language.add(new Option('', 'auto'));
 for (const [code, text] of Object.entries(messages)) language.add(new Option(text.name,code));
@@ -24,7 +63,7 @@ function renderRich(node, text) {
 
 function translate() {
   const code = choice || detectLanguage(navigator.languages, navigator.language);
-  t = messages[code];
+  t = messages[code] || messages.en;
   const locale = matchLanguage(new URLSearchParams(location.search).get('lang')) || 'x-default';
   const alternate = document.querySelector('link[hreflang="' + locale + '"]');
   if (alternate) document.querySelector('link[rel="canonical"]').setAttribute('href', alternate.href);
@@ -41,10 +80,7 @@ function translate() {
 }
 language.onchange = () => {
   choice = matchLanguage(language.value);
-  try {
-    if (choice) localStorage.setItem(storageKey, choice);
-    else localStorage.removeItem(storageKey);
-  } catch {}
+  writeSavedLanguage(choice);
   if (location.protocol !== 'file:') {
     const url = new URL(location.href);
     url.searchParams.delete('lang');
@@ -54,6 +90,23 @@ language.onchange = () => {
 };
 window.addEventListener('languagechange',()=>{ if (!choice) translate(); });
 el('help').onclick = () => dialog.showModal();
+dialog.addEventListener('click', event => {
+  if (event.target !== dialog) return;
+  const box = dialog.getBoundingClientRect();
+  const inside = event.clientX >= box.left && event.clientX <= box.right &&
+    event.clientY >= box.top && event.clientY <= box.bottom;
+  if (!inside) dialog.close();
+});
+document.addEventListener('keydown', event => {
+  if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) return;
+  const target = event.target;
+  const tag = target?.tagName;
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || target?.isContentEditable) return;
+  if (event.key === '?' && !dialog.open) {
+    event.preventDefault();
+    dialog.showModal();
+  }
+});
 
 const dial = el('dial');
 const bubble = el('bubble');
@@ -131,6 +184,7 @@ function changePhase(next) {
   clearTimeout(timer);
   cancelAnimationFrame(frame);
   frame = 0;
+  lastFrame = undefined;
   vector = target = reference = null;
   kind = 'flat';
   held = false;

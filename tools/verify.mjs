@@ -310,3 +310,57 @@ test('R053 share button at top of Help, R034 bold paragraphs, and R037 from=webA
   assert.match(await (await res).text(), /2$/);
   assert.deepEqual(state, {manual:1, browser:2});
 });
+
+test('R2 baseline: design tokens, reduced motion, OG tags, toast, ? shortcut, error guard and schemaVersion storage', () => {
+  const html = read('index.html'), css = read('style.css'), app = read('app.js'), offline = read('offline.html');
+  for (const token of ['--bg:', '--surface:', '--ink:', '--accent:', '--line:', '--radius:', '--tap-min: 44px']) {
+    assert.ok(css.includes(token), 'missing token ' + token);
+  }
+  assert.match(css, /@media\s*\(\s*prefers-reduced-motion:\s*reduce\s*\)/);
+  assert.match(css, /\.toast\s*\{[^}]*position:\s*fixed/);
+  for (const prop of ['og:type', 'og:title', 'og:description', 'og:url', 'og:image']) {
+    assert.match(html, new RegExp('property="' + prop + '"'), prop);
+  }
+  assert.doesNotMatch(offline, /property="og:(?:url|image)"/);
+  assert.match(app, /event\.key === '\?'/);
+  assert.match(app, /window\.addEventListener\('error'/);
+  assert.match(app, /window\.addEventListener\('unhandledrejection'/);
+  assert.match(html, /id="crashGuard"[^>]*role="alert"[^>]*hidden/);
+  assert.match(offline, /id="crashGuard"[^>]*role="alert"[^>]*hidden/);
+  assert.match(app, /STORAGE_SCHEMA\s*=\s*1/);
+  // Verify readSavedLanguage handles schema v1, legacy plain string, corrupt JSON and throwing storage.
+  const start = app.indexOf('function readSavedLanguage()');
+  const end = app.indexOf('\nconst language =');
+  assert.ok(start > 0 && end > start, 'storage helpers missing');
+  const helperCode = app.slice(start, end) + '\n({readSavedLanguage, writeSavedLanguage})';
+  const makeReader = storage => runInNewContext(helperCode, {
+    storageKey: 'webClinometer.language',
+    STORAGE_SCHEMA: 1,
+    matchLanguage: v => (v === 'ja' || v === 'zh-TW') ? v : null,
+    localStorage: storage
+  });
+  const store = new Map();
+  const api = makeReader({
+    getItem: k => store.get(k) ?? null,
+    setItem: (k, v) => store.set(k, v),
+    removeItem: k => store.delete(k)
+  });
+  api.writeSavedLanguage('ja');
+  assert.deepEqual(JSON.parse(store.get('webClinometer.language')), { schemaVersion: 1, language: 'ja' });
+  assert.equal(api.readSavedLanguage(), 'ja');
+  store.set('webClinometer.language', 'zh-TW');
+  assert.equal(api.readSavedLanguage(), 'zh-TW');
+  store.set('webClinometer.language', '{corrupt-json');
+  assert.equal(api.readSavedLanguage(), null);
+  store.set('webClinometer.language', '{"schemaVersion":99,"language":"ja"}');
+  assert.equal(api.readSavedLanguage(), null);
+  api.writeSavedLanguage(null);
+  assert.equal(store.has('webClinometer.language'), false);
+  const throwingApi = makeReader({
+    getItem() { throw Error('denied'); },
+    setItem() { throw Error('quota'); },
+    removeItem() { throw Error('denied'); }
+  });
+  assert.equal(throwingApi.readSavedLanguage(), null);
+  assert.doesNotThrow(() => throwingApi.writeSavedLanguage('ja'));
+});

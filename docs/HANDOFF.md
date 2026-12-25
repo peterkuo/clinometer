@@ -1,5 +1,17 @@
 # clinometer 接手紀錄
 
+## v013 R2 規範升級、UI 打磨與 CI（2026-12-25 發布）
+
+- **查核依據**：2026-12-25 對齊 `webapp-kit` 最新規範（含 `d6540e5` 四層知識庫、防禦性前端、Design Tokens、微互動契約、Open Graph 與 GitHub Actions CI）。
+- **已實作項目**：
+  - **四層 `docs/KNOWLEDGE.md`**：升級為願景／憲法／原話 → 給人看的技術真相 → 核心決策與踩坑 → 近期收件區（< 150 行）。
+  - **穩健性底線（防禦性前端）**：`app.js` 語言偏好讀寫改以 `schemaVersion: 1` JSON 包裝（保留 `webClinometer.language` 鍵名，相容舊版純字串並安全降級損毀 JSON／受阻儲存，且保持 `history.mjs` 隔離正則相容）；新增全域 `error`／`unhandledrejection` 低調恢復列 `#crashGuard`（18 語系 `crashTitle`／`crashReset`／`crashReload`，「重設設定／重新載入」）。`site.js` 與 `versions.js` 補齊語系字典 fallback；`changePhase()` 重設 `lastFrame = undefined`。
+  - **共用 Design Tokens 與無障礙**：`style.css` 補齊 `--bg`、`--surface`、`--ink`、`--accent`、`--line`、`--radius`、`--tap-min: 44px`、`--focus` 與 `@media (prefers-reduced-motion: reduce)`；全站前景／背景維持 WCAG AA ≥ 4.69:1。
+  - **UI 微互動與視覺打磨**：R053 分享鈕（位於「？」頂端）複製回饋改為固定浮動 `.toast`（0px 版面抖動、約 1.8 秒自動淡出、`aria-live="polite"`）；新增 `?` 快捷鍵開說明與點擊遮罩關閉 `<dialog>`；打磨 `<dialog>` 邊框與置頂標題分隔線、`#close` 光學對齊、`#offline` 卡片化下載列與鍵帽樣式、hover/active 過渡回饋。
+  - **Open Graph 與 zero-CDN**：`index.html` 於 `<!-- web:head -->` 內補齊 `og:type`、`og:title`、`og:description`、`og:url`、`og:image`（`offline.html` 維持零外部 URL）。
+  - **CI 與煙霧測試**：`tools/preview.mjs` 匯出 `isAllowedPreviewFile` 並加上主程式守衛；新增 `tools/smoke.mjs`（Silent-on-Pass）與 `.github/workflows/verify.yml`。
+- **封存與驗證**：以 `tools/history.mjs` 封存 `v012`（`938f379`）至 `history/v012.html`，編版 `v013` 並重建 `offline.html`；`node --test tools/verify.mjs` 27/27 通過；無頭 Edge CDP（桌面 `1280x800`、手機 `390x844`、RTL `ar`、`offline.html` `file://`）驗證 0 錯誤、0 溢位、0 版面抖動 Toast、`?`/`Esc`/遮罩關閉、`localStorage` `schemaVersion: 1` 重整還原與 `#crashGuard` 觸發（詳見下方紀錄）。
+
 ## v012 補齊 R053 分享鍵、R034 說明分段粗體、R037 清單入口與歷史檔名統一（2026-12-25 發布）
 
 - **查核依據**：2026-12-25 依使用者授權（「依你判斷。開工，git gh，收尾」）一次補齊剩餘未決項目。

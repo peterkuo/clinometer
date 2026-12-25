@@ -1146,3 +1146,24 @@ for (const [code, labels] of Object.entries({
     "limits": "ใช้สำหรับ**ตรวจคร่าว ๆ** เท่านั้น เคสและเลนส์กล้องที่นูนมีผลต่อค่า เปิดผ่าน **HTTPS** และอนุญาตเซนเซอร์ หากไม่มีสัญญาณจะเข้าสู่**โหมดจำลอง**"
   }
 })) Object.assign(messages[code], labels);
+
+for (const [code, labels] of Object.entries({
+  "en": { "crashTitle": "Something unexpected happened.", "crashReset": "Reset settings", "crashReload": "Reload" },
+  "zh-TW": { "crashTitle": "發生未預期的錯誤。", "crashReset": "重設設定", "crashReload": "重新載入" },
+  "zh-CN": { "crashTitle": "发生未预期的错误。", "crashReset": "重设设置", "crashReload": "重新加载" },
+  "ja": { "crashTitle": "予期しないエラーが発生しました。", "crashReset": "設定をリセット", "crashReload": "再読み込み" },
+  "ko": { "crashTitle": "예기치 않은 오류가 발생했습니다.", "crashReset": "설정 초기화", "crashReload": "새로고침" },
+  "es": { "crashTitle": "Ocurrió un error inesperado.", "crashReset": "Restablecer ajustes", "crashReload": "Recargar" },
+  "pt": { "crashTitle": "Ocorreu um erro inesperado.", "crashReset": "Redefinir ajustes", "crashReload": "Recarregar" },
+  "fr": { "crashTitle": "Une erreur inattendue s’est produite.", "crashReset": "Réinitialiser", "crashReload": "Recharger" },
+  "de": { "crashTitle": "Ein unerwarteter Fehler ist aufgetreten.", "crashReset": "Zurücksetzen", "crashReload": "Neu laden" },
+  "it": { "crashTitle": "Si è verificato un errore imprevisto.", "crashReset": "Ripristina", "crashReload": "Ricarica" },
+  "ru": { "crashTitle": "Произошла непредвиденная ошибка.", "crashReset": "Сбросить настройки", "crashReload": "Перезагрузить" },
+  "tr": { "crashTitle": "Beklenmeyen bir hata oluştu.", "crashReset": "Ayarları sıfırla", "crashReload": "Yeniden yükle" },
+  "ar": { "crashTitle": "حدث خطأ غير متوقع.", "crashReset": "إعادة ضبط الإعدادات", "crashReload": "إعادة التحميل" },
+  "hi": { "crashTitle": "एक अप्रत्याशित त्रुटि हुई।", "crashReset": "सेटिंग्स रीसेट करें", "crashReload": "पुनः लोड करें" },
+  "bn": { "crashTitle": "একটি অপ্রত্যাশিত ত্রুটি ঘটেছে।", "crashReset": "সেটিংস রিসেট", "crashReload": "পুনরায় লোড করুন" },
+  "id": { "crashTitle": "Terjadi kesalahan tak terduga.", "crashReset": "Atur ulang setelan", "crashReload": "Muat ulang" },
+  "vi": { "crashTitle": "Đã xảy ra lỗi không mong muốn.", "crashReset": "Đặt lại cài đặt", "crashReload": "Tải lại" },
+  "th": { "crashTitle": "เกิดข้อผิดพลาดที่ไม่คาดคิด", "crashReset": "รีเซ็ตการตั้งค่า", "crashReload": "โหลดใหม่" }
+})) Object.assign(messages[code], labels);

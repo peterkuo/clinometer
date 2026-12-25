@@ -21,7 +21,7 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
 
   function report(key) {
     status.dataset.text = key;
-    status.textContent = messages[document.documentElement.lang][key];
+    status.textContent = (messages[document.documentElement.lang] || messages.en)[key] || '';
   }
 
   // On a first, uncontrolled visit the network has already supplied this page.
@@ -43,7 +43,7 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   const hint = document.querySelector('[data-text="browserUpdates"]');
   if (installedMode && hint) {
     hint.dataset.text = 'updates';
-    hint.textContent = messages[document.documentElement.lang].updates;
+    hint.textContent = (messages[document.documentElement.lang] || messages.en).updates;
   }
   button.hidden = !installedMode;
   button.onclick = async () => {
@@ -129,21 +129,35 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   else notice();
 })();
 
-// Share clean app link from Help (R053). Falls back to clipboard when Web Share is unavailable.
+// Share clean app link from Help (R053). Falls back to clipboard with a non-shifting 1.8s toast.
 (() => {
   const shareBtn = document.getElementById('share');
   const shareStatus = document.getElementById('shareStatus');
   if (!shareBtn || !shareStatus) return;
+  let fadeTimer, clearTimer;
   function showStatus(key) {
+    clearTimeout(fadeTimer);
+    clearTimeout(clearTimer);
     shareStatus.dataset.text = key;
     const dict = messages[document.documentElement.lang] || messages.en;
     shareStatus.textContent = dict[key] || '';
+    shareStatus.classList.add('show');
+    fadeTimer = setTimeout(() => {
+      shareStatus.classList.remove('show');
+      clearTimer = setTimeout(() => {
+        shareStatus.dataset.text = '';
+        shareStatus.textContent = '';
+      }, 240);
+    }, 1800);
   }
   shareBtn.onclick = async () => {
     const url = new URL('./', location.href).href;
     if (typeof navigator.share === 'function') {
       try {
         await navigator.share({ title: document.title, url });
+        clearTimeout(fadeTimer);
+        clearTimeout(clearTimer);
+        shareStatus.classList.remove('show');
         shareStatus.dataset.text = '';
         shareStatus.textContent = '';
         return;

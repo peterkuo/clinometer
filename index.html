@@ -11,6 +11,11 @@
   <meta name="application-name" content="Bubble level">
   <!-- web:head -->
   <link rel="canonical" href="https://peterkuo.github.io/clinometer/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Bubble level">
+  <meta property="og:description" content="Bubble level — a pocket bubble level for phones and tablets. Check flat surfaces and edges, set a reference angle and hold a reading offline.">
+  <meta property="og:url" content="https://peterkuo.github.io/clinometer/">
+  <meta property="og:image" content="https://peterkuo.github.io/clinometer/icons/app-512.png">
   <link rel="alternate" hreflang="x-default" href="https://peterkuo.github.io/clinometer/">
   <link rel="alternate" hreflang="en" href="https://peterkuo.github.io/clinometer/?lang=en">
   <link rel="alternate" hreflang="zh-TW" href="https://peterkuo.github.io/clinometer/?lang=zh-TW">
@@ -121,7 +126,7 @@
         </svg>
         <span data-text="share">Share</span>
       </button>
-      <span id="shareStatus" role="status"></span>
+      <span id="shareStatus" class="toast" role="status" aria-live="polite"></span>
     </div>
     <!-- /web:share -->
     <div class="guide-body">
@@ -157,5 +162,12 @@
       <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps"></a>
     </footer>
   </dialog>
+  <aside id="crashGuard" role="alert" hidden>
+    <p data-text="crashTitle">Something went wrong.</p>
+    <div class="crash-actions">
+      <button id="crashReset" type="button" data-text="crashReset">Reset settings</button>
+      <button id="crashReload" type="button" data-text="crashReload">Reload</button>
+    </div>
+  </aside>
 </body>
 </html>

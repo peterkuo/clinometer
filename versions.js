@@ -17,7 +17,7 @@
 
   function render() {
     const lang = document.documentElement.lang;
-    const words = messages[lang];
+    const words = messages[lang] || messages.en;
     notice.textContent = state ? words[state] : '';
     notice.hidden = !state;
     more.hidden = rows.length<=recent || expanded;
