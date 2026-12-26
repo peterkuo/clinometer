@@ -1,5 +1,14 @@
 # clinometer 接手紀錄
 
+## v014 REVIEW.md Top 3 與「設為零點」跨面防抖修繕（2026-12-26）
+
+- **查核依據**：依 `docs/REVIEW.md` 產品評審團意見完成關鍵 Bug 與 Top 3 高槓桿升級。
+- **已實作項目**：
+  1. **修正「設為零點」拿離桌面 >68° 靜默清零陷阱**：`app.js` 新增 `referenceKind` 與 `REF_CLEAR_MS = 1200` 連續防抖計時器，短暫拿起手機移動經過 >68° 不再靜默歸零；確認連續切換量測面超過 1.2 秒才清除零點，並於全域頂層 `#toast`（`popover="manual"`）顯示 1.8 秒非抖動提示（18 語系 `zeroCleared`）。同步於 `style.css` 區分鎖定期間 `#zero[aria-pressed=true]:disabled` 與 `#hold[aria-pressed=true]` 的視覺主次，並將 `#update` 硬寫色票統一為 `var(--accent)`／`var(--accent-hover)`。
+  2. **重整「？」彈窗資訊層級與頂欄多語系**：將 `#share` 視覺降噪為次級線框膠囊鈕，讓 `.guide-body` 三段說明成為第一焦點；雙平台安裝教學收進 `<details id="installGuide">`（18 語系 `installTitle`）並依 UA 調整平台順序；頂欄 `#appTitle` 隨 18 語系 `homeNames` 同步翻譯並加上 `white-space: nowrap` 防 320px 窄螢幕折行。
+  3. **模擬器側邊模式切換與點擊 `#value` 無鈕切換 `° / %` 坡度**：在 `?demo=1`（`phase === 'demo'`）於 `.note` 旁提供輕量 `#demoMode` 切換「平面／側邊」條狀水平儀體驗（18 語系 `simEdge`／`simFlat`，實機模式維持完全隱藏）；點擊或鍵盤操作 `#value` 可在 `°` 與 `%` 坡度間切換（維持 `tabular-nums` 與主畫面 0 新增按鈕，18 語系 `unitToggle`）。
+- **編版與驗證**：編版 `v014` 並以 `node tools/offline.mjs` 重建 `offline.html`；`node --test tools/verify.mjs` **28/28 通過**；`stability-lint clinometer` **0 error, 0 warn**；`stability-smoke clinometer` **5/5 gates 通過**。
+
 ## v013 R2 規範升級、UI 打磨與 CI（2026-12-25 發布）
 
 - **查核依據**：2026-12-25 對齊 `webapp-kit` 最新規範（含 `d6540e5` 四層知識庫、防禦性前端、Design Tokens、微互動契約、Open Graph 與 GitHub Actions CI）。

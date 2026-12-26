@@ -56,3 +56,4 @@
 > 日常討論拍板、解坑、換題、收尾或點名記錄時自動追加於此；滿 10 則、超過 180 行、滿 30 天或里程碑完成時壓縮上移並清空。
 
 - `2026-12-25`｜`v013` R2 規範升級、UI 打磨與 CI｜升級四層 `docs/KNOWLEDGE.md`；補齊 Design Tokens（`--bg`/`--surface`/`--ink`/`--accent`/`--line`/`--radius`/`--tap-min: 44px`）、`prefers-reduced-motion`、Open Graph 五標籤（置於 `web:head` 內保持離線單檔無 URL）；`localStorage` 包裝 `schemaVersion: 1` 相容舊純字串與損毀 JSON 降級；新增全域 `error`/`unhandledrejection` 逃生出口（18 語系）；微互動打磨：分享成功改為不擠動版面 1.8 秒自動淡出浮動 Toast、補 `?` 開說明與點彈窗外關閉、更新 `<dialog>` 分隔線與 `#offline` 按鈕卡片視覺、重設 `lastFrame`；新增 `tools/smoke.mjs` 與 `.github/workflows/verify.yml`；封存 `v012` 並發布 `v013`。
+- `2026-12-26`｜`v014` REVIEW Top 3 修繕｜修正設為零點拿離桌面 >68° 靜默清零（改為連續換面 1.2 秒防抖並以頂層 `#toast[popover="manual"]` 提示 18 語系 `zeroCleared`）；統一 `#update` 色票為 `var(--accent)`、降低 `#share` 視覺權重並將雙平台安裝教學收進 `<details id="installGuide">`；頂欄 `#appTitle` 隨 18 語系同步並防 320px 折行；`?demo=1` 新增「平面／側邊」條狀模式切換，點擊 `#value` 無鈕切換 `° / %` 坡度。

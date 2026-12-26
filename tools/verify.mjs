@@ -364,3 +364,24 @@ test('R2 baseline: design tokens, reduced motion, OG tags, toast, ? shortcut, er
   assert.equal(throwingApi.readSavedLanguage(), null);
   assert.doesNotThrow(() => throwingApi.writeSavedLanguage('ja'));
 });
+
+test('v014 REVIEW fixes: reference clear debounce + toast, unified tokens, localized header, demo edge & % slope', () => {
+  const html = read('index.html'), css = read('style.css'), app = read('app.js'), offline = read('offline.html');
+  assert.match(html, /<strong id="appTitle">Bubble level<\/strong>/);
+  assert.match(html, /id="toast"[^>]*class="toast"/);
+  assert.match(offline, /id="toast"[^>]*class="toast"/);
+  assert.match(html, /<details id="installGuide">/);
+  assert.match(html, /id="demoMode"[^>]*hidden/);
+  assert.match(html, /id="value"[^>]*role="button"/);
+  assert.doesNotMatch(css, /#206150|#194f41/);
+  assert.match(css, /header strong\s*\{[^}]*white-space:\s*nowrap/);
+  assert.match(css, /#share\s*\{[^}]*border:\s*1px solid var\(--line\)/);
+  assert.match(app, /REF_CLEAR_MS\s*=\s*1200/);
+  assert.match(app, /showToast\('zeroCleared'\)/);
+  assert.match(app, /function formatReading\(degrees\)/);
+  for (const [lang, t] of Object.entries(messages)) {
+    for (const k of ['zeroCleared', 'installTitle', 'unitToggle', 'simEdge', 'simFlat']) {
+      assert.ok(t[k]?.trim(), lang + ' ' + k);
+    }
+  }
+});

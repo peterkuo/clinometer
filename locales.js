@@ -1167,3 +1167,132 @@ for (const [code, labels] of Object.entries({
   "vi": { "crashTitle": "Đã xảy ra lỗi không mong muốn.", "crashReset": "Đặt lại cài đặt", "crashReload": "Tải lại" },
   "th": { "crashTitle": "เกิดข้อผิดพลาดที่ไม่คาดคิด", "crashReset": "รีเซ็ตการตั้งค่า", "crashReload": "โหลดใหม่" }
 })) Object.assign(messages[code], labels);
+
+for (const [code, labels] of Object.entries({
+  "en": {
+    "zeroCleared": "Surface changed — zero reset.",
+    "installTitle": "Install on device",
+    "unitToggle": "Switch unit (° / %)",
+    "simEdge": "Edge view",
+    "simFlat": "Flat view"
+  },
+  "zh-TW": {
+    "zeroCleared": "已切換量測面，零點已重設。",
+    "installTitle": "安裝至主畫面",
+    "unitToggle": "切換單位（° / %）",
+    "simEdge": "側邊模式",
+    "simFlat": "平面模式"
+  },
+  "zh-CN": {
+    "zeroCleared": "已切换测量面，零点已重置。",
+    "installTitle": "安装到主屏幕",
+    "unitToggle": "切换单位（° / %）",
+    "simEdge": "侧边模式",
+    "simFlat": "平面模式"
+  },
+  "ja": {
+    "zeroCleared": "測定面が変わったため、ゼロ設定を解除しました。",
+    "installTitle": "ホーム画面に追加",
+    "unitToggle": "単位を切替（° / %）",
+    "simEdge": "側面モード",
+    "simFlat": "平面モード"
+  },
+  "ko": {
+    "zeroCleared": "측정 면이 바뀌어 영점이 초기화되었습니다.",
+    "installTitle": "기기에 설치",
+    "unitToggle": "단위 전환 (° / %)",
+    "simEdge": "측면 모드",
+    "simFlat": "평면 모드"
+  },
+  "es": {
+    "zeroCleared": "Cara cambiada — cero restablecido.",
+    "installTitle": "Instalar en el dispositivo",
+    "unitToggle": "Cambiar unidad (° / %)",
+    "simEdge": "Vista de borde",
+    "simFlat": "Vista plana"
+  },
+  "pt": {
+    "zeroCleared": "Face alterada — zero redefinido.",
+    "installTitle": "Instalar no dispositivo",
+    "unitToggle": "Alternar unidade (° / %)",
+    "simEdge": "Modo borda",
+    "simFlat": "Modo plano"
+  },
+  "fr": {
+    "zeroCleared": "Face changée — zéro réinitialisé.",
+    "installTitle": "Installer sur l’appareil",
+    "unitToggle": "Changer d’unité (° / %)",
+    "simEdge": "Vue tranche",
+    "simFlat": "Vue à plat"
+  },
+  "de": {
+    "zeroCleared": "Fläche gewechselt — Nullpunkt zurückgesetzt.",
+    "installTitle": "Auf Gerät installieren",
+    "unitToggle": "Einheit wechseln (° / %)",
+    "simEdge": "Kantenansicht",
+    "simFlat": "Flachansicht"
+  },
+  "it": {
+    "zeroCleared": "Lato cambiato — zero ripristinato.",
+    "installTitle": "Installa sul dispositivo",
+    "unitToggle": "Cambia unità (° / %)",
+    "simEdge": "Vista bordo",
+    "simFlat": "Vista piana"
+  },
+  "ru": {
+    "zeroCleared": "Грань изменена — ноль сброшен.",
+    "installTitle": "Установить на устройство",
+    "unitToggle": "Сменить единицу (° / %)",
+    "simEdge": "Режим грани",
+    "simFlat": "Плоский режим"
+  },
+  "tr": {
+    "zeroCleared": "Yüzey değişti — sıfır sıfırlandı.",
+    "installTitle": "Cihaza yükle",
+    "unitToggle": "Birim değiştir (° / %)",
+    "simEdge": "Kenar görünümü",
+    "simFlat": "Düz görünüm"
+  },
+  "ar": {
+    "zeroCleared": "تغيّر الوجه — أُعيد ضبط الصفر.",
+    "installTitle": "التثبيت على الجهاز",
+    "unitToggle": "تبديل الوحدة (° / %)",
+    "simEdge": "وضع الحافة",
+    "simFlat": "الوضع المسطح"
+  },
+  "hi": {
+    "zeroCleared": "सतह बदली — शून्य रीसेट हुआ।",
+    "installTitle": "डिवाइस पर इंस्टॉल करें",
+    "unitToggle": "इकाई बदलें (° / %)",
+    "simEdge": "किनारा मोड",
+    "simFlat": "सपाट मोड"
+  },
+  "bn": {
+    "zeroCleared": "তল বদলেছে — শূন্য রিসেট হয়েছে।",
+    "installTitle": "ডিভাইসে ইনস্টল করুন",
+    "unitToggle": "একক বদলান (° / %)",
+    "simEdge": "কিনারা মোড",
+    "simFlat": "সমতল মোড"
+  },
+  "id": {
+    "zeroCleared": "Sisi berubah — nol diatur ulang.",
+    "installTitle": "Pasang di perangkat",
+    "unitToggle": "Ganti satuan (° / %)",
+    "simEdge": "Mode sisi",
+    "simFlat": "Mode datar"
+  },
+  "vi": {
+    "zeroCleared": "Đã đổi mặt — đặt lại điểm 0.",
+    "installTitle": "Cài lên thiết bị",
+    "unitToggle": "Đổi đơn vị (° / %)",
+    "simEdge": "Chế độ cạnh",
+    "simFlat": "Chế độ phẳng"
+  },
+  "th": {
+    "zeroCleared": "เปลี่ยนด้านวัดแล้ว — รีเซ็ตศูนย์",
+    "installTitle": "ติดตั้งบนอุปกรณ์",
+    "unitToggle": "สลับหน่วย (° / %)",
+    "simEdge": "โหมดขอบ",
+    "simFlat": "โหมดราบ"
+  }
+})) Object.assign(messages[code], labels);

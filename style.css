@@ -60,8 +60,8 @@ header {
   margin: 0 auto;
   color: #38413c;
 }
-.mark { width: 33px; margin-inline-end: 10px }
-strong { font-size: clamp(16px, 3.6vw, 19px); font-weight: 620; letter-spacing: -.045em }
+.mark { width: 33px; flex: none; margin-inline-end: 10px }
+header strong { font-size: clamp(15px, 3.6vw, 19px); font-weight: 620; letter-spacing: -.045em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
 .release { margin: 3px auto 0 9px; font: 12px ui-monospace, monospace; color: #555e57; white-space: nowrap }
 #version { font: inherit; color: inherit }
 .byline { color: #676f68 }
@@ -194,11 +194,25 @@ main {
   text-align: center;
 }
 #value {
+  display: inline-block;
+  position: relative;
   font: 500 clamp(54px, 9vh, 92px)/1.08 "Helvetica Neue", Arial, sans-serif;
   font-variant-numeric: tabular-nums;
   letter-spacing: -.045em;
+  cursor: pointer;
+  border-radius: 14px;
+  padding-inline: 10px;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  transition: background .15s ease;
 }
+@media (hover: hover) {
+  #value:hover { background: #2020150a }
+}
+#value:active { background: #20201512 }
 #value span { position: absolute; font-size: .65em; margin: .05em 0 0 .06em }
+#value[data-unit="pct"] span { font-size: .46em; margin: .24em 0 0 .08em }
 .status, .note {
   display: flex;
   align-items: center;
@@ -243,10 +257,34 @@ main {
   border-color: var(--accent-hover);
   box-shadow: 0 2px 0 #233228, 0 4px 6px #39321c1c;
 }
+.actions button[aria-pressed=true]:disabled {
+  background: color-mix(in srgb, var(--accent) 16%, var(--bg));
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 42%, var(--line));
+  box-shadow: none;
+  opacity: .72;
+}
 button:disabled { cursor: default; opacity: .5 }
-.note { height: 46px; color: var(--muted); font-size: 14px; line-height: 1.4; text-wrap: balance }
+.note { min-height: 46px; flex-wrap: wrap; color: var(--muted); font-size: 14px; line-height: 1.4; text-wrap: balance }
 .note svg:not(.mark, #ticks) { width: 18px; display: none }
 .demo:not(.locked) .note svg:not(.mark, #ticks) { display: block }
+#demoMode {
+  min-height: 32px;
+  min-width: auto;
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 550;
+  line-height: 1.2;
+  transition: background .15s ease, border-color .15s ease, transform .1s ease;
+}
+@media (hover: hover) {
+  #demoMode:hover { background: var(--bg); border-color: #a9aaa0 }
+}
+#demoMode:active { transform: scale(.96) }
 dialog {
   color: inherit;
   background: var(--surface);
@@ -326,6 +364,7 @@ pre { white-space: pre-wrap }
 }
 @media (max-width: 358px) {
   .mark { width: 26px; margin-inline-end: 5px }
+  header strong { font-size: 14.5px }
   .release { margin-left: 5px; font-size: 11px }
   .actions { gap: 10px }
   .actions button { gap: 6px; font-size: 14px }
@@ -334,28 +373,35 @@ pre { white-space: pre-wrap }
 #update:not([hidden]) {
   display: block; width: 100%; height: auto; min-height: var(--tap-min); padding: 10px 14px;
   font: inherit; font-weight: 600; white-space: normal; overflow-wrap: anywhere;
-  background: #206150; color: var(--accent-ink); border: none; border-radius: 12px; cursor: pointer;
+  background: var(--accent); color: var(--accent-ink); border: none; border-radius: 12px; cursor: pointer;
   transition: background .15s ease, transform .1s ease;
 }
 @media (hover: hover) {
-  #update:hover:not(:disabled) { background: #194f41 }
+  #update:hover:not(:disabled) { background: var(--accent-hover) }
 }
 #update:disabled { opacity: .7 }
 #updateStatus:not(:empty) { display: block; margin: 8px 0; font-size: .95em }
 
-.share-bar { margin: 2px 0 16px }
+.share-bar { display: flex; align-items: center; justify-content: flex-end; margin: 0 0 12px }
 #share {
-  width: 100%; min-height: var(--tap-min); padding: 10px 14px; gap: 8px;
-  border-radius: 12px; border: 1px solid var(--accent-hover); background: var(--accent); color: var(--accent-ink);
-  font-weight: 600;
-  transition: background .15s ease, transform .1s ease;
+  width: auto; min-height: var(--tap-min); padding: 7px 14px; gap: 7px;
+  border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+  font-size: 14px; font-weight: 550;
+  transition: background .15s ease, border-color .15s ease, transform .1s ease;
 }
+#share svg { width: 18px }
 @media (hover: hover) {
-  #share:hover { background: var(--accent-hover) }
+  #share:hover { background: color-mix(in srgb, var(--bg) 55%, var(--line)); border-color: #a9aaa0 }
 }
 #share:active { transform: translateY(1px) }
+#installGuide { margin-block: 1rem; border-bottom: 1px solid color-mix(in srgb, currentColor 22%, transparent); overflow-wrap: anywhere }
+#installGuide summary { display: list-item; margin: 0; padding-block: 12px; min-height: 46px; font-weight: 600; cursor: pointer }
+#installGuide[open] { padding-bottom: 8px }
+#installGuide h3 { margin: 10px 0 2px; font-size: 15px }
+#installGuide p { margin: 0 0 10px; font-size: .95rem }
 .toast {
-  position: fixed; left: 50%; bottom: max(18px, env(safe-area-inset-bottom));
+  position: fixed; inset: auto auto max(18px, env(safe-area-inset-bottom)) 50%;
+  margin: 0; border: 0;
   z-index: 20; max-width: min(88vw, 380px);
   padding: 9px 16px; border-radius: 999px;
   background: #29322e; color: #faf9f4;
